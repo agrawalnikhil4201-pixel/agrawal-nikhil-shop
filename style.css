@@ -308,3 +308,33 @@ button {
 button:hover {
     background-color: green;
 }
+    /* Agrawal nikhil Shop Banner Design */
+.banner {
+    background: #063b78;
+    padding: 25px;
+    gap: 20px;
+    border-radius: 10px;
+}
+
+.banner-text {
+    color: white;
+    text-align: center;
+}
+
+.banner-text h1 {
+    color: #ffdf00;
+    font-size: 35px;
+}
+
+.banner-text h2,
+.banner-text p {
+    color: white;
+}
+
+.shop-btn {
+    background: #ffcc00;
+    color: #063b78;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+}
