@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrawal nikhil Shop - Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🛒 Agrawal nikhil  Shop</div>
+
+    <div class="search">
+        <input type="text" id="search" placeholder="सामान खोजें...">
+        <button onclick="searchProducts()">🔍</button>
+    </div>
+
+    <div class="cart">🛒 Cart (<span id="count">0</span>)</div>
+</header>
+<div class="wallet">
+  💰 My Wallet: ₹
+  <span id="walletBalance">0</span>
+  <button onclick="addMoney()">Add Money</button>
+</div>
+
+<nav>
+    <a href="#">होम</a>
+    <a href="#categories">कैटेगरी</a>
+    <a href="#products">प्रोडक्ट</a>
+    <a href="#offers">ऑफर</a>
+</nav>
+
+<section class="banner">
+    <img src="banner.jpeg" alt="Radha Krishna">
+    <div class="banner-text">
+        <h1>Agrawal Shop</h1>
+        <h2>आपकी अपनी Online Shop</h2>
+        <p>अच्छा सामान, अच्छी कीमत!</p>
+        <a href="#products" class="shop-btn">अभी खरीदें</a>
+    </div>
+</section>
+
+<section class="features">
+    <div>🚚 तेज डिलीवरी</div>
+    <div>🔒 सुरक्षित खरीदारी</div>
+    <div>⭐ अच्छी क्वालिटी</div>
+    <div>📞 ग्राहक सहायता</div>
+</section>
+
+<section id="categories">
+    <h2>Shop By Category</h2>
+
+    <div class="category-grid">
+        <div class="category">🥫<p>किराना</p></div>
+        <div class="category">🍟<p>नमकीन</p></div>
+        <div class="category">🍬<p>मिठाई</p></div>
+        <div class="category">🥤<p>कोल्ड ड्रिंक</p></div>
+        <div class="category">🧴<p>पर्सनल केयर</p></div>
+        <div class="category">🏠<p>घर का सामान</p></div>
+    </div>
+</section>
+
+<section id="products">
+    <h2>लोकप्रिय प्रोडक्ट्स</h2>
+
+    <div class="product-grid">
+
+        <div class="product">
+            <div class="product-img">📱</div>
+            <h3>स्मार्टफोन</h3>
+            <p>₹13,999</p>
+            <button onclick="addCart()">कार्ट में जोड़ें</button>
+        </div>
+
+        <div class="product">
+            <div class="product-img">🎧</div>
+            <h3>हेडफोन</h3>
+            <p>₹,299</p>
+            <button onclick="addCart()">कार्ट में जोड़ें</button>
+        </div>
+
+        <div class="product">
+            <div class="product-img">⌚</div>
+            <h3>स्मार्ट वॉच</h3>
+            <p>₹2,499</p>
+            <button onclick="addCart()">कार्ट में जोड़ें</button>
+        </div>
+
+        <div class="product">
+            <div class="product-img">🎒</div>
+            <h3>बैग</h3>
+            <p>₹999</p>
+            <button onclick="addCart()">कार्ट में जोड़ें</button>
+        </div>
+
+    </div>
+</section>
+
+<section id="offers">
+    <h2>🎉 आज के खास ऑफर</h2>
+    <p>Agrawal nikhil Shop पर खरीदारी का आनंद लें!</p>
+</section>
+
+<footer>
+    <h2>Agrawal nikhil Shop</h2>
+    <p>धन्यवाद! फिर आइए 🙏</p>
+    <p>© 2026 Agrawal Shop</p>
+</footer>
+
+<script>
+function searchProducts() {
+    let value = document.getElementById("search").value.toLowerCase();
+    let products = document.querySelectorAll(".product");
+
+    products.forEach(function(product) {
+        let name = product.innerText.toLowerCase();
+        product.style.display = name.includes(value) ? "block" : "none";
+    });
+}
+
+let wallet = 0;
+
+function addMoney() {
+    let amount = prompt("Kitne paise jodne hain?");
+
+    if (amount && Number(amount) > 0) {
+        wallet += Number(amount);
+        document.getElementById("walletBalance").innerText = wallet;
+        alert("Paise jud gaye!");
+    }
+}
+
+function demoUPI(amount) {
+    let payment = confirm("Demo UPI se ₹" + amount + " pay karein?");
+
+    if (payment) {
+        wallet += amount;
+        document.getElementById("walletBalance").innerText = wallet;
+        alert("Demo Payment Successful!");
+    }
+}
+
+let cart = 0;
+
+function addCart() {
+    cart++;
+    document.getElementById("count").innerText = cart;
+    alert("सामान कार्ट में जुड़ गया!");
+}
+
+function searchProducts() {
+    let value = document.getElementById("search").value.toLowerCase();
+    let products = document.querySelectorAll(".product");
+
+    products.forEach(function(product) {
+        let name = product.innerText.toLowerCase();
+        product.style.display = name.includes(value) ? "block" : "none";
+    });
+ }
+ 
+
+  function addMoney() {
+    let amount = prompt("Kitne paise jodne hain?");
+
+    if (amount && Number(amount) > 0) {
+        wallet += Number(amount);
+
+        document.getElementById("walletBalance").innerText = wallet;
+
+        alert("Paise jud gaye!");
+    }
+}
+ function demoUPI(amount) {
+    let payment = confirm("Demo UPI se ₹" + amount + " pay karein?");
+
+    if (payment) {
+        wallet += amount;
+
+        document.getElementById("walletBalance").innerText = wallet;
+
+        alert("Demo Payment Successful!");
+    }
+}
+</script
+<section id="recharge" style="padding:25px; background:#f1f5f9;">
+  <h2>📱 Recharge & Bill Payment</h2>
+
+  <div style="background:white; padding:20px; border-radius:10px;">
+    <h3>Mobile Recharge</h3>
+    <input id="mobile" type="tel" placeholder="मोबाइल नंबर लिखें">
+    <select id="operator">
+      <option value="">ऑपरेटर चुनें</option>
+      <option>Jio</option>
+      <option>Airtel</option>
+      <option>Vi</option>
+      <option>BSNL</option>
+    </select>
+    <input id="amount" type="number" placeholder="रिचार्ज राशि">
+    <button type="button" onclick="calculateRecharge()">
+Recharge करें
+</button>
+
+
+
+<div id="commissionResult"></div>
+
+    <h3> DTH Recharge</h3>
+    <input placeholder="Customer ID">
+    <button onclick="alert('DTH रिचार्ज अभी डेमो है।')">DTH Recharge</button>
+
+    <h3>⚡ Electricity Bill</h3>
+    <input placeholder="Consumer Number">
+    <button onclick="alert('बिजली बिल भुगतान अभी डेमो है।')">बिल जमा करें</button>
+  </div>
+  <section id="payment">
+  <h2>💳 UPI Payment</h2>
+
+  <input type="number" id="payAmount"
+  placeholder="राशि लिखें">
+
+  <button onclick="payUPI()">
+    UPI से भुगतान करें
+  </button>
+
+  <p id="paymentResult"></p>
+</section><script>
+function payUPI() {
+  let amount = document.getElementById("payAmount").value;
+
+  if (amount <= 0 || amount == "") {
+    alert("पहले राशि लिखें");
+    return;
+  }
+
+  let upiID = "agrawalnikhil4201@okicici";
+
+  let url = "upi://pay?pa=" + upiID +
+    "&pn=Agrawal%20Nikhil%20Shop" +
+    "&am=" + amount +
+    "&cu=INR";
+
+  window.location.href = url;
+}
+</script>
+
+<button onclick="alert('Welcome to Agrawal nikhil Shop!')">
+    Click Me
+</button>
+
+</body>
+</html>
+
