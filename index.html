@@ -6,6 +6,18 @@
     <title>Agrawal nikhil Shop - Online Shopping</title>
     <link rel="stylesheet" href="style.css">
 </head>
+<script>
+document.querySelectorAll('#categories .category-btn').forEach(button => {
+    button.addEventListener('click', function() {
+
+        document.querySelectorAll('#categories .category-btn')
+        .forEach(btn => btn.classList.remove('selected'));
+
+        this.classList.add('selected');
+
+    });
+});
+</script>
 <body>
 
 <header>
@@ -32,7 +44,7 @@
 </nav>
 
 <section class="banner">
-<img src="banner.jpeg.jpeg" alt="Radha Krishna">    
+<img src="banner.jpeg" alt="Radha Krishna">
     <div class="banner-text">
         <h1>Agrawal Shop</h1>
         <h2>आपकी अपनी Online Shop</h2>
@@ -40,7 +52,9 @@
         <a href="#products" class="shop-btn">अभी खरीदें</a>
     </div>
 </section>
-
+<button class="category-btn" style="background:blue;color:white;">
+🛒 किराना
+</button>
 <section class="features">
     <div>🚚 तेज डिलीवरी</div>
     <div>🔒 सुरक्षित खरीदारी</div>
@@ -52,38 +66,45 @@
     <h2>Shop By Category</h2>
 
     <div class="category-grid">
-        <div class="category">🥫<p>किराना</p></div>
-        <div class="category">🍟<p>नमकीन</p></div>
-        <div class="category">🍬<p>मिठाई</p></div>
-        <div class="category">🥤<p>कोल्ड ड्रिंक</p></div>
-        <div class="category">🧴<p>पर्सनल केयर</p></div>
-        <div class="category">🏠<p>घर का सामान</p></div>
+     <button class="category-btn" onclick="showCategory('किराना')" style="background: blue; color: white; border: 3px solid yellow;">🛒 किराना</button>
+     <button class="category-btn" onclick="showCategory('नमकीन')"style="background:   blue; color: white; border: 3px solid yellow;">🍟
+        नमकीन</button>
+    <button class="category-btn" onclick="showCategory(' कोल्ड ड्रिंक')" style="background:blue; color:white; border:3px solid yellow;">🍬🥤 कोल्ड ड्रिंक </button>
+     <button class="category-btn" onclick="showCategory(' मिठाई')" style="background:blue; color:white; border:3px solid yellow;">🍬 मिठाई</button>
+  <button class="category-btn" onclick="showCategory('पर्सनल केयर')"style="background:blue; color:white; border:3px solid yellow;">🧴 पर्सनल केयर</button>
+    <button class="category-btn" onclick="showCategory(' घर का सामान')"style="background:blue; color:white; border:3px solid yellow;">🏠 घर का सामान</button>
     </div>
 </section>
-
+<div id="category-products"></div>
 <section id="products">
     <h2>लोकप्रिय प्रोडक्ट्स</h2>
 
     <div class="product-grid">
 
         <div class="product">
-            <div class="product-img">📱</div>
+            <div class="product-img">
+    <img src="image/smart phone.jfif" alt="Mobile">
+</div>
             <h3>स्मार्टफोन</h3>
-            <p>₹13,999</p>
+            <p>₹15,999</p>
             <button onclick="addCart()">कार्ट में जोड़ें</button>
         </div>
-
+    
         <div class="product">
-            <div class="product-img">🎧</div>
-            <h3>हेडफोन</h3>
-            <p>₹,299</p>
-            <button onclick="addCart()">कार्ट में जोड़ें</button>
-        </div>
-
+    <div class="product-img">
+    <img src="image/headphon png.jfif" alt="Headphone">
+</div>
+    <h3>हेडफोन</h3>
+    <p>₹2,299</p>
+    <button onclick="addCart()">कार्ट में जोड़ें</button>
+</div>
+      
         <div class="product">
-            <div class="product-img">⌚</div>
+           <div class="product-img">
+<img src="image/smart watch.jfif" alt="Watch">
+</div> 
             <h3>स्मार्ट वॉच</h3>
-            <p>₹2,499</p>
+            <p>₹,4099</p>
             <button onclick="addCart()">कार्ट में जोड़ें</button>
         </div>
 
@@ -243,11 +264,89 @@ function payUPI() {
   window.location.href = url;
 }
 </script>
+function showCategory(category) {
 
+    let box = document.getElementById("category-products");
+    let popular = document.getElementById("products");
+
+    if (category === "वापस") {
+        box.innerHTML = "";
+        popular.style.display = "block";
+        return;
+    }
+
+    popular.style.display = "none";
+
+    if (category === "किराना") {
+
+        let items = [
+            ["🌾", "आटा", 50],
+            ["🍚", "चावल", 50],
+            ["🫘", "दाल", 50],
+            ["🍵", "चाय पत्ती", 50],
+            ["🧂", "चीनी", 65],
+            ["🫗", "खाने का तेल", 180],
+            ["🧂", "नमक", 32],
+            ["🌶️", "मसाले", 50]
+        ];
+
+        let html = `
+            <h2>🛒 किराना स्टोर</h2>
+            <div class="product-grid">
+        `;
+
+        items.forEach(function(item) {
+            html += `
+                <div class="product">
+                    <div class="product-img">
+                        ${item[0]}
+                    </div>
+                    <h3>${item[1]}</h3>
+                    <p>₹${item[2]}</p>
+                    <button onclick="addCart()">
+                        कार्ट में जोड़ें
+                    </button>
+                </div>
+            `;
+        });
+
+        html += `</div>
+            <button onclick="showCategory('वापस')">
+                वापस जाएँ
+            </button>`;
+
+        box.innerHTML = html;
+    }
+}
 <button onclick="alert('Welcome to Agrawal nikhil Shop!')">
     Click Me
 </button>
 
+.categories h2 {
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.category-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.category-btn {
+    padding: 15px 25px;
+    background: white;
+    border: 2px solid #2874f0;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.category-btn:hover {
+    background: #2874f0;
+    color: white;
+</script>
+
 </body>
 </html>
-
