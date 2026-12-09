@@ -17,7 +17,10 @@ header {
     justify-content: space-between;
     gap: 15px;
 }
-
+header {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    border-bottom: 3px solid #ffcc00;
+}
 .logo {
     font-size: 28px;
     font-weight: bold;
@@ -61,12 +64,15 @@ nav a {
 }
 
 .banner {
-    height: 300px;
+    height: 350px;
     background: #073d83;
     display: flex;
     align-items: center;
     justify-content: space-around;
+    padding: 20px;
+    box-sizing: border-box;
 }
+ 
 
 .banner img {
     width: 250px;
@@ -136,7 +142,7 @@ nav a {
 }
 
 @media(max-width: 700px) {
-    .products {
+    .products-grid {
         grid-template-columns: repeat(2, 1fr);
     }
     header {
@@ -179,8 +185,8 @@ nav a {
 .product-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    padding: 15px;
+    gap: 20px;
+    padding: 20px;
 }
 
 .product {
@@ -190,11 +196,39 @@ nav a {
     border-radius: 12px;
     box-shadow: 0 2px 10px #dddddd;
 }
-
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px #999;
+    transition: 0.3s;
+}
 .product img {
     width: 100%;
     height: 150px;
     object-fit: contain;
+    .product h3 {
+    font-size: 20px;
+    color: #222;
+    margin: 12px 0;
+}
+
+.product p {
+    font-size: 22px;
+    color: #e53935;
+    font-weight: bold;
+}
+
+.product button {
+    background: #2874f0;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    width: 100%;
+    cursor: pointer;
+}
+    background: whit;
+    border-radius: 10px;
+    padding: 5px:
 }
 
 .product h3 {
@@ -307,13 +341,20 @@ button {
 
 button:hover {
     background-color: green;
-}
-    /* Agrawal nikhil Shop Banner Design */
-.banner {
-    background: #063b78;
-    padding: 25px;
+}.banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0b3d78;
+    padding: 20px;
     gap: 20px;
-    border-radius: 10px;
+}
+
+.banner img {
+    width: 50%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
 }
 
 .banner-text {
@@ -322,19 +363,495 @@ button:hover {
 }
 
 .banner-text h1 {
-    color: #ffdf00;
+    color: #ffd700;
+    font-size: 35px;
+}
+
+@media (max-width: 600px) {
+    .banner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .banner img {
+        width: 100%;
+        height: 280px;
+    }
+
+    .banner-text {
+        color: white;
+    }
+
+    
+    .banner-text h2,
+    .banner-text p {
+        color: white;
+    }
+}
+@media screen and (max-width: 600px) {
+    .banner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .banner-text {
+        color: white !important;
+        width: 100%;
+        text-align: center;
+    }
+
+    .banner-text a {
+        color: yellow;
+    }
+}
+
+.banner-text h2,
+.banner-text p {
+    color: white !important;
+}
+
+.banner-text h2,
+.banner-text p {
+    color: white !important;
+}
+
+.banner-text a {
+    color: yellow !important;
+    font-weight: bold;
+}
+/* Banner Image Responsive */
+.banner img {
+    width: 45%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* Mobile Screen */
+@media screen and (max-width: 600px) {
+    .banner img {
+        width: 90%;
+        height: 250px;
+        object-fit: cover;
+    }
+}
+.banner-text {
+    color: white !important;
+    background: rgba(0,0,0,0.25);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.banner-text h1 {
+    color: #ffd700 !important;
     font-size: 35px;
 }
 
 .banner-text h2,
 .banner-text p {
-    color: white;
+    color: white !important;
+}
+[4:33 pm, 08/12/2026] Nikunj 2.03: .banner-text {
+    color: white !important;
+    background: rgba(0,0,0,0.25);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
 }
 
-.shop-btn {
+.banner-text h1 {
+    color: #ffd700 !important;
+    font-size: 35px;
+}
+
+.banner-text h2,
+.banner-text p {
+    color: white !important;
+}
+.banner .banner-text h1 {
+    color: #ffd700 !important;
+}
+
+.banner .banner-text h2,
+.banner .banner-text p {
+    color: white !important;
+}
+
+.banner .banner-text {
+    background: rgba(0,0,0,0.3);
+    padding: 20px;
+    border-radius: 15px;
+}
+.product-grid {
+    display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.product {
+    background: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+.product-img img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+}
+.product {
+    background: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #ddd;
+}
+/* Product Grid Fix */
+
+.product-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    padding: 15px;
+}
+
+.product {
+    background: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* Product Grid Fix */
+
+#products .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    gap: 20px;
+    padding: 20px;
+}
+
+#products .product {
+    width: 100%;
+    box-sizing: border-box;
+    background: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+@media (max-width: 768px) {
+    #products .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    #products .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Final Product Layout Fix */
+
+#products .product-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+}
+
+#products .product {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    #products .product-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    
+    }
+}
+.banner-text h1 {
+    color: #ffcc00 !important;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px white;
+}
+.banner .banner-text h1 {
+    color: #ffcc00 !important;
+}
+section.banner .banner-text h1 {
+    color: #ffcc00 !important;
+}
+.banner-text h1 {
+     color:  #ffcc00 !important;
+ } 
+/* Category Button Design */
+
+#categories {
+    padding: 25px;
+    text-align: center;
+}
+
+.category-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.category-btn {
+    background: #2874f0;
+    color: white;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category-btn:hover {
+    background: #ff9900;
+    transform: scale(1.05);
+}
+@media (max-width: 768px) {
+    .category-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 10px;
+    }
+
+    .category-btn {
+        width: 100%;
+        padding: 15px 5px;
+        font-size: 15px;
+        border-radius: 12px;
+    }
+}
+#categories .category-btn {
+    background: #2874f0;
+    color: white;
+    border: 2px solid #ffcc00;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+#categories .category-btn:hover {
     background: #ffcc00;
-    color: #063b78;
-    padding: 12px 25px;
+    color: #222;
+    transform: translateY(-3px);
+}
+#categories {
+    padding: 25px;
+    text-align: center;
+}
+
+#categories .category-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+#categories .category-btn {
+    background: #2874f0;
+    color: white;
+    border: 2px solid #ffcc00;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#categories .category-btn:hover {
+    background: #ffcc00;
+    color: black;
+}
+#categories .category-btn {
+    background-color: #2874f0 !important;
+    color: white !important;
+    border: 3px solid #ffcc00 !important;
+    padding: 18px !important;
+    border-radius: 12px !important;
+}
+font-size: 17px !important;
+font-weight: bold !important;
+}
+#categories .category-btn.selected {
+    background-color: #ffcc00 !important;
+    color: #222 !important;
+    border: 2px solid #2874f0 !important;
+    transform: scale(1.05);
+}
+/* Popular Products Design */
+
+#products h2 {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2874f0;
+    margin-bottom: 25px;
+}
+
+.product-card {
+    background: white;
+    border: 2px solid #2874f0;
+    border-radius: 12px;
+    padding: 15px;
+    width: 220px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.product-card img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+.product-card h3 {
+    font-size: 20px;
+    color: #222;
+}
+
+.product-card p {
+    font-size: 22px;
+    color: red;
+    font-weight: bold;
+}
+
+.product-card button {
+    background: #2874f0;
+    color: white;
+    border: none;
+    padding: 12px 20px;
     border-radius: 8px;
-    text-decoration: none;
+    cursor: pointer;
+}
+/* Agrawal Shop Product Design */
+
+#products .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+#products .product {
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+#products .product-img {
+    height: 160px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#products .product-img img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+#products .product h3 {
+    font-size: 20px;
+    color: #222;
+}
+
+#products .product p {
+    color: red;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+#products .product button {
+    background: #2874f0;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+}
+/* Product Section Design */
+
+#products .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 15px;
+}
+
+#products .product {
+    background: white;
+    border: 2px solid #2874f0;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+
+#products .product-img {
+    height: 130px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#products .product-img img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+}
+
+#products .product h3 {
+    font-size: 17px;
+    margin: 10px 0;
+}
+
+#products .product p {
+    color: red;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+#products .product button {
+    background: #2874f0;
+    color: white;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    #products .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
