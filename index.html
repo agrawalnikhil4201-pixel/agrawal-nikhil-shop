@@ -264,6 +264,7 @@ function payUPI() {
   window.location.href = url;
 }
 </script>
+ <script>
 function showCategory(category) {
 
     let box = document.getElementById("category-products");
@@ -280,6 +281,44 @@ function showCategory(category) {
     if (category === "किराना") {
 
         let items = [
+            ["🌾", "आटा", 50],
+            ["🍚", "चावल", 50],
+            ["🫘", "दाल", 50],
+            ["🍵", "चाय पत्ती", 50],
+            ["🧂", "नमक", 20],
+            ["🥛", "चीनी", 45],
+            ["🛢️", "खाने का तेल", 180],
+            ["🌶️", "मसाले", 50]
+        ];
+
+        let html = "<h2>🛒 किराना स्टोर</h2>";
+        
+        items.forEach(function(item) {
+            html += `
+                <div class="product">
+                    <div class="product-img">
+                        ${item[0]}
+                    </div>
+                    <h3>${item[1]}</h3>
+                    <p>₹${item[2]}</p>
+                    <button onclick="addCart()">
+                        कार्ट में जोड़ें
+                    </button>
+                </div>
+            `;
+        });
+
+        html += `
+            <button onclick="showCategory('वापस')">
+                वापस जाएँ
+            </button>
+        `;
+
+        box.innerHTML = html;
+    }
+}
+</script>
+   
             ["🌾", "आटा", 50],
             ["🍚", "चावल", 50],
             ["🫘", "दाल", 50],
@@ -315,10 +354,10 @@ function showCategory(category) {
                 वापस जाएँ
             </button>`;
 
-        box.innerHTML = html;
-    }
-}
-<button onclick="alert('Welcome to Agrawal nikhil Shop!')">
+        box.innerHTML =html;
+        }
+        </section>
+<button onclick="alert('Welcome to Agrawal nikhil Shop!')">d
     Click Me
 </button>
 
