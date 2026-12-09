@@ -855,3 +855,54 @@ font-weight: bold !important;
         grid-template-columns: repeat(2, 1fr);
     }
 }
+.categories h2 {
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.category-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.category-btn {
+    padding: 15px 25px;
+    background: white;
+    border: 2px solid #2874f0;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.category-btn:hover {
+    background: #2874f0;
+    color: white;
+/* Mobile and Desktop Product Design */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.product {
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+}
+
+.product img {
+    width: 100%;
+    height: 130px;
+    object-fit: contain;
+}
+
+@media (max-width: 700px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
