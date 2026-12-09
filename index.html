@@ -28,7 +28,9 @@ document.querySelectorAll('#categories .category-btn').forEach(button => {
         <button onclick="searchProducts()">🔍</button>
     </div>
 
-    <div class="cart">🛒 Cart (<span id="count">0</span>)</div>
+    <div class="cart" onclick="showCart()" style="cursor:pointer;">
+  🛒 Cart (<span id="count">0</span>)
+</div>
 </header>
 <div class="wallet">
   💰 My Wallet: ₹
@@ -89,7 +91,7 @@ document.querySelectorAll('#categories .category-btn').forEach(button => {
             
     
             ct-img">
-    <img src="./smart phone.jfif" alt="Mobile">
+    <img src="./image/smart%20phone.jfif" alt="Mobile">
 </div>
             <h3>स्मार्टफोन</h3>
             <p>₹15,999</p>
@@ -98,16 +100,16 @@ document.querySelectorAll('#categories .category-btn').forEach(button => {
     
         <div class="product">
     <div class="product-img">
-    <img src="./headphon png.jfif" alt="Headphone">
+    <img src="./image/headphon%20png.jfif" alt="Headphone">
 </div>
     <h3>हेडफोन</h3>
     <p>₹2,299</p>
     <button onclick="addCart()">कार्ट में जोड़ें</button>
-</div>
+</div>s
       
         <div class="product">
            <div class="product-img">
-<img src="./smart watch.jfif" alt="Watch">
+       <img src="./image/smart%20watch.jfif" alt="Watch">
 </div> 
             <h3>स्मार्ट वॉच</h3>
             <p>₹,4099</p>
@@ -169,11 +171,65 @@ function demoUPI(amount) {
 }
 
 let cart = 0;
+let cartItems = [];
 
-function addCart() {
-    cart++;
-    document.getElementById("count").innerText = cart;
-    alert("सामान कार्ट में जुड़ गया!");
+function addCart(name, price) {
+
+  let kg = 1;
+
+  if (["आटा", "चावल", "दाल", "चीनी"].includes(name)) {
+    kg = Number(prompt(name + " कितने किलो चाहिए?"));
+
+    if (!kg || kg <= 0) {
+      alert("कृपया सही किलो डालें।");
+      return;
+    }
+  }
+
+  let totalPrice = price * kg;
+  let itemName = ["आटा", "चावल", "दाल", "चीनी"].includes(name)
+  ? name + " (" + kg + " किलो)"
+  : name;
+
+  cart++;
+  cartItems.push({
+    name: itemName,
+    price: totalPrice
+  });
+
+  document.getElementById("count").innerText = cart;
+
+  alert(itemName + " कार्ट में जुड़ गया। कुल कीमत ₹" + totalPrice);
+}
+
+function showCart() {
+  let message = "🛒 आपका कार्ट:\n\n";
+  let total = 0;
+
+  if (cartItems.length === 0) {
+    alert("आपका कार्ट अभी खाली है।");
+    return;
+  }
+
+  cartItems.forEach(function(item) {
+    message += item.name + " - ₹" + item.price + "\n";
+    total += item.price;
+  });
+
+ let customerName = prompt("ग्राहक का नाम लिखें:");
+if (!customerName) return;
+
+let mobile = prompt("ग्राहक का मोबाइल नंबर लिखें:");
+if (!/^[0-9]{10}$/.test(mobile)) {
+    alert("कृपया सही 10 अंकों का मोबाइल नंबर लिखें।");
+    return;
+}
+  message += "\nकुल कीमत: ₹" + total;
+  if (confirm(message + "\n\nपेमेंट करने के लिए OK दबाएं।")) {
+    document.getElementById("payment").scrollIntoView({
+        behavior: "smooth"
+    });
+}
 }
 
 function searchProducts() {
@@ -272,6 +328,7 @@ function payUPI() {
 </script>
  <script>
 function showCategory(category) {
+    category = category.trim();
 
     let box = document.getElementById("category-products");
     let popular = document.getElementById("products");
@@ -284,50 +341,98 @@ function showCategory(category) {
 
     popular.style.display = "none";
 
-    if (category === "किराना") {
-
-        let items = [
+    let products = {
+        "किराना": [
             ["🌾", "आटा", 50],
             ["🍚", "चावल", 50],
-            ["🫘", "दाल", 50],
+            ["🥣", "दाल", 50],
             ["🍵", "चाय पत्ती", 50],
             ["🧂", "नमक", 20],
-            ["🥛", "चीनी", 45],
+            ["🍬", "चीनी", 45],
             ["🛢️", "खाने का तेल", 180],
             ["🌶️", "मसाले", 50]
-        ];
+        ],
 
-        let html = "<h2>🛒 किराना स्टोर</h2>";
-        
-        items.forEach(function(item) {
-            html += `
-                <div class="product">
-                    <div class="product-img">
-                        ${item[0]}
-                    </div>
-                    <h3>${item[1]}</h3>
-                    <p>₹${item[2]}</p>
-                    <button onclick="addCart()">
-                        कार्ट में जोड़ें
-                    </button>
-                </div>
-            `;
-        });
+        "नमकीन": [
+            ["🥔", "आलू भुजिया", 50],
+            ["🥜", "मसाला मूंगफली", 40],
+            ["🍘", "मूंग दाल", 50],
+            ["🍿", "मिक्सचर", 40],
+            ["🥨", "सेव", 30],
+            ["🍟", "चिप्स", 20]
+        ],
 
+        "कोल्ड ड्रिंक": [
+            ["🥤", "कोल्ड ड्रिंक", 40],
+            ["🧃", "फ्रूट जूस", 30],
+            ["💧", "पानी की बोतल", 20],
+            ["🥛", "एनर्जी ड्रिंक", 50],
+            ["🍋", "नींबू ड्रिंक", 25]
+        ],
+
+        "मिठाई": [
+            ["🍬", "लड्डू", 20],
+            ["🍥", "जलेबी", 30],
+            ["🧁", "बर्फी", 40],
+            ["🍮", "रसगुल्ला", 25],
+            ["🍡", "पेड़ा", 30]
+    ],
+    "पर्सनल केयर": [
+    ["🧴", "शैम्पू", 100],
+    ["🧼", "साबुन", 40],
+    ["🪥", "टूथब्रश", 30],
+    ["🦷", "टूथपेस्ट", 60],
+    ["🪒", "शेविंग क्रीम", 80]
+],
+
+"घर का सामान": [
+    ["🧹", "झाड़ू", 80],
+    ["🪣", "बाल्टी", 120],
+    ["🧽", "स्क्रबर", 30],
+    ["🧺", "टोकरी", 100],
+    ["🕯️", "मोमबत्ती", 20]
+]
+    };
+
+    let items = products[category];
+
+    if (!items) return;
+
+     let html = "<h2>🛒 " + category + " स्टोर</h2>";
+
+    items.forEach(function(item) {
         html += `
-            <button onclick="showCategory('वापस')">
-                वापस जाएँ
-            </button>
+            <div class="product">
+                <div class="product-img">
+                    ${item[0]}
+                </div>
+                <h3>${item[1]}</h3>
+                <p>₹${item[2]}</p>
+                <button onclick="addCart('${item[1]}', ${item[2]})">
+                    कार्ट में जोड़ें
+                </button>
+            </div>
         `;
+    });
 
-        box.innerHTML = html;
-    }
+    html += `
+        <button onclick="showCategory('वापस')">
+            वापस जाएँ
+        </button>
+    `;
+
+    box.innerHTML = html;
 }
-
         </script>
     
         </section>
 <button onclick="alert('Welcome to Agrawal nikhil Shop!')">d
     Click Me
 </button>
+<section id="payment" style="text-align:center; padding:25px; background:white;">
+  <h2>ऑनलाइन पेमेंट करें</h2>
+  <p>कृपया BharatPe QR कोड स्कैन करें</p>
+  <img src="image/bharatpe-qr.jpg" alt="BharatPe QR Code" width="250">
+  <p>UPI ID: BHARATPE2B0X0A1B6C0C1175@unitype</p>
+</section>
 </body></html>
