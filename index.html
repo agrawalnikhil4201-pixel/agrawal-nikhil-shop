@@ -429,7 +429,50 @@ box.dataset.openCategory = category;
 
     box.innerHTML = html;
 }
-        </script>
+    function showBrands(name, price, category) {
+    let brands = {
+        "आटा": ["आशीर्वाद", "पतंजलि", "शक्ति भोग", "अन्नपूर्णा"],
+        "चावल": ["इंडिया गेट", "दावत", "कोहिनूर", "लोकवन"],
+        "दाल": ["टाटा संपन्न", "पतंजलि", "लोकवन"],
+        "चाय पत्ती": ["टाटा टी", "रेड लेबल", "ताजमहल"],
+        "नमक": ["टाटा नमक", "आशीर्वाद"],
+        "चीनी": ["साधारण चीनी", "मिश्री"],
+        "खाने का तेल": ["फॉर्च्यून", "धारा", "पतंजलि"],
+        "मसाले": ["MDH", "एवरेस्ट", "पतंजलि"],
+        "आलू भुजिया": ["हल्दीराम", "बीकाजी"],
+        "मसाला मूंगफली": ["हल्दीराम", "बीकाजी"],
+        "कोल्ड ड्रिंक": ["कोका-कोला", "पेप्सी", "थम्स अप"],
+        "फ्रूट जूस": ["डाबर", "रियल", "ट्रॉपिकाना"],
+        "लड्डू": ["मिठाई दुकान", "ब्रांड पैक"],
+        "जलेबी": ["मिठाई दुकान"],
+        "शैम्पू": ["डव", "क्लिनिक प्लस", "हेड एंड शोल्डर्स"],
+        "साबुन": ["लाइफबॉय", "लक्स", "डव"],
+        "टूथपेस्ट": ["कोलगेट", "पेपटोडेंट", "डाबर"],
+        "झाड़ू": ["साधारण", "प्रीमियम"]
+    };
+
+    let options = brands[name] || ["साधारण", "प्रीमियम"];
+    let html = "<h2>" + name + " के ब्रांड चुनें</h2>";
+
+    options.forEach(function(brand) {
+     [1, 5, 10].forEach(function(kg) {
+         let packPrice = kg === 1 ? 40 : kg === 5 ? 200 : 380;
+            html += `
+                <div class="product">
+                    <p>कीमत: ₹${packPrice}</p>
+                    <button onclick="addCart('${brand} ${name} ${kg} kg', ${packPrice})">
+                    
+                        कार्ट में जोड़ें
+                    </button>
+                </div>
+            `;
+        });
+    });
+
+    html += `<button onclick="showCategory('${category}')">वापस जाएँ</button>`;
+    document.getElementById("category-products").innerHTML = html;
+    }
+ </script>
     
         </section>
 <button onclick="alert('Welcome to Agrawal nikhil Shop!')">d
