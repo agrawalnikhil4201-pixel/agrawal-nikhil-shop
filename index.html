@@ -237,7 +237,13 @@ function showCart() {
     let address = prompt(
         "डिलीवरी एड्रेस लिखें। दुकान से सामान लेना है तो खाली छोड़ दें:"
     );
+  let deliveryCharge = 0;
 
+if (address && address.trim() !== "") {
+    deliveryCharge = 10;
+}
+
+total = total + deliveryCharge;
     if (address && address.trim() !== "") {
         message += "\nडिलीवरी एड्रेस: " + address;
     } else {
