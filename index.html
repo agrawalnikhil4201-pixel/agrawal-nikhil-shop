@@ -100,7 +100,7 @@ document.querySelectorAll('#categories .category-btn').forEach(button => {
     
         <div class="product">
     <div class="product-img">
-     <img src="headphon%20png.jfif" alt="Headphone">
+    <img src="headphon%20png.jfif" alt="Headphone">
 </div>
     <h3>हेडफोन</h3>
     <p>₹2,299</p>
@@ -323,7 +323,9 @@ function payUPI() {
     "&am=" + amount +
     "&cu=INR";
 
-  window.location.href = url;
+  document.getElementById("paymentResult").innerHTML =
+    "कृपया नीचे QR कोड स्कैन करके ₹" + amount + " का भुगतान करें।" +
+    '<br><img src="bharatpe-qr.jpg" width="250" alt="BharatPe QR Code">';
 }
 </script>
  <script>
@@ -338,9 +340,7 @@ function showCategory(category) {
         popular.style.display = "block";
         return;
     }
-
-    popular.style.display = "none";
-if (box.dataset.openCategory === category) {
+     if (box.dataset.openCategory === category) {
     box.innerHTML = "";
     box.dataset.openCategory = "";
     popular.style.display = "block";
@@ -348,6 +348,8 @@ if (box.dataset.openCategory === category) {
 }
 
 box.dataset.openCategory = category;
+    popular.style.display = "none";
+
     let products = {
         "किराना": [
             ["🌾", "आटा", 50],
