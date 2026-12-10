@@ -410,20 +410,17 @@ box.dataset.openCategory = category;
      let html = "<h2>🛒 " + category + " स्टोर</h2>";
 
     items.forEach(function(item) {
-        html += `
-            <div class="product">
-                <div class="product-img">
-                    ${item[0]}
-                </div>
-                <h3>${item[1]}</h3>
-                <p>₹${item[2]}</p>
-                <button onclick="addCart('${item[1]}', ${item[2]})">
-                    कार्ट में जोड़ें
-                </button>
-            </div>
-        `;
-    });
-
+    html += `
+        <div class="product">
+            <div class="product-img">${item[0]}</div>
+            <h3>${item[1]}</h3>
+            <p>₹${item[2]}</p>
+            <button onclick="showBrands('${item[1]}', ${item[2]}, '${category}')">
+                ब्रांड देखें
+            </button>
+        </div>
+    `;
+});
     html += `
         <button onclick="showCategory('वापस')">
             वापस जाएँ
