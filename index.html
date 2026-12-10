@@ -314,7 +314,16 @@ Recharge करें
   </button>
 
   <p id="paymentResult"></p>
-</section><script>
+      <h3>📍 डिलीवरी एड्रेस (वैकल्पिक)</h3>
+
+<textarea id="deliveryAddress"
+placeholder="अपना पूरा पता लिखें..."
+rows="4"
+style="width:90%; padding:12px; border-radius:8px;"></textarea>
+
+<p>पता खाली छोड़ने पर दुकान से सामान ले सकते हैं।</p>
+</section>
+    <script>
 function payUPI() {
   let amount = document.getElementById("payAmount").value;
 
