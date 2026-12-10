@@ -458,14 +458,16 @@ box.dataset.openCategory = category;
      [1, 5, 10].forEach(function(kg) {
          let packPrice = kg === 1 ? 40 : kg === 5 ? 200 : 380;
             html += `
-                <div class="product">
-                    <p>कीमत: ₹${packPrice}</p>
-                    <button onclick="addCart('${brand} ${name} ${kg} kg', ${packPrice})">
-                    
-                        कार्ट में जोड़ें
-                    </button>
-                </div>
-            `;
+<div class="product">
+<h3>${brand} ${name}</h3>
+<p>${kg} किलो का पैकेट</p>
+<p>कीमत: ₹${packPrice}</p>
+<button onclick="addCart('${brand} ${name} ${kg} kg', ${packPrice})">
+कार्ट में जोड़ें
+</button>
+</div>
+`;
+
         });
     });
 
