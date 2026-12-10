@@ -205,32 +205,6 @@ function addCart(name, price) {
     alert(itemName + " कार्ट में जुड़ गया। कुल कीमत ₹" + totalPrice);
 }
 
-
-(["आटा", "चावल", "दाल", "चीनी"].includes(name)) {
-    kg = Number(prompt(name + " कितने किलो चाहिए?"));
-
-    if (!kg || kg <= 0) {
-      alert("कृपया सही किलो डालें।");
-      return;
-    }
-  }
-
-  let totalPrice = price * kg;
-  let itemName = ["आटा", "चावल", "दाल", "चीनी"].includes(name)
-  ? name + " (" + kg + " किलो)"
-  : name;
-
-  cart++;
-  cartItems.push({
-    name: itemName,
-    price: totalPrice
-  });
-
-  document.getElementById("count").innerText = cart;
-
-  alert(itemName + " कार्ट में जुड़ गया। कुल कीमत ₹" + totalPrice);
-}
-
 function showCart() {
   let message = "🛒 आपका कार्ट:\n\n";
   let total = 0;
@@ -301,7 +275,7 @@ function searchProducts() {
         alert("Demo Payment Successful!");
     }
 }
-</script
+</script>
 <section id="recharge" style="padding:25px; background:#f1f5f9;">
   <h2>📱 Recharge & Bill Payment</h2>
 
