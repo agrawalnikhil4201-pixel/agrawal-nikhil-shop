@@ -340,7 +340,14 @@ function showCategory(category) {
     }
 
     popular.style.display = "none";
+if (box.dataset.openCategory === category) {
+    box.innerHTML = "";
+    box.dataset.openCategory = "";
+    popular.style.display = "block";
+    return;
+}
 
+box.dataset.openCategory = category;
     let products = {
         "किराना": [
             ["🌾", "आटा", 50],
