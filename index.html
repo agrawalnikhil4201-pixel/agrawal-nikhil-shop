@@ -218,11 +218,39 @@ function showCart() {
         alert("आपका कार्ट अभी खाली है।");
         return;
     }
+    
+let cartList = "🛒 आपका कार्ट:\n\n";
 
-    cartItems.forEach(function(item) {
-        message += item.name + " - ₹" + item.price + "\n";
-        total += Number(item.price);
-    });
+cartItems.forEach(function(item, index) {
+    cartList += (index + 1) + ". " + item.name + " - ₹" + item.price + "\n";
+});
+
+let removeChoice = prompt(
+    cartList + "\nजिस सामान को हटाना है उसका नंबर लिखें। कुछ नहीं हटाना तो खाली छोड़ें:"
+);
+
+if (removeChoice !== null && removeChoice.trim() !== "") {
+    let removeIndex = Number(removeChoice) - 1;
+
+    if (Number.isInteger(removeIndex) && removeIndex >= 0 && removeIndex < cartItems.length) {
+        let removedItem = cartItems.splice(removeIndex, 1)[0];
+
+        cart = cartItems.length;
+        document.getElementById("count").innerText = cart;
+
+        alert(removedItem.name + " कार्ट से हटा दिया गया।");
+        return;
+    } else {
+        alert("कृपया सही सामान का नंबर लिखें।");
+        return;
+    }
+}
+
+cartItems.forEach(function(item) {
+    message += item.name + " - ₹" + item.price + "\n";
+    total += Number(item.price);
+});
+    
 
     let customerName = prompt("ग्राहक का नाम लिखें:");
     if (!customerName) return;
