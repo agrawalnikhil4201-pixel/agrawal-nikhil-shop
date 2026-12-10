@@ -223,7 +223,14 @@ let mobile = prompt("ग्राहक का मोबाइल नंबर �
 if (!/^[0-9]{10}$/.test(mobile)) {
     alert("कृपया सही 10 अंकों का मोबाइल नंबर लिखें।");
     return;
+    let address = prompt("डिलीवरी एड्रेस लिखें। दुकान से सामान लेना है तो खाली छोड़ दें:");
+
+if (address && address.trim() !== "") {
+    message += "\nडिलीवरी एड्रेस: " + address;
+} else {
+    message += "\nडिलीवरी: दुकान से पिकअप";
 }
+
   message += "\nकुल कीमत: ₹" + total;
   if (confirm(message + "\n\nपेमेंट करने के लिए OK दबाएं।")) {
     document.getElementById("payment").scrollIntoView({
