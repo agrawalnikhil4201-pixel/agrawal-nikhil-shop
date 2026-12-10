@@ -172,9 +172,38 @@ function demoUPI(amount) {
 
 let cart = 0;
 let cartItems = [];
-
 function addCart(name, price) {
+function addCart(name, price) {
+    let totalPrice = Number(price);
+    let itemName = name;
 
+    if (!Number.isFinite(totalPrice) || totalPrice <= 0) {
+        alert("कीमत सही नहीं है");
+        return;
+    }
+
+    if (["आटा", "चावल", "दाल", "चीनी"].includes(name)) {
+        let kg = Number(prompt(name + " कितने किलो चाहिए?"));
+
+        if (!kg || kg <= 0) {
+            alert("सही किलो डालें");
+            return;
+        }
+
+        totalPrice = totalPrice * kg;
+        itemName = name + " (" + kg + " किलो)";
+    }
+
+    cartItems.push({
+        name: itemName,
+        price: totalPrice
+    });
+
+    cart = cartItems.length;
+    document.getElementById("count").innerText = cart;
+
+    alert(itemName + " कार्ट में जुड़ गया। कुल कीमत ₹" + totalPrice);
+}
   let kg = 1;
 
   if (["आटा", "चावल", "दाल", "चीनी"].includes(name)) {
