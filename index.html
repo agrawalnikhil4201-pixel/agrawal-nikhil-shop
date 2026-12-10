@@ -482,7 +482,17 @@ box.dataset.openCategory = category;
 
     options.forEach(function(brand) {
      [1, 5, 10].forEach(function(kg) {
-         let packPrice = kg === 1 ? 40 : kg === 5 ? 200 : 380;
+         let packPrice;
+
+if (name === "दाल") {
+    packPrice = kg === 1 ? 140 : kg === 5 ? 680 : 1290;
+}
+else if (name === "चीनी") {
+    packPrice = kg === 1 ? 65 : kg === 5 ? 318 : 620;
+}
+else {
+    packPrice = kg === 1 ? 40 : kg === 5 ? 200 : 380;
+}
             html += `
 <div class="product">
 <h3>${brand} ${name}</h3>
