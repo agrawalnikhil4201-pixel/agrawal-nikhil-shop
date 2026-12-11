@@ -223,12 +223,18 @@ function addCart(name, price) {
     alert(itemName + " कार्ट में जुड़ गया। कुल कीमत ₹" + totalPrice);
 }
 
-function addCart() {
-    cart++;
+    cartItems.push({
+        name: itemName,
+        price: totalPrice
+    });
+
+    cart = cartItems.length;
     document.getElementById("count").innerText = cart;
-    alert("सामान कार्ट में जुड़ गया!");
+    showCart();
+    alert(itemName + " कार्ट में जुड़ गया। कुल कीमत ₹" + totalPrice);
 }
 
+function showCart() {
 function showCart() {
     let panel = document.getElementById("cartPanel");
     let list = document.getElementById("cartItemsList");
