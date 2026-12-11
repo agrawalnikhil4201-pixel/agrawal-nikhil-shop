@@ -706,6 +706,16 @@ function showBrandPacks(brand, name, category) {
 
     box.innerHTML = html;
 }
-     
+  function goHome() {
+    document.getElementById("category-products").innerHTML = "";
+    document.getElementById("category-products").dataset.openCategory = "";
+
+    document.getElementById("products").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+  }   
  </script>
      
