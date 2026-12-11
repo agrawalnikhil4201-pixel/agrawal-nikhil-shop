@@ -256,7 +256,13 @@ function showCart() {
     list.innerHTML = html;
 }
 
-function removeCartItem(index) {
+    cartItems.splice(index, 1);
+
+    cart = cartItems.length;
+    document.getElementById("count").innerText = cart;
+
+    showCart();
+    }
     
 function checkoutCart() {
     if (cartItems.length === 0) {
