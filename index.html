@@ -217,7 +217,7 @@ function addCart(name, price) {
 
     cart = cartItems.length;
     document.getElementById("count").innerText = cart;
-
+showCart();
     alert(itemName + " कार्ट में जुड़ गया। कुल कीमत ₹" + totalPrice);
 }
 
@@ -255,7 +255,7 @@ function showCart() {
     html += "<h3>कुल सामान: ₹" + total + "</h3>";
 
 html += '<button onclick="checkoutCart()" style="background:green;color:white;padding:12px 20px;border:0;border-radius:8px;font-size:18px;">ऑर्डर करें / पेमेंट करें</button>';
-
+}
 list.innerHTML = html;
 function removeCartItem(index) {
 cartItems.splice(index, 1);
@@ -606,3 +606,4 @@ else {
   <p>UPI ID: BHARATPE2B0X0A1B6C0C1175@unitype</p>
 </section>
 </body></html>
+by
