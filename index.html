@@ -451,7 +451,7 @@ function payUPI() {
 </script>
  <script>
 function showCategory(category) {
-    alert("कैटेगरी क्लिक हुई: " + category);
+ alert("कैटेगरी क्लिक हुई: " + category);
     category = category.trim();
 
     let box = document.getElementById("category-products");
@@ -532,7 +532,7 @@ box.dataset.openCategory = category;
     ["🧊", "फ्रिज", 18000],
     ["🧺", "वॉशिंग मशीन", 15000]
 ],
-    };
+    }
 
     let items = products[category];
 
@@ -550,7 +550,7 @@ box.dataset.openCategory = category;
                 ब्रांड देखें
             </button>
         </div>
-    `;
+    
 });
     html += `
         <button onclick="showCategory('वापस')">
