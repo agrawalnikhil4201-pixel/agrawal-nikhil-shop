@@ -257,40 +257,42 @@ function showCart() {
 }
 
 function removeCartItem(index) {
-    cartItems.splice(index, 1);
-
-    cart = cartItems.length;
-    document.getElementById("count").innerText = cart;
-
-    showCart();
-}
-
-cartItems.forEach(function(item) {
-    message += item.name + " - ₹" + item.price + "\n";
-    total += Number(item.price);
-});
     
+function checkoutCart() {
+    if (cartItems.length === 0) {
+        alert("आपका कार्ट खाली है!");
+        return;
+    }
+
+    let message = "🛒 आपका कार्ट:\n\n";
+    let total = 0;
+
+    cartItems.forEach(function(item) {
+        message += item.name + " - ₹" + item.price + "\n";
+        total += Number(item.price);
+    });
 
     let customerName = prompt("ग्राहक का नाम लिखें:");
     if (!customerName) return;
 
     let mobile = prompt("ग्राहक का मोबाइल नंबर लिखें:");
-
     if (!/^[0-9]{10}$/.test(mobile)) {
-        alert("कृपया सही 10 अंकों का मोबाइल नंबर लिखें।");
+        alert("कृपया सही 10 अंकों का मोबाइल नंबर लिखें");
         return;
     }
 
     let address = prompt(
         "डिलीवरी एड्रेस लिखें। दुकान से सामान लेना है तो खाली छोड़ दें:"
     );
-  let deliveryCharge = 0;
 
-if (address && address.trim() !== "") {
-    deliveryCharge = 10;
-}
+    let deliveryCharge = 0;
 
-total = total + deliveryCharge;
+    if (address && address.trim() !== "") {
+        deliveryCharge = 10;
+    }
+
+    total = total + deliveryCharge;
+
     if (address && address.trim() !== "") {
         message += "\nडिलीवरी एड्रेस: " + address;
     } else {
@@ -301,12 +303,13 @@ total = total + deliveryCharge;
     message += "\nमोबाइल: " + mobile;
     message += "\nकुल कीमत: ₹" + total;
 
-    if (confirm(message + "\n\nपेमेंट करने के लिए OK दबाएँ।")) {
+    if (confirm(message + "\n\nपेमेंट करने के लिए OK दबाएँ")) {
         document.getElementById("payment").scrollIntoView({
             behavior: "smooth"
         });
     }
 }
+    
 function searchProducts() {
     let value = document.getElementById("search").value.toLowerCase();
     let products = document.querySelectorAll(".product");
