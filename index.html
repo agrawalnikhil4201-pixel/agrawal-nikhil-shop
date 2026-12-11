@@ -455,8 +455,6 @@ function payUPI() {
 function showCategory(category)
 {
     alert("Category clicked!");
-  alert("Category button working!");    
- alert("कैटेगरी क्लिक हुई: " + category);
     category = category.trim();
 
     let box = document.getElementById("category-products");
@@ -467,7 +465,7 @@ function showCategory(category)
         popular.style.display = "block";
         return;
     }
-     if (box.dataset.openCategory === category) {
+   if (box.dataset.openCategory === category) { 
     box.innerHTML = "";
     box.dataset.openCategory = "";
     popular.style.display = "block";
