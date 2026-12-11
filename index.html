@@ -672,21 +672,3 @@ function showBrandPacks(brand, name, category) {
 `;
 
 box.innerHTML = html;
-    }
-        if (name === "दाल") {
-            packPrice = kg === 1 ? 140 : kg === 5 ? 680 : 1290;
-        } else if (name === "चीनी") {
-            packPrice = kg === 1 ? 65 : kg === 5 ? 318 : 620;
-        } else {
-            packPrice = kg === 1 ? 40 : kg === 5 ? 200 : 380;
-        }
-
-        let photo = brand === "आशीर्वाद"
-            ? "Screenshot_20261210_182559.jpg"
-            : brand === "पतंजलि"
-            ? "Screenshot_20261210_182609.jpg"
-            : brand === "शक्ति भोग"
-            ? "Screenshot_20261210_182627.jpg"
-            : brand === "अन्नपूर्णा"
-            ? "Screenshot_20261210_182619.jpg"
-            : "";
