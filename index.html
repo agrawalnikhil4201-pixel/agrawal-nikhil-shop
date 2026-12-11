@@ -584,51 +584,85 @@ box.dataset.openCategory = category;
     let options = brands[name] || ["साधारण", "प्रीमियम"];
     let html = "<h2>" + name + " के ब्रांड चुनें</h2>";
 
-    options.forEach(function(brand) {
-     [1, 5, 10].forEach(function(kg) {
-         let packPrice;
+    
+options.forEach(function(brand) {
+    html += `
+        <div class="product">
+            <h3>${brand} ${name}</h3>
+            <button type="button"
+                onclick="showBrandPacks('${brand}', '${name}', '${category}')">
+                पैकेट देखें
+            </button>
+        </div>
+    `;
+});
 
-if (name === "दाल") {
-    packPrice = kg === 1 ? 140 : kg === 5 ? 680 : 1290;
-}
-else if (name === "चीनी") {
-    packPrice = kg === 1 ? 65 : kg === 5 ? 318 : 620;
-}
-else {
-    packPrice = kg === 1 ? 40 : kg === 5 ? 200 : 380;
-}
-            html += `
-<div class="product">
-<h3>${brand} ${name}</h3>
-<img src="${brand === 'आशीर्वाद' ? 'Screenshot_20261210_182559.jpg' : brand === 'पतंजलि' ?
-            'Screenshot_20261210_182609.jpg' : brand === 'शक्ति भोग' ? 'Screenshot_20261210_182627.jpg' 
-            : brand === 'अन्नपूर्णा' ? 'Screenshot_20261210_182619.jpg' : ''}" alt="${brand}"
-            style="width:140px;height:140px;object-fit:contain;">
-<p>${kg} किलो का पैकेट</p>
-<p>कीमत: ₹${packPrice}</p>
-<button type="button" onclick="addCart('${brand} ${name} ${kg} kg', ${packPrice})">
-कार्ट में जोड़ें
-</button>
-</div>
+html += `
+    <button onclick="showCategory('${category}')">
+        वापस जाएँ
+    </button>
 `;
 
-        });
+document.getElementById("category-products").innerHTML = html;
+    }
+     
+function showBrandPacks(brand, name, category) {
+    let box = document.getElementById("category-products");
+    let key = brand + "-" + name;
+
+    if (box.dataset.openBrand === key) {
+        box.dataset.openBrand = "";
+        showBrands(name, 0, category);
+        return;
+    }
+
+    box.dataset.openBrand = key;
+
+    let html = "<h2>" + brand + " " + name + " के पैकेट</h2>";
+
+    [1, 5, 10].forEach(function(kg) {
+        let packPrice;
+
+        if (name === "दाल") {
+            packPrice = kg === 1 ? 140 : kg === 5 ? 680 : 1290;
+        } else if (name === "चीनी") {
+            packPrice = kg === 1 ? 65 : kg === 5 ? 318 : 620;
+        } else {
+            packPrice = kg === 1 ? 40 : kg === 5 ? 200 : 380;
+        }
+
+        let photo = brand === "आशीर्वाद"
+            ? "Screenshot_20261210_182559.jpg"
+            : brand === "पतंजलि"
+            ? "Screenshot_20261210_182609.jpg"
+            : brand === "शक्ति भोग"
+            ? "Screenshot_20261210_182627.jpg"
+            : brand === "अन्नपूर्णा"
+            ? "Screenshot_20261210_182619.jpg"
+            : "";
+
+        html += `
+            <div class="product">
+                <h3>${brand} ${name}</h3>
+                ${photo ? `<img src="${photo}" alt="${brand}"
+                    style="width:140px;height:140px;object-fit:contain;">` : ""}
+                <p>${kg} किलो का पैकेट</p>
+                <p>कीमत: ₹${packPrice}</p>
+                <button onclick="addCart('${brand} ${name} ${kg} kg', ${packPrice})">
+                    कार्ट में जोड़ें
+                </button>
+            </div>
+        `;
     });
 
-    html += `<button onclick="showCategory('${category}')">वापस जाएँ</button>`;
-    document.getElementById("category-products").innerHTML = html;
-    }
+    html += `
+        <button onclick="showBrands('${name}', 0, '${category}')">
+            वापस ब्रांड पर जाएँ
+        </button>
+    `;
+
+    box.innerHTML = html;
+}
+     
  </script>
-    
-        </section>
-<button onclick="alert('Welcome to Agrawal nikhil Shop!')">d
-    Click Me
-</button>
-<section id="payment" style="text-align:center; padding:25px; background:white;">
-  <h2>ऑनलाइन पेमेंट करें</h2>
-  <p>कृपया BharatPe QR कोड स्कैन करें</p>
-  <img src="bharatpe-qr.jpg" alt="BharatPe QR Code" width="250">
-  <p>UPI ID: BHARATPE2B0X0A1B6C0C1175@unitype</p>
-</section>
-</body></html>
-by
+     
