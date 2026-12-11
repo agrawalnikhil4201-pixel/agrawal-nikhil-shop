@@ -254,9 +254,10 @@ function showCart() {
 
     html += "<h3>कुल सामान: ₹" + total + "</h3>";
 
-html += '<button onclick="checkoutCart()" style="background:green;color:white;padding:12px 20px;border:0;border-radius:8px;font-size:18px;">ऑर्डर करें / पेमेंट करें</button>';
-}
+html += '<button onclick="checkoutCart()">ऑर्डर करें / पेमेंट करें</button>';
+
 list.innerHTML = html;
+}
 function removeCartItem(index) {
 cartItems.splice(index, 1);
 
