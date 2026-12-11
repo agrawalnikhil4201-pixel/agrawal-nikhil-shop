@@ -654,7 +654,25 @@ function showBrandPacks(brand, name, category) {
 
     [1, 5, 10].forEach(function(kg) {
         let packPrice;
+    html += `
+    <button onclick="showBrands('${name}', 0, '${category}')">
+        वापस ब्रांड पर जाएँ
+    </button>
 
+    <button onclick="goHome()" style="
+        background:green;
+        color:white;
+        padding:15px;
+        width:100%;
+        margin-top:15px;
+        border-radius:10px;
+        font-size:18px;">
+        🏠 होम पर जाएँ
+    </button>
+`;
+
+box.innerHTML = html;
+    }
         if (name === "दाल") {
             packPrice = kg === 1 ? 140 : kg === 5 ? 680 : 1290;
         } else if (name === "चीनी") {
@@ -688,9 +706,10 @@ function showBrandPacks(brand, name, category) {
     });
 
     html += `
-        <button onclick="showBrands('${name}', 0, '${category}')">
-            वापस ब्रांड पर जाएँ
-            html += `
+    <button onclick="showBrands('${name}', 0, '${category}')">
+        वापस ब्रांड पर जाएँ
+    </button>
+
     <button onclick="goHome()" style="
         background:green;
         color:white;
@@ -702,21 +721,6 @@ function showBrandPacks(brand, name, category) {
         🏠 होम पर जाएँ
     </button>
 `;
-        </button>
-    `;
 
-    box.innerHTML = html;
+box.innerHTML = html;
 }
-  function goHome() {
-    document.getElementById("category-products").innerHTML = "";
-    document.getElementById("category-products").dataset.openCategory = "";
-
-    document.getElementById("products").style.display = "block";
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-  }   
- </script>
-     
