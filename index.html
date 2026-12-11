@@ -268,14 +268,15 @@ cartItems.splice(index, 1);
     showCart();
     }
     
+
 function checkoutCart() {
     if (cartItems.length === 0) {
         alert("आपका कार्ट खाली है!");
         return;
     }
 
-    let message = "🛒 आपका कार्ट:\n\n";
     let total = 0;
+    let message = "आपका ऑर्डर:\n\n";
 
     cartItems.forEach(function(item) {
         message += item.name + " - ₹" + item.price + "\n";
@@ -283,42 +284,65 @@ function checkoutCart() {
     });
 
     let customerName = prompt("ग्राहक का नाम लिखें:");
-    if (!customerName) return;
+    if (!customerName || customerName.trim() === "") return;
 
-    let mobile = prompt("ग्राहक का मोबाइल नंबर लिखें:");
+    let mobile = prompt("10 अंकों का मोबाइल नंबर लिखें:");
     if (!/^[0-9]{10}$/.test(mobile)) {
         alert("कृपया सही 10 अंकों का मोबाइल नंबर लिखें");
         return;
     }
 
     let address = prompt(
-        "डिलीवरी एड्रेस लिखें। दुकान से सामान लेना है तो खाली छोड़ दें:"
+        "पूरा डिलीवरी एड्रेस लिखें।\nदुकान से सामान लेना है तो खाली छोड़ें:"
     );
 
-    let deliveryCharge = 0;
-
-    if (address && address.trim() !== "") {
-        deliveryCharge = 10;
-    }
-
-    total = total + deliveryCharge;
-
-    if (address && address.trim() !== "") {
-        message += "\nडिलीवरी एड्रेस: " + address;
-    } else {
-        message += "\nडिलीवरी: दुकान से पिकअप";
-    }
+    let deliveryCharge = (address && address.trim() !== "") ? 10 : 0;
+    total += deliveryCharge;
 
     message += "\nग्राहक: " + customerName;
     message += "\nमोबाइल: " + mobile;
+    message += "\nपता: " + (address || "दुकान से पिकअप");
+    message += "\nडिलीवरी चार्ज: ₹" + deliveryCharge;
     message += "\nकुल कीमत: ₹" + total;
 
-    if (confirm(message + "\n\nपेमेंट करने के लिए OK दबाएँ")) {
+    let paymentChoice = prompt(
+        message +
+        "\n\nपेमेंट का तरीका चुनें:\n1. Cash on Delivery\n2. Online Payment\n\n1 या 2 लिखें:"
+    );
+
+    if (paymentChoice === "1") {
+        if (!confirm("क्या आप Cash on Delivery का ऑर्डर देना चाहते हैं?")) {
+            return;
+        }
+
+        alert(
+            "आपका COD ऑर्डर तैयार है!\n" +
+            "कुल राशि: ₹" + total +
+            "\nसामान मिलने पर नकद भुगतान करें।"
+        );
+
+        cartItems = [];
+        cart = 0;
+        document.getElementById("count").innerText = cart;
+        showCart();
+    }
+    else if (paymentChoice === "2") {
+        document.getElementById("payAmount").value = total;
+
+        document.getElementById("deliveryAddress").value =
+            address || "दुकान से पिकअप";
+
         document.getElementById("payment").scrollIntoView({
             behavior: "smooth"
         });
+
+        alert("अब BharatPe QR Code से भुगतान करें।");
+    }
+    else {
+        alert("कृपया 1 या 2 चुनें।");
     }
 }
+    
     
 function searchProducts() {
     let value = document.getElementById("search").value.toLowerCase();
