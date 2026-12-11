@@ -610,13 +610,44 @@ function showBrandPacks(brand, name, category) {
     let box = document.getElementById("category-products");
     let key = brand + "-" + name;
 
-    if (box.dataset.openBrand === key) {
+    let oldPacks = document.getElementById("brand-packs");
+
+    if (oldPacks && box.dataset.openBrand === key) {
+        oldPacks.remove();
         box.dataset.openBrand = "";
-        showBrands(name, 0, category);
         return;
     }
 
+    if (oldPacks) {
+        oldPacks.remove();
+    }
+
     box.dataset.openBrand = key;
+
+    let packBox = document.createElement("div");
+    packBox.id = "brand-packs";
+    packBox.innerHTML = "<h2>" + brand + " " + name + " के पैकेट</h2>";
+
+    box.appendChild(packBox);
+
+    // पैकेट के कार्ड नीचे दिखाने के लिए
+    let packs = [1, 5, 10];
+
+    packs.forEach(function(kg) {
+        let price = kg === 1 ? 40 : kg === 5 ? 200 : 380;
+
+        packBox.innerHTML += `
+            <div class="product">
+                <h3>${brand} ${name}</h3>
+                <p>${kg} किलो का पैकेट</p>
+                <p>कीमत: ₹${price}</p>
+                <button onclick="addCart('${brand} ${name} ${kg} kg', ${price})">
+                    कार्ट में जोड़ें
+                </button>
+            </div>
+        `;
+    });
+}
 
     let html = "<h2>" + brand + " " + name + " के पैकेट</h2>";
 
