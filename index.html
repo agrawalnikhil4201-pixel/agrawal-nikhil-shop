@@ -255,7 +255,8 @@ function showCart() {
     html += "<h3>कुल सामान: ₹" + total + "</h3>";
     list.innerHTML = html;
 }
-
+function removeCartItem(index) {
+cartItems.splice(index, 1);
     cartItems.splice(index, 1);
 
     cart = cartItems.length;
