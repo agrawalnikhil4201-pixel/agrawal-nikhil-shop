@@ -222,39 +222,47 @@ function addCart(name, price) {
 }
 
 function showCart() {
-    let message = "🛒 आपका कार्ट:\n\n";
-    let total = 0;
+    let panel = document.getElementById("cartPanel");
+    let list = document.getElementById("cartItemsList");
+
+    panel.style.display = "block";
 
     if (cartItems.length === 0) {
-        alert("आपका कार्ट अभी खाली है।");
+        list.innerHTML = "आपका कार्ट खाली है।";
         return;
     }
-    
-let cartList = "🛒 आपका कार्ट:\n\n";
 
-cartItems.forEach(function(item, index) {
-    cartList += (index + 1) + ". " + item.name + " - ₹" + item.price + "\n";
-});
+    let total = 0;
+    let html = "";
 
-let removeChoice = prompt(
-    cartList + "\nजिस सामान को हटाना है उसका नंबर लिखें। कुछ नहीं हटाना तो खाली छोड़ें:"
-);
+    cartItems.forEach(function(item, index) {
+        total += Number(item.price);
 
-if (removeChoice !== null && removeChoice.trim() !== "") {
-    let removeIndex = Number(removeChoice) - 1;
+        html += `
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:12px; border-bottom:1px solid #ddd; gap:10px;">
+                <div>
+                    <b>${item.name}</b><br>
+                    ₹${item.price}
+                </div>
+                <button onclick="removeCartItem(${index})"
+                style="background:red;color:white;padding:8px;border:0;border-radius:6px;">
+                    Remove
+                </button>
+            </div>
+        `;
+    });
 
-    if (Number.isInteger(removeIndex) && removeIndex >= 0 && removeIndex < cartItems.length) {
-        let removedItem = cartItems.splice(removeIndex, 1)[0];
+    html += "<h3>कुल सामान: ₹" + total + "</h3>";
+    list.innerHTML = html;
+}
 
-        cart = cartItems.length;
-        document.getElementById("count").innerText = cart;
+function removeCartItem(index) {
+    cartItems.splice(index, 1);
 
-        alert(removedItem.name + " कार्ट से हटा दिया गया।");
-        return;
-    } else {
-        alert("कृपया सही सामान का नंबर लिखें।");
-        return;
-    }
+    cart = cartItems.length;
+    document.getElementById("count").innerText = cart;
+
+    showCart();
 }
 
 cartItems.forEach(function(item) {
