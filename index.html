@@ -649,25 +649,3 @@ function showBrandPacks(brand, name, category) {
         `;
     });
 }
-
-    let html = "<h2>" + brand + " " + name + " के पैकेट</h2>";
-
-    [1, 5, 10].forEach(function(kg) {
-        let packPrice;
-    html += `
-    <button onclick="showBrands('${name}', 0, '${category}')">
-        वापस ब्रांड पर जाएँ
-    </button>
-
-    <button onclick="goHome()" style="
-        background:green;
-        color:white;
-        padding:15px;
-        width:100%;
-        margin-top:15px;
-        border-radius:10px;
-        font-size:18px;">
-        🏠 होम पर जाएँ
-    </button>
-`;
-         box.innerHTML = html; 
