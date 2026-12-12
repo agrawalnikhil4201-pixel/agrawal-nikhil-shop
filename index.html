@@ -21,9 +21,7 @@ document.querySelectorAll('#categories .category-btn').forEach(button => {
 <body>
 
 <header>
-    <div class="logo">
-  <span>🛒 Agrawal Nikhil Shop 🛍️</span>
-    </div>
+    <div class="logo">🛒 Agrawal nikhil  Shop</div>
 
     <div class="search">
         <input type="text" id="search" placeholder="सामान खोजें...">
@@ -34,18 +32,12 @@ document.querySelectorAll('#categories .category-btn').forEach(button => {
   🛒 Cart (<span id="count">0</span>)
 </div>
 </header>
-    <div id="cartPanel" style="display:none; padding:15px; background:white;">
-    <h2>🛒 आपका कार्ट</h2>
-    <div id="cartItemsList"></div>
-    </div>
 <div class="wallet">
   💰 My Wallet: ₹
   <span id="walletBalance">0</span>
   <button onclick="addMoney()">Add Money</button>
 </div>
-<div class="shop-name">
-    <span>🛒 Agrawal Nikhil Shop 🛍️</span>
-</div>
+
 <nav>
     <a href="#">होम</a>
     <a href="#categories">कैटेगरी</a>
@@ -69,24 +61,16 @@ document.querySelectorAll('#categories .category-btn').forEach(button => {
     <div>🚚 तेज डिलीवरी</div>
     <div>🔒 सुरक्षित खरीदारी</div>
     <div>⭐ अच्छी क्वालिटी</div>
-    <p>
-  📞 ग्राहक सहायता:
-  <a href="tel:7017492110">7017492110</a>
-    </p>
+    <div>📞 ग्राहक सहायता</div>
 </section>
 
 <section id="categories">
     <h2>Shop By Category</h2>
 
-    
-<div class="category-grid">
-    <button class="category-btn"
-    onclick="showCategory('किराना')"
-    style="background:blue; color:white;">
-    🛒 किराना
-    </button>
-</div>
-    
+    <div class="category-grid">
+    <button class="category-btn" onclick="showCategory('किराना')" style="background:blue; color:white; border:3px solid yellow;">
+🛒 किराना
+</button>
      <button class="category-btn" onclick="showCategory('नमकीन')"style="background:   blue; color: white; border: 3px solid yellow;">🍟
         नमकीन</button>
     <button class="category-btn" onclick="showCategory(' कोल्ड ड्रिंक')" style="background:blue; color:white; border:3px solid yellow;">🍬🥤 कोल्ड ड्रिंक </button>
@@ -94,11 +78,6 @@ document.querySelectorAll('#categories .category-btn').forEach(button => {
   <button class="category-btn" onclick="showCategory('पर्सनल केयर')"style="background:blue; color:white; border:3px solid yellow;">🧴 पर्सनल केयर</button>
     <button class="category-btn" onclick="showCategory(' घर का सामान')"style="background:blue; color:white; border:3px solid yellow;">🏠 घर का सामान</button>
     </div>
-    <button class="category-btn"
-onclick="showCategory('फर्नीचर')"
-style="background:blue;color:white;border:3px solid yellow;">
-🛋️ फर्नीचर
-    </button>
 </section>
 <div id="category-products"></div>
 <section id="products">
@@ -193,182 +172,66 @@ function demoUPI(amount) {
 
 let cart = 0;
 let cartItems = [];
-    
+
 function addCart(name, price) {
-    let totalPrice = Number(price);
-    let itemName = name;
 
-    if (!Number.isFinite(totalPrice) || totalPrice <= 0) {
-        alert("कीमत सही नहीं है");
-        return;
+  let kg = 1;
+
+  if (["आटा", "चावल", "दाल", "चीनी"].includes(name)) {
+    kg = Number(prompt(name + " कितने किलो चाहिए?"));
+
+    if (!kg || kg <= 0) {
+      alert("कृपया सही किलो डालें।");
+      return;
     }
+  }
 
-    if (["आटा", "चावल", "दाल", "चीनी"].includes(name)) {
-        let kg = Number(prompt(name + " कितने किलो चाहिए?"));
+  let totalPrice = price * kg;
+  let itemName = ["आटा", "चावल", "दाल", "चीनी"].includes(name)
+  ? name + " (" + kg + " किलो)"
+  : name;
 
-        if (!kg || kg <= 0) {
-            alert("सही किलो डालें");
-            return;
-        }
+  cart++;
+  cartItems.push({
+    name: itemName,
+    price: totalPrice
+  });
 
-        totalPrice = totalPrice * kg;
-        itemName = name + " (" + kg + " किलो)";
-    }
+  document.getElementById("count").innerText = cart;
 
-    cartItems.push({
-        name: itemName,
-        price: totalPrice
-    });
-    {
-        cart = cartItems.length;
-    document.getElementById("count").innerText = cart;
-    showCart();
-    alert(itemName + " कार्ट में जुड़ गया। कुल कीमत ₹" + totalPrice);
-}
-
-        cartItems.push({
-        name: itemName,
-        price: totalPrice
-    });
-
-    cart = cartItems.length;
-    document.getElementById("count").innerText = cart;
-    showCart();
-    alert(itemName + " कार्ट में जुड़ गया। कुल कीमत ₹" + totalPrice);
+  alert(itemName + " कार्ट में जुड़ गया। कुल कीमत ₹" + totalPrice);
 }
 
 function showCart() {
+  let message = "🛒 आपका कार्ट:\n\n";
+  let total = 0;
 
-    cart = cartItems.length;
-    document.getElementById("count").innerText = cart;
-    showCart();
-    alert(itemName + " कार्ट में जुड़ गया। कुल कीमत ₹" + totalPrice);
+  if (cartItems.length === 0) {
+    alert("आपका कार्ट अभी खाली है।");
+    return;
+  }
+
+  cartItems.forEach(function(item) {
+    message += item.name + " - ₹" + item.price + "\n";
+    total += item.price;
+  });
+
+ let customerName = prompt("ग्राहक का नाम लिखें:");
+if (!customerName) return;
+
+let mobile = prompt("ग्राहक का मोबाइल नंबर लिखें:");
+if (!/^[0-9]{10}$/.test(mobile)) {
+    alert("कृपया सही 10 अंकों का मोबाइल नंबर लिखें।");
+    return;
 }
-
-function showCart() {
-function showCart() {
-    let panel = document.getElementById("cartPanel");
-    let list = document.getElementById("cartItemsList");
-
-    panel.style.display = "block";
-
-    if (cartItems.length === 0) {
-        list.innerHTML = "आपका कार्ट खाली है।";
-        return;
-    }
-
-    let total = 0;
-    let html = "";
-
-    cartItems.forEach(function(item, index) {
-        total += Number(item.price);
-
-        html += `
-            <div style="display:flex; align-items:center; justify-content:space-between; padding:12px; border-bottom:1px solid #ddd; gap:10px;">
-                <div>
-                    <b>${item.name}</b><br>
-                    ₹${item.price}
-                </div>
-                <button onclick="removeCartItem(${index})"
-                style="background:red;color:white;padding:8px;border:0;border-radius:6px;">
-                    Remove
-                </button>
-            </div>
-        `;
+  message += "\nकुल कीमत: ₹" + total;
+  if (confirm(message + "\n\nपेमेंट करने के लिए OK दबाएं।")) {
+    document.getElementById("payment").scrollIntoView({
+        behavior: "smooth"
     });
-
-    html += "<h3>कुल सामान: ₹" + total + "</h3>";
-
-html += '<button onclick="checkoutCart()">ऑर्डर करें / पेमेंट करें</button>';
-
-list.innerHTML = html;
 }
-function removeCartItem(index) {
-cartItems.splice(index, 1);
-
-
-    cart = cartItems.length;
-    document.getElementById("count").innerText = cart;
-
-    showCart();
-    }
-    
-
-function checkoutCart() {
-    if (cartItems.length === 0) {
-        alert("आपका कार्ट खाली है!");
-        return;
-    }
-
-    let total = 0;
-    let message = "आपका ऑर्डर:\n\n";
-
-    cartItems.forEach(function(item) {
-        message += item.name + " - ₹" + item.price + "\n";
-        total += Number(item.price);
-    });
-
-    let customerName = prompt("ग्राहक का नाम लिखें:");
-    if (!customerName || customerName.trim() === "") return;
-
-    let mobile = prompt("10 अंकों का मोबाइल नंबर लिखें:");
-    if (!/^[0-9]{10}$/.test(mobile)) {
-        alert("कृपया सही 10 अंकों का मोबाइल नंबर लिखें");
-        return;
-    }
-
-    let address = prompt(
-        "पूरा डिलीवरी एड्रेस लिखें।\nदुकान से सामान लेना है तो खाली छोड़ें:"
-    );
-
-    let deliveryCharge = (address && address.trim() !== "") ? 10 : 0;
-    total += deliveryCharge;
-
-    message += "\nग्राहक: " + customerName;
-    message += "\nमोबाइल: " + mobile;
-    message += "\nपता: " + (address || "दुकान से पिकअप");
-    message += "\nडिलीवरी चार्ज: ₹" + deliveryCharge;
-    message += "\nकुल कीमत: ₹" + total;
-
-    let paymentChoice = prompt(
-        message +
-        "\n\nपेमेंट का तरीका चुनें:\n1. Cash on Delivery\n2. Online Payment\n\n1 या 2 लिखें:"
-    );
-
-    if (paymentChoice === "1") {
-        if (!confirm("क्या आप Cash on Delivery का ऑर्डर देना चाहते हैं?")) {
-            return;
-        }
-
-        alert(
-            "आपका COD ऑर्डर तैयार है!\n" +
-            "कुल राशि: ₹" + total +
-            "\nसामान मिलने पर नकद भुगतान करें।"
-        );
-
-        cartItems = [];
-        cart = 0;
-        document.getElementById("count").innerText = cart;
-        showCart();
-    }
-    else if (paymentChoice === "2") {
-        document.getElementById("payAmount").value = total;
-
-        document.getElementById("deliveryAddress").value =
-            address || "दुकान से पिकअप";
-
-        document.getElementById("payment").scrollIntoView({
-            behavior: "smooth"
-        });
-
-        alert("अब BharatPe QR Code से भुगतान करें।");
-    }
-    else {
-        alert("कृपया 1 या 2 चुनें।");
-    }
 }
-    
-    
+
 function searchProducts() {
     let value = document.getElementById("search").value.toLowerCase();
     let products = document.querySelectorAll(".product");
@@ -402,7 +265,7 @@ function searchProducts() {
         alert("Demo Payment Successful!");
     }
 }
-</script>
+</script
 <section id="recharge" style="padding:25px; background:#f1f5f9;">
   <h2>📱 Recharge & Bill Payment</h2>
 
@@ -444,16 +307,7 @@ Recharge करें
   </button>
 
   <p id="paymentResult"></p>
-      <h3>📍 डिलीवरी एड्रेस (वैकल्पिक)</h3>
-
-<textarea id="deliveryAddress"
-placeholder="अपना पूरा पता लिखें..."
-rows="4"
-style="width:90%; padding:12px; border-radius:8px;"></textarea>
-
-<p>पता खाली छोड़ने पर दुकान से सामान ले सकते हैं।</p>
-</section>
-    <script>
+</section><script>
 function payUPI() {
   let amount = document.getElementById("payAmount").value;
 
@@ -473,11 +327,9 @@ function payUPI() {
     "कृपया नीचे QR कोड स्कैन करके ₹" + amount + " का भुगतान करें।" +
     '<br><img src="bharatpe-qr.jpg" width="250" alt="BharatPe QR Code">';
 }
- </script>
-<script>
-function showCategory(category)
-{
-
+</script>
+ <script>
+function showCategory(category) {
     category = category.trim();
 
     let box = document.getElementById("category-products");
@@ -488,7 +340,7 @@ function showCategory(category)
         popular.style.display = "block";
         return;
     }
-   if (box.dataset.openCategory === category) { 
+     if (box.dataset.openCategory === category) {
     box.innerHTML = "";
     box.dataset.openCategory = "";
     popular.style.display = "block";
@@ -502,10 +354,10 @@ box.dataset.openCategory = category;
         "किराना": [
             ["🌾", "आटा", 50],
             ["🍚", "चावल", 90],
-            ["🥣", "दाल", 135],
+            ["🥣", "दाल", 140],
             ["🍵", "चाय पत्ती", 50],
-            ["🧂", "नमक", 32],
-            ["🍬", "चीनी", 62],
+            ["🧂", "नमक", 20],
+            ["🍬", "चीनी", 65],
             ["🛢️", "खाने का तेल", 180],
             ["🌶️", "मसाले", 50]
         ],
@@ -548,9 +400,7 @@ box.dataset.openCategory = category;
     ["🧽", "स्क्रबर", 30],
     ["🧺", "टोकरी", 100],
     ["🕯️", "मोमबत्ती", 20]
-],
-
-"फर्नीचर": [
+  "फर्नीचर": [
 
     ["🛋️", "सोफा", 15000],
     ["🪑", "मेज", 5000],
@@ -560,119 +410,46 @@ box.dataset.openCategory = category;
 ],
     } ;
 
+
     let items = products[category];
+
     if (!items) return;
- let html = "<h2>🛒 " + category + " स्टोर</h2>";
+
+     let html = "<h2>🛒 " + category + " स्टोर</h2>";
+
     items.forEach(function(item) {
-    html += `
-        <div class="product">
-            <div class="product-img">${item[0]}</div>
-            <h3>${item[1]}</h3>
-            <p>₹${item[2]}</p>
-            <button onclick="showBrands('${item[1]}', ${item[2]}, '${category}')">
-                ब्रांड देखें
-            </button>
-        </div>
-    `;
-});
-
-html += `
-    <button onclick="showCategory('वापस')">
-        वापस जाएँ
-    </button>
-`;
-
-box.innerHTML = html;
-}
-    function showBrands(name, price, category) {
-    let brands = {
-        "आटा": ["आशीर्वाद", "पतंजलि", "शक्ति भोग", "अन्नपूर्णा"],
-        "चावल": ["इंडिया गेट", "दावत", "कोहिनूर", "लोकवन"],
-        "दाल": ["टाटा संपन्न", "पतंजलि", "लोकवन"],
-        "चाय पत्ती": ["टाटा टी", "रेड लेबल", "ताजमहल"],
-        "नमक": ["टाटा नमक", "आशीर्वाद"],
-        "चीनी": ["साधारण चीनी", "मिश्री"],
-        "खाने का तेल": ["फॉर्च्यून", "धारा", "पतंजलि"],
-        "मसाले": ["MDH", "एवरेस्ट", "पतंजलि"],
-        "आलू भुजिया": ["हल्दीराम", "बीकाजी"],
-        "मसाला मूंगफली": ["हल्दीराम", "बीकाजी"],
-        "कोल्ड ड्रिंक": ["कोका-कोला", "पेप्सी", "थम्स अप"],
-        "फ्रूट जूस": ["डाबर", "रियल", "ट्रॉपिकाना"],
-        "लड्डू": ["मिठाई दुकान", "ब्रांड पैक"],
-        "जलेबी": ["मिठाई दुकान"],
-        "शैम्पू": ["डव", "क्लिनिक प्लस", "हेड एंड शोल्डर्स"],
-        "साबुन": ["लाइफबॉय", "लक्स", "डव"],
-        "टूथपेस्ट": ["कोलगेट", "पेपटोडेंट", "डाबर"],
-        "झाड़ू": ["साधारण", "प्रीमियम"]
-    };
-
-    let options = brands[name] || ["साधारण", "प्रीमियम"];
-    let html = "<h2>" + name + " के ब्रांड चुनें</h2>";
-
-    
-options.forEach(function(brand) {
-    html += `
-        <div class="product">
-            <h3>${brand} ${name}</h3>
-            <button type="button"
-                onclick="showBrandPacks('${brand}', '${name}', '${category}')">
-                पैकेट देखें
-            </button>
-        </div>
-    `;
-});
-
-html += `
-    <button onclick="showCategory('${category}')">
-        वापस जाएँ
-    </button>
-`;
-
-document.getElementById("category-products").innerHTML = html;
-    }
-     
-function showBrandPacks(brand, name, category) {
-    let box = document.getElementById("category-products");
-    let key = brand + "-" + name;
-
-    let oldPacks = document.getElementById("brand-packs");
-
-    if (oldPacks && box.dataset.openBrand === key) {
-        oldPacks.remove();
-        box.dataset.openBrand = "";
-        return;
-    }
-
-    if (oldPacks) {
-        oldPacks.remove();
-    }
-
-    box.dataset.openBrand = key;
-
-    let packBox = document.createElement("div");
-    packBox.id = "brand-packs";
-    packBox.innerHTML = "<h2>" + brand + " " + name + " के पैकेट</h2>";
-
-    box.appendChild(packBox);
-
-    // पैकेट के कार्ड नीचे दिखाने के लिए
-    let packs = [1, 5, 10];
-
-    packs.forEach(function(kg) {
-        let price = kg === 1 ? 40 : kg === 5 ? 200 : 380;
-
-        packBox.innerHTML += `
+        html += `
             <div class="product">
-                <h3>${brand} ${name}</h3>
-                <p>${kg} किलो का पैकेट</p>
-                <p>कीमत: ₹${price}</p>
-                <button onclick="addCart('${brand} ${name} ${kg} kg', ${price})">
+                <div class="product-img">
+                    ${item[0]}
+                </div>
+                <h3>${item[1]}</h3>
+                <p>₹${item[2]}</p>
+                <button onclick="addCart('${item[1]}', ${item[2]})">
                     कार्ट में जोड़ें
                 </button>
             </div>
         `;
     });
+
+    html += `
+        <button onclick="showCategory('वापस')">
+            वापस जाएँ
+        </button>
+    `;
+
+    box.innerHTML = html;
 }
-</script>
-</body>
-</html>
+        </script>
+    
+        </section>
+<button onclick="alert('Welcome to Agrawal nikhil Shop!')">d
+    Click Me
+</button>
+<section id="payment" style="text-align:center; padding:25px; background:white;">
+  <h2>ऑनलाइन पेमेंट करें</h2>
+  <p>कृपया BharatPe QR कोड स्कैन करें</p>
+  <img src="bharatpe-qr.jpg" alt="BharatPe QR Code" width="250">
+  <p>UPI ID: BHARATPE2B0X0A1B6C0C1175@unitype</p>
+</section>
+</body></html>
