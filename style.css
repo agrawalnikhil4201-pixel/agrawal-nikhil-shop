@@ -906,3 +906,46 @@ font-weight: bold !important;
         grid-template-columns: repeat(2, 1fr);
     }
 }
+header {
+    background: #003366;
+    color: white;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    border-bottom: 3px solid #ffcc00;
+}
+
+header h1 {
+    color: #ffdf00;
+    font-size: 28px;
+    font-weight: bold;
+}
+footer {
+    background: #003366;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 3px solid #ffcc00;
+    margin-top: 30px;
+}
+
+footer h2 {
+    color: #ffdf00;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: white;
+    font-size: 15px;
+    margin: 8px 0;
+}
+@media (max-width: 768px) {
+    header {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+}
