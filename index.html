@@ -37,7 +37,7 @@ document.querySelectorAll('#categories .category-btn').forEach(button => {
   <span id="walletBalance">0</span>
   <button onclick="addMoney()">Add Money</button>
 </div>
-
+<div id="cartDisplay"></div>
 <nav>
     <a href="#">होम</a>
     <a href="#categories">कैटेगरी</a>
@@ -205,47 +205,90 @@ function addCart(name, price) {
   alert(itemName + " कार्ट में जुड़ गया। कुल कीमत ₹" + totalPrice);
 }
 
+
 function showCart() {
-  let message = "🛒 आपका कार्ट:\n\n";
-  let total = 0;
+    let box = document.getElementById("cartDisplay");
+    let total = 0;
+    let html = "<h2>🛒 आपका Cart</h2>";
 
-  if (cartItems.length === 0) {
-    alert("आपका कार्ट अभी खाली है।");
-    return;
-  }
+    if (cartItems.length === 0) {
+        box.innerHTML = "<p>आपका Cart खाली है।</p>";
+        return;
+    }
 
-  cartItems.forEach(function(item) {
-    message += item.name + " - ₹" + item.price + "\n";
-    total += item.price;
-  });
+    cartItems.forEach(function(item, index) {
+        total += item.price;
 
- let customerName = prompt("ग्राहक का नाम लिखें:");
-if (!customerName) return;
+        html += `
+        <div class="product">
+            <h3>${item.name}</h3>
+            <p>कीमत: ₹${item.price}</p>
+            <button onclick="removeCartItem(${index})">
+                ❌ Remove
+            </button>
+        </div>`;
+    });
 
-let mobile = prompt("ग्राहक का मोबाइल नंबर लिखें:");
-if (!/^[0-9]{10}$/.test(mobile)) {
-    alert("कृपया सही 10 अंकों का मोबाइल नंबर लिखें।");
-    return;
+    html += `
+        <h3>कुल कीमत: ₹${total}</h3>
+        <button onclick="checkoutCart()">
+            आगे बढ़ें और Payment करें
+        </button>
+    `;
+
+    box.innerHTML = html;
 }
-    message += "\nकुल कीमत: ₹" + total;
-let address = prompt("ग्राहक का डिलीवरी एड्रेस लिखें:");
 
-if (address === null) return;
+function removeCartItem(index) {
+    cartItems.splice(index, 1);
+    cart = cartItems.length;
 
-let deliveryCharge = address.trim() !== "" ? 10 : 0;
+    document.getElementById("count").innerText = cart;
 
-total += deliveryCharge;
+    showCart();
+}
 
-message += "\nडिलीवरी एड्रेस: " + (address.trim() || "दुकान से Pickup");
-message += "\nडिलीवरी चार्ज: ₹" + deliveryCharge;
-    
-  message += "\nकुल कीमत: ₹" + total;
-  if (confirm(message + "\n\nपेमेंट करने के लिए OK दबाएं।")) {
+function checkoutCart() {
+    if (cartItems.length === 0) {
+        alert("Cart खाली है!");
+        return;
+    }
+
+    let total = 0;
+    cartItems.forEach(function(item) {
+        total += item.price;
+    });
+
+    let customerName = prompt("ग्राहक का नाम लिखें:");
+    if (!customerName) return;
+
+    let mobile = prompt("ग्राहक का मोबाइल नंबर लिखें:");
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        alert("सही 10 अंकों का मोबाइल नंबर लिखें");
+        return;
+    }
+
+    let address = prompt("ग्राहक का डिलीवरी एड्रेस लिखें:");
+    if (address === null) return;
+
+    let deliveryCharge = address.trim() !== "" ? 10 : 0;
+    total += deliveryCharge;
+
+    document.getElementById("payAmount").value = total;
+
+    alert(
+        "ग्राहक: " + customerName +
+        "\nमोबाइल: " + mobile +
+        "\nपता: " + (address.trim() || "दुकान से Pickup") +
+        "\nडिलीवरी चार्ज: ₹" + deliveryCharge +
+        "\nकुल भुगतान: ₹" + total
+    );
+
     document.getElementById("payment").scrollIntoView({
         behavior: "smooth"
     });
 }
-}
+    
 
 function searchProducts() {
     let value = document.getElementById("search").value.toLowerCase();
