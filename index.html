@@ -381,6 +381,10 @@ function payUPI() {
     "&am=" + amount +
     "&cu=INR";
 
+    document.getElementById("paymentResult").innerHTML =
+    "<h3>भुगतान की राशि: ₹" + amount + "</h3>" +
+    "<p>UPI से भुगतान करने के लिए नीचे क्लिक करें।</p>" +
+    '<a href="' + url + '" style="display:inline-block;padding:12px;background:green;color:white;">UPI से भुगतान करें</a>';
   document.getElementById("paymentResult").innerHTML =
     "कृपया नीचे QR कोड स्कैन करके ₹" + amount + " का भुगतान करें।" +
     '<br><img src="bharatpe-qr.jpg" width="250" alt="BharatPe QR Code">';
