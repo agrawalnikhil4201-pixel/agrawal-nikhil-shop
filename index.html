@@ -1,529 +1,998 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agrawal nikhil Shop - Online Shopping</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Agrawal Nikhil Shop - Najibabad</title>
+
+<meta name="description" content="Agrawal Nikhil Shop Najibabad - किराना, नमकीन, मिठाई और घर का सामान ऑनलाइन खरीदें।">
+<meta name="keywords" content="Agrawal Nikhil Shop, Najibabad grocery shop, online kirana">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f3f6;
+    color: #222;
+}
+
+/* HEADER */
+
+header {
+    background: #003366;
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #ffdf00;
+}
+
+.search-box {
+    display: flex;
+    flex: 1;
+    max-width: 500px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px 0 0 5px;
+    outline: none;
+}
+
+.search-box button {
+    padding: 12px 18px;
+    border: none;
+    background: #ffcc00;
+    cursor: pointer;
+    border-radius: 0 5px 5px 0;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.header-buttons button {
+    padding: 10px 13px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: #0755a0;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* BANNER */
+
+.banner {
+    background: linear-gradient(120deg, #073d83, #2874f0);
+    color: white;
+    min-height: 280px;
+    padding: 35px 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    text-align: center;
+}
+
+.banner h1 {
+    color: #ffdf00;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.banner p {
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.banner img {
+    width: 220px;
+    max-width: 90%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.banner button {
+    background: #ffcc00;
+    color: #222;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 20px;
+}
+
+.feature {
+    background: white;
+    padding: 18px 8px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px #ddd;
+    font-weight: bold;
+}
+
+/* COMMON SECTION */
+
+.section {
+    padding: 20px;
+    margin: 12px;
+    background: white;
+    border-radius: 8px;
+}
+
+.section h2 {
+    color: #003366;
+    margin-bottom: 18px;
+}
+
+/* CATEGORIES */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.category-btn {
+    padding: 18px 8px;
+    background: #2874f0;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    min-height: 65px;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: #ff9900;
+    color: #111;
+}
+
+.back-btn {
+    background: #444;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+/* PRODUCTS */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.product {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    background: white;
+    box-shadow: 0 2px 5px #eee;
+}
+
+.product .product-icon {
+    height: 105px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 55px;
+    background: #f7f7f7;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.product h3 {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.price {
+    color: #087b28;
+    font-weight: bold;
+    margin: 8px 0;
+    font-size: 17px;
+}
+
+.add-btn {
+    background: #ffcc00;
+    color: #222;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+}
+
+/* CART */
+
+.cart-box {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 8%;
+    right: 3%;
+    width: 94%;
+    max-width: 430px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #555;
+}
+
+.cart-box h2 {
+    color: #003366;
+    margin-bottom: 15px;
+}
+
+.close-btn {
+    float: right;
+    background: #d62828;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.cart-item {
+    border-bottom: 1px solid #ddd;
+    padding: 12px 0;
+}
+
+.cart-item strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.cart-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.cart-controls button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.qty-btn {
+    background: #2874f0;
+    color: white;
+}
+
+.remove-btn {
+    background: #d62828;
+    color: white;
+}
+
+.cart-total {
+    font-size: 19px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 13px;
+    background: #ff9900;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* PAYMENT */
+
+.payment-box {
+    background: white;
+    padding: 20px;
+    margin: 12px;
+    border-radius: 8px;
+}
+
+.payment-box h2 {
+    color: #003366;
+    margin-bottom: 12px;
+}
+
+.payment-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.payment-box button {
+    padding: 12px 18px;
+    border: none;
+    background: #087b28;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+#paymentResult {
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* WALLET AND RECHARGE */
+
+.demo-box {
+    background: white;
+    margin: 12px;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.demo-box button {
+    padding: 10px 15px;
+    background: #2874f0;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+footer {
+    background: #003366;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+/* MOBILE DESIGN */
+
+@media(max-width: 768px) {
+    header {
+        justify-content: center;
+    }
+
+    .logo {
+        width: 100%;
+        text-align: center;
+    }
+
+    .search-box {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .banner h1 {
+        font-size: 25px;
+    }
+}
+
+@media(max-width: 380px) {
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+</style>
 </head>
-<script>
-document.querySelectorAll('#categories .category-btn').forEach(button => {
-    button.addEventListener('click', function() {
 
-        document.querySelectorAll('#categories .category-btn')
-        .forEach(btn => btn.classList.remove('selected'));
-
-        this.classList.add('selected');
-
-    });
-}); 
-</script>
 <body>
 
-<header>
-    <div class="logo">🛒 Agrawal nikhil  Shop</div>
+<!-- HEADER -->
 
-    <div class="search">
-        <input type="text" id="search" placeholder="सामान खोजें...">
-        <button onclick="searchProducts()">🔍</button>
+<header>
+    <div class="logo">🛒 Agrawal Nikhil Shop</div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+        placeholder="सामान खोजें..."
+        oninput="searchProducts()">
+        <button onclick="searchProducts()">Search</button>
     </div>
 
-    <div class="cart" onclick="showCart()" style="cursor:pointer;">
-  🛒 Cart (<span id="count">0</span>)
-</div>
+    <div class="header-buttons">
+        <button onclick="showCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+    </div>
 </header>
-<div class="wallet">
-  💰 My Wallet: ₹
-  <span id="walletBalance">0</span>
-  <button onclick="addMoney()">Add Money</button>
-</div>
-<div id="cartDisplay"></div>
+
+<!-- NAV -->
+
 <nav>
-    <a href="#">होम</a>
-    <a href="#categories">कैटेगरी</a>
-    <a href="#products">प्रोडक्ट</a>
-    <a href="#offers">ऑफर</a>
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#products">Products</a>
+    <a href="#wallet">Wallet</a>
+    <a href="#contact">Contact</a>
 </nav>
 
-<section class="banner">
-<img src="./banner.jpeg" alt="Radha Krishna">
-    <div class="banner-text">
-        <h1>Agrawal Shop</h1>
-        <h2>आपकी अपनी Online Shop</h2>
-        <p>अच्छा सामान, अच्छी कीमत!</p>
-        <a href="#products" class="shop-btn">अभी खरीदें</a>
+<!-- BANNER -->
+
+<section class="banner" id="home">
+    <div>
+        <h1>Agrawal Nikhil Shop</h1>
+        <p>आपकी अपनी ऑनलाइन किराना और शॉपिंग दुकान</p>
+        <p>Najibabad</p>
+        <button onclick="document.getElementById('categories').scrollIntoView()">
+            Shop Now
+        </button>
     </div>
-</section>
-<button class="category-btn" style="background:blue;color:white;">
-🛒 किराना
-</button>
-<section class="features">
-    <div>🚚 तेज डिलीवरी</div>
-    <div>🔒 सुरक्षित खरीदारी</div>
-    <div>⭐ अच्छी क्वालिटी</div>
-    <div>📞 ग्राहक सहायता</div>
+
+    <img src="banner.jpeg" alt="Agrawal Nikhil Shop Banner"
+    onerror="this.style.display='none'">
 </section>
 
-<section id="categories">
+<!-- FEATURES -->
+
+<section class="features">
+    <div class="feature">🚚 आसान डिलीवरी</div>
+    <div class="feature">🛍️ आसान शॉपिंग</div>
+    <div class="feature">💳 UPI पेमेंट</div>
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="section" id="categories">
     <h2>Shop By Category</h2>
 
-    <div class="category-grid">
-    <button class="category-btn" onclick="showCategory('किराना')" style="background:blue; color:white; border:3px solid yellow;">
-🛒 किराना
-</button>
-     <button class="category-btn" onclick="showCategory('नमकीन')"style="background:   blue; color: white; border: 3px solid yellow;">🍟
-        नमकीन</button>
-    <button class="category-btn" onclick="showCategory(' कोल्ड ड्रिंक')" style="background:blue; color:white; border:3px solid yellow;">🍬🥤 कोल्ड ड्रिंक </button>
-     <button class="category-btn" onclick="showCategory(' मिठाई')" style="background:blue; color:white; border:3px solid yellow;">🍬 मिठाई</button>
-  <button class="category-btn" onclick="showCategory('पर्सनल केयर')"style="background:blue; color:white; border:3px solid yellow;">🧴 पर्सनल केयर</button>
-    <button class="category-btn" onclick="showCategory(' घर का सामान')"style="background:blue; color:white; border:3px solid yellow;">🏠 घर का सामान</button>
- <button class="category-btn" onclick="showCategory('फर्नीचर')">
-🛋️ फर्नीचर
- </button>
-    </div>
-</section>
-<div id="category-products"></div>
-<section id="products">
-    <h2>लोकप्रिय प्रोडक्ट्स</h2>
-
-    <div class="product-grid">
-
-        <div class="product">
-            <div class="produ
-            
-            
-    
-            ct-img">
-    <img src="smart%20phone.jfif" alt="Mobile">
-</div>
-            <h3>स्मार्टफोन</h3>
-            <p>₹15,999</p>
-            <button onclick="addCart()">कार्ट में जोड़ें</button>
-        </div>
-    
-        <div class="product">
-    <div class="product-img">
-    <img src="headphon%20png.jfif" alt="Headphone">
-</div>
-    <h3>हेडफोन</h3>
-    <p>₹2,299</p>
-    <button onclick="addCart()">कार्ट में जोड़ें</button>
-</div>s
-      
-        <div class="product">
-           <div class="product-img">
-       <img src="smart%20watch.jfif" alt="Watch">
-</div> 
-            <h3>स्मार्ट वॉच</h3>
-            <p>₹,4099</p>
-            <button onclick="addCart()">कार्ट में जोड़ें</button>
-        </div>
-
-        <div class="product">
-            <div class="product-img">🎒</div>
-            <h3>बैग</h3>
-            <p>₹999</p>
-            <button onclick="addCart()">कार्ट में जोड़ें</button>
-        </div>
-
+    <div class="category-grid" id="categoryButtons">
+        <button class="category-btn" onclick="showCategory('किराना',this)">🌾 किराना</button>
+        <button class="category-btn" onclick="showCategory('नमकीन',this)">🍿 नमकीन</button>
+        <button class="category-btn" onclick="showCategory('कोल्ड ड्रिंक',this)">🥤 कोल्ड ड्रिंक</button>
+        <button class="category-btn" onclick="showCategory('मिठाई',this)">🍬 मिठाई</button>
+        <button class="category-btn" onclick="showCategory('पर्सनल केयर',this)">🧴 पर्सनल केयर</button>
+        <button class="category-btn" onclick="showCategory('घर का सामान',this)">🏠 घर का सामान</button>
+        <button class="category-btn" onclick="showCategory('फर्नीचर',this)">🪑 फर्नीचर</button>
     </div>
 </section>
 
-<section id="offers">
-    <h2>🎉 आज के खास ऑफर</h2>
-    <p>Agrawal nikhil Shop पर खरीदारी का आनंद लें!</p>
+<!-- CATEGORY PRODUCTS -->
+
+<section class="section" id="categoryProducts" style="display:none">
+    <h2 id="categoryTitle">सामान</h2>
+    <button class="back-btn" onclick="backCategory()">← वापस जाएं</button>
+    <div class="product-grid" id="categoryProductGrid"></div>
 </section>
 
-<footer>
-    <h2>Agrawal nikhil Shop</h2>
-    <p>धन्यवाद! फिर आइए 🙏</p>
-    <p>© 2026 Agrawal Shop</p>
+<!-- ALL PRODUCTS -->
+
+<section class="section" id="products">
+    <h2>Popular Products</h2>
+    <div class="product-grid" id="allProducts"></div>
+</section>
+
+<!-- CART -->
+
+<div class="cart-box" id="cartDisplay">
+    <button class="close-btn" onclick="closeCart()">बंद करें ✖</button>
+    <h2>आपका Cart</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+        Total: ₹<span id="cartTotal">0</span>
+    </div>
+
+    <button class="checkout-btn" onclick="checkoutCart()">
+        Checkout करें
+    </button>
+</div>
+
+<!-- PAYMENT -->
+
+<section class="payment-box" id="payment">
+    <h2>💳 Payment Section</h2>
+
+    <p>आपके ऑर्डर का भुगतान UPI से करें।</p>
+
+    <label>भुगतान की राशि:</label>
+    <input type="number" id="payAmount" readonly>
+
+    <button onclick="payUPI()">Pay with UPI</button>
+
+    <div id="paymentResult"></div>
+</section>
+
+<!-- WALLET -->
+
+<section class="demo-box" id="wallet">
+    <h2>👛 Demo Wallet</h2>
+    <p>Wallet Balance: ₹<span id="walletBalance">0</span></p>
+
+    <input type="number" id="walletAmount" placeholder="राशि डालें">
+
+    <button onclick="addMoney()">Add Money</button>
+</section>
+
+<!-- RECHARGE -->
+
+<section class="demo-box">
+    <h2>📱 Recharge & Bill Payment</h2>
+
+    <input type="text" id="rechargeMobile"
+    placeholder="Mobile Number">
+
+    <input type="number" id="rechargeAmount"
+    placeholder="Recharge Amount">
+
+    <button onclick="demoRecharge()">Mobile Recharge Demo</button>
+
+    <p id="rechargeResult"></p>
+</section>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+    <h3>Agrawal Nikhil Shop</h3>
+    <p>Najibabad, Uttar Pradesh</p>
+    <p>आपकी अपनी ऑनलाइन शॉप</p>
 </footer>
 
 <script>
-function searchProducts() {
-    let value = document.getElementById("search").value.toLowerCase();
-    let products = document.querySelectorAll(".product");
 
-    products.forEach(function(product) {
-        let name = product.innerText.toLowerCase();
-        product.style.display = name.includes(value) ? "block" : "none";
-    });
-}
+/* PRODUCT DATA */
 
+const products = {
+
+    "किराना": {
+        "आटा": {
+            "आशीर्वाद": [
+                ["आशीर्वाद आटा 1kg",60,"🌾"],
+                ["आशीर्वाद आटा 5kg",290,"🌾"],
+                ["आशीर्वाद आटा 10kg",560,"🌾"]
+            ],
+            "अन्य आटा": [
+                ["गेहूं आटा 1kg",40,"🌾"],
+                ["गेहूं आटा 5kg",190,"🌾"]
+            ]
+        },
+
+        "चावल": [
+            ["बासमती चावल 1kg",100,"🍚"],
+            ["साधारण चावल 1kg",50,"🍚"],
+            ["चावल 5kg",240,"🍚"]
+        ],
+
+        "दाल": [
+            ["अरहर दाल 1kg",130,"🫘"],
+            ["मूंग दाल 1kg",110,"🫘"],
+            ["मसूर दाल 1kg",90,"🫘"]
+        ],
+
+        "चीनी": [
+            ["चीनी 1kg",45,"🍚"],
+            ["चीनी 5kg",220,"🍚"]
+        ],
+
+        "नमक": [
+            ["टाटा नमक 1kg",28,"🧂"],
+            ["साधारण नमक 1kg",20,"🧂"]
+        ],
+
+        "तेल": [
+            ["रिफाइंड तेल 1L",140,"🛢️"],
+            ["सरसों तेल 1L",160,"🛢️"]
+        ],
+
+        "चाय पत्ती": [
+            ["चाय पत्ती 250g",90,"🍵"],
+            ["चाय पत्ती 500g",175,"🍵"]
+        ],
+
+        "मसाले": [
+            ["हल्दी पाउडर",35,"🌶️"],
+            ["लाल मिर्च",40,"🌶️"],
+            ["धनिया पाउडर",35,"🌶️"]
+        ]
+    },
+
+    "नमकीन": [
+        ["आलू भुजिया",40,"🍿"],
+        ["मिक्स नमकीन",50,"🍿"],
+        ["मूंग दाल नमकीन",45,"🍿"],
+        ["सेव नमकीन",40,"🍿"]
+    ],
+
+    "कोल्ड ड्रिंक": [
+        ["कोका कोला",40,"🥤"],
+        ["पेप्सी",40,"🥤"],
+        ["थम्स अप",40,"🥤"],
+        ["स्प्राइट",40,"🥤"]
+    ],
+
+    "मिठाई": [
+        ["रसगुल्ला",120,"🍬"],
+        ["गुलाब जामुन",120,"🍮"],
+        ["लड्डू",180,"🍡"]
+    ],
+
+    "पर्सनल केयर": [
+        ["साबुन",35,"🧼"],
+        ["शैम्पू",90,"🧴"],
+        ["टूथपेस्ट",60,"🪥"],
+        ["हेयर ऑयल",80,"🧴"]
+    ],
+
+    "घर का सामान": [
+        ["बाल्टी",120,"🪣"],
+        ["मग",30,"🥛"],
+        ["झाड़ू",60,"🧹"],
+        ["प्लेट",40,"🍽️"]
+    ],
+
+    "फर्नीचर": [
+        ["कुर्सी",450,"🪑"],
+        ["टेबल",900,"🪑"],
+        ["स्टूल",250,"🪑"]
+    ]
+};
+
+/* CART DATA */
+
+let cartItems = [];
 let wallet = 0;
 
-function addMoney() {
-    let amount = prompt("Kitne paise jodne hain?");
+let currentCategory = "";
+let currentSubCategory = "";
 
-    if (amount && Number(amount) > 0) {
-        wallet += Number(amount);
-        document.getElementById("walletBalance").innerText = wallet;
-        alert("Paise jud gaye!");
+/* PRODUCT CARD */
+
+function productCard(item) {
+
+    let name = item[0];
+    let price = item[1];
+    let icon = item[2] || "🛍️";
+
+    return `
+        <div class="product">
+            <div class="product-icon">${icon}</div>
+            <h3>${name}</h3>
+            <div class="price">₹${price}</div>
+            <button class="add-btn"
+            onclick="addCart('${name.replace(/'/g,"\\'")}',${price})">
+                Add to Cart
+            </button>
+        </div>
+    `;
+}
+
+/* SHOW ALL PRODUCTS */
+
+function loadAllProducts() {
+
+    let html = "";
+
+    Object.values(products).forEach(category => {
+
+        if (Array.isArray(category)) {
+            category.forEach(item => {
+                html += productCard(item);
+            });
+        } else {
+            Object.values(category).forEach(subCategory => {
+
+                if (Array.isArray(subCategory)) {
+                    subCategory.forEach(item => {
+                        html += productCard(item);
+                    });
+                } else {
+                    Object.values(subCategory).forEach(brand => {
+                        brand.forEach(item => {
+                            html += productCard(item);
+                        });
+                    });
+                }
+
+            });
+        }
+
+    });
+
+    document.getElementById("allProducts").innerHTML = html;
+}
+
+/* SHOW CATEGORY */
+
+function showCategory(category, button) {
+
+    currentCategory = category;
+    currentSubCategory = "";
+
+    document.getElementById("categoryProducts").style.display = "block";
+    document.getElementById("categoryProducts").scrollIntoView();
+
+    document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    }
+
+    document.getElementById("categoryTitle").innerText = category;
+
+    let data = products[category];
+    let html = "";
+
+    if (!data) {
+        html = "<p>इस कैटेगरी में अभी सामान उपलब्ध नहीं है।</p>";
+    }
+    else if (Array.isArray(data)) {
+        data.forEach(item => {
+            html += productCard(item);
+        });
+    }
+    else {
+        Object.keys(data).forEach(sub => {
+
+            html += `
+                <button class="category-btn"
+                style="margin:5px"
+                onclick="showSubCategory('${sub.replace(/'/g,"\\'")}')">
+                    ${sub}
+                </button>
+            `;
+
+        });
+    }
+
+    document.getElementById("categoryProductGrid").innerHTML = html;
+}
+
+/* SHOW SUB CATEGORY */
+
+function showSubCategory(subCategory) {
+
+    currentSubCategory = subCategory;
+
+    let data = products[currentCategory][subCategory];
+
+    document.getElementById("categoryTitle").innerText =
+        currentCategory + " → " + subCategory;
+
+    let html = "";
+
+    if (Array.isArray(data)) {
+
+        data.forEach(item => {
+            html += productCard(item);
+        });
+
+    } else {
+
+        Object.keys(data).forEach(brand => {
+
+            html += `
+                <button class="category-btn"
+                style="margin:5px"
+                onclick="showBrand('${brand.replace(/'/g,"\\'")}')">
+                    ${brand}
+                </button>
+            `;
+
+        });
+
+    }
+
+    document.getElementById("categoryProductGrid").innerHTML = html;
+}
+
+/* SHOW BRAND */
+
+function showBrand(brand) {
+
+    let data = products[currentCategory][currentSubCategory][brand];
+
+    document.getElementById("categoryTitle").innerText =
+        currentCategory + " → " + currentSubCategory + " → " + brand;
+
+    let html = "";
+
+    data.forEach(item => {
+        html += productCard(item);
+    });
+
+    document.getElementById("categoryProductGrid").innerHTML = html;
+}
+
+/* BACK CATEGORY */
+
+function backCategory() {
+
+    if (currentSubCategory) {
+        currentSubCategory = "";
+
+        document.getElementById("categoryTitle").innerText = currentCategory;
+
+        let data = products[currentCategory];
+        let html = "";
+
+        Object.keys(data).forEach(sub => {
+            html += `
+                <button class="category-btn"
+                style="margin:5px"
+                onclick="showSubCategory('${sub.replace(/'/g,"\\'")}')">
+                    ${sub}
+                </button>
+            `;
+        });
+
+        document.getElementById("categoryProductGrid").innerHTML = html;
+
+    } else {
+
+        document.getElementById("categoryProducts").style.display = "none";
+
+        document.querySelectorAll(".category-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        document.getElementById("categories").scrollIntoView();
     }
 }
 
-function demoUPI(amount) {
-    let payment = confirm("Demo UPI se ₹" + amount + " pay karein?");
-
-    if (payment) {
-        wallet += amount;
-        document.getElementById("walletBalance").innerText = wallet;
-        alert("Demo Payment Successful!");
-    }
-}
-
-let cart = 0;
-let cartItems = [];
+/* ADD TO CART */
 
 function addCart(name, price) {
 
-  let kg = 1;
+    let existing = cartItems.find(item => item.name === name);
 
-  if (["आटा", "चावल", "दाल", "चीनी"].includes(name)) {
-    kg = Number(prompt(name + " कितने किलो चाहिए?"));
-
-    if (!kg || kg <= 0) {
-      alert("कृपया सही किलो डालें।");
-      return;
+    if (existing) {
+        existing.qty++;
+    } else {
+        cartItems.push({
+            name: name,
+            price: price,
+            qty: 1
+        });
     }
-  }
 
-  let totalPrice = price * kg;
-  let itemName = ["आटा", "चावल", "दाल", "चीनी"].includes(name)
-  ? name + " (" + kg + " किलो)"
-  : name;
+    updateCartCount();
 
-  cart++;
-  cartItems.push({
-    name: itemName,
-    price: totalPrice
-  });
-
-  document.getElementById("count").innerText = cart;
-
-  alert(itemName + " कार्ट में जुड़ गया। कुल कीमत ₹" + totalPrice);
+    alert(name + " Cart में Add हो गया।");
 }
 
+/* CART COUNT */
+
+function updateCartCount() {
+
+    let count = cartItems.reduce((total, item) => {
+        return total + item.qty;
+    }, 0);
+
+    document.getElementById("cartCount").innerText = count;
+}
+
+/* SHOW CART */
 
 function showCart() {
-    let box = document.getElementById("cartDisplay");
-    let total = 0;
-    let html = "<h2>🛒 आपका Cart</h2>";
+
+    document.getElementById("cartDisplay").style.display = "block";
+
+    let html = "";
 
     if (cartItems.length === 0) {
-        box.innerHTML = "<p>आपका Cart खाली है।</p>";
-        return;
+
+        html = "<p>आपका Cart खाली है।</p>";
+
+    } else {
+
+        cartItems.forEach((item, index) => {
+
+            html += `
+                <div class="cart-item">
+
+                    <strong>${item.name}</strong>
+
+                    <p>₹${item.price} × ${item.qty}
+                    = ₹${item.price * item.qty}</p>
+
+                    <div class="cart-controls">
+
+                        <button class="qty-btn"
+                        onclick="changeQty(${index},-1)">−</button>
+
+                        <span>${item.qty}</span>
+
+                        <button class="qty-btn"
+                        onclick="changeQty(${index},1)">+</button>
+
+                        <button class="remove-btn"
+                        onclick="removeCartItem(${index})">
+                            Remove
+                        </button>
+
+                    </div>
+                </div>
+            `;
+
+        });
+
     }
 
-    cartItems.forEach(function(item, index) {
-        total += item.price;
+    document.getElementById("cartItems").innerHTML = html;
 
-        html += `
-        <div class="product">
-            <h3>${item.name}</h3>
-            <p>कीमत: ₹${item.price}</p>
-            <button onclick="removeCartItem(${index})">
-                ❌ Remove
-            </button>
-        </div>`;
-    });
+    let total = cartItems.reduce((sum,item) => {
+        return sum + item.price * item.qty;
+    }, 0);
 
-    html += `
-        <h3>कुल कीमत: ₹${total}</h3>
-        <button onclick="checkoutCart()">
-            आगे बढ़ें और Payment करें
-        </button>
-    `;
-
-    box.innerHTML = html;
+    document.getElementById("cartTotal").innerText = total;
 }
 
-function removeCartItem(index) {
-    cartItems.splice(index, 1);
-    cart = cartItems.length;
+/* CHANGE QUANTITY */
 
-    document.getElementById("count").innerText = cart;
-
-    showCart();
-}
-
-function checkoutCart() {
-    if (cartItems.length === 0) {
-        alert("Cart खाली है!");
-        return;
-    }
-
-    let total = 0;
-    cartItems.forEach(function(item) {
-        total += item.price;
-    });
-
-    let customerName = prompt("ग्राहक का नाम लिखें:");
-    if (!customerName) return;
-
-    let mobile = prompt("ग्राहक का मोबाइल नंबर लिखें:");
-    if (!/^[0-9]{10}$/.test(mobile)) {
-        alert("सही 10 अंकों का मोबाइल नंबर लिखें");
-        return;
-    }
-
-    let address = prompt("ग्राहक का डिलीवरी एड्रेस लिखें:");
-    if (address === null) return;
-
-    let deliveryCharge = address.trim() !== "" ? 10 : 0;
-    total += deliveryCharge;
-
-    document.getElementById("payAmount").value = total;
-
-    alert(
-        "ग्राहक: " + customerName +
-        "\nमोबाइल: " + mobile +
-        "\nपता: " + (address.trim() || "दुकान से Pickup") +
-        "\nडिलीवरी चार्ज: ₹" + deliveryCharge +
-        "\nकुल भुगतान: ₹" + total
-    );
-
-    document.getElementById("payment").scrollIntoView({
-        behavior: "smooth"
-    });
-}
+function changeQty(index, change) {
     
-
-function searchProducts() {
-    let value = document.getElementById("search").value.toLowerCase();
-    let products = document.querySelectorAll(".product");
-
-    products.forEach(function(product) {
-        let name = product.innerText.toLowerCase();
-        product.style.display = name.includes(value) ? "block" : "none";
-    });
- }
- 
-
-  function addMoney() {
-    let amount = prompt("Kitne paise jodne hain?");
-
-    if (amount && Number(amount) > 0) {
-        wallet += Number(amount);
-
-        document.getElementById("walletBalance").innerText = wallet;
-
-        alert("Paise jud gaye!");
-    }
-}
- function demoUPI(amount) {
-    let payment = confirm("Demo UPI se ₹" + amount + " pay karein?");
-
-    if (payment) {
-        wallet += amount;
-
-        document.getElementById("walletBalance").innerText = wallet;
-
-        alert("Demo Payment Successful!");
-    }
-}
-</script
-<section id="recharge" style="padding:25px; background:#f1f5f9;">
-  <h2>📱 Recharge & Bill Payment</h2>
-
-  <div style="background:white; padding:20px; border-radius:10px;">
-    <h3>Mobile Recharge</h3>
-    <input id="mobile" type="tel" placeholder="मोबाइल नंबर लिखें">
-    <select id="operator">
-      <option value="">ऑपरेटर चुनें</option>
-      <option>Jio</option>
-      <option>Airtel</option>
-      <option>Vi</option>
-      <option>BSNL</option>
-    </select>
-    <input id="amount" type="number" placeholder="रिचार्ज राशि">
-    <button type="button" onclick="calculateRecharge()">
-Recharge करें
-</button>
-
-
-
-<div id="commissionResult"></div>
-
-    <h3> DTH Recharge</h3>
-    <input placeholder="Customer ID">
-    <button onclick="alert('DTH रिचार्ज अभी डेमो है।')">DTH Recharge</button>
-
-    <h3>⚡ Electricity Bill</h3>
-    <input placeholder="Consumer Number">
-    <button onclick="alert('बिजली बिल भुगतान अभी डेमो है।')">बिल जमा करें</button>
-  </div>
-  <section id="payment">
-  <h2>💳 UPI Payment</h2>
-
-  <input type="number" id="payAmount"
-  placeholder="राशि लिखें">
-
-  <button onclick="payUPI()">
-    UPI से भुगतान करें
-  </button>
-
-  <p id="paymentResult"></p>
-</section><script>
-function payUPI() {
-  let amount = document.getElementById("payAmount").value;
-
-  if (amount <= 0 || amount == "") {
-    alert("पहले राशि लिखें");
-    return;
-  }
-
-  let upiID = "agrawalnikhil4201@okicici";
-
-  let url = "upi://pay?pa=" + upiID +
-    "&pn=Agrawal%20Nikhil%20Shop" +
-    "&am=" + amount +
-    "&cu=INR";
-
-    document.getElementById("paymentResult").innerHTML =
-    "<h3>भुगतान की राशि: ₹" + amount + "</h3>" +
-    "<p>UPI से भुगतान करने के लिए नीचे क्लिक करें।</p>" +
-    '<a href="' + url + '" style="display:inline-block;padding:12px;background:green;color:white;">UPI से भुगतान करें</a>';
-  document.getElementById("paymentResult").innerHTML =
-    "कृपया नीचे QR कोड स्कैन करके ₹" + amount + " का भुगतान करें।" +
-    '<br><img src="bharatpe-qr.jpg" width="250" alt="BharatPe QR Code">';
-}
-</script>
- <script>
-function showCategory(category) {
-    category = category.trim();
-
-    let box = document.getElementById("category-products");
-    let popular = document.getElementById("products");
-
-    if (category === "वापस") {
-        box.innerHTML = "";
-        popular.style.display = "block";
-        return;
-    }
-     if (box.dataset.openCategory === category) {
-    box.innerHTML = "";
-    box.dataset.openCategory = "";
-    popular.style.display = "block";
-    return;
-}
-
-box.dataset.openCategory = category;
-    popular.style.display = "none";
-
-    let products = {
-        "किराना": [
-            ["🌾", "आटा", 50],
-            ["🍚", "चावल", 90],
-            ["🥣", "दाल", 140],
-            ["🍵", "चाय पत्ती", 50],
-            ["🧂", "नमक", 20],
-            ["🍬", "चीनी", 65],
-            ["🛢️", "खाने का तेल", 180],
-            ["🌶️", "मसाले", 50]
-         ],
-
-         "आटा": [
-            ["🌾", "आशीर्वाद", 0]
-        ],
-
-         "आशीर्वाद": [
-            ["📦", "1 किलो", 60],
-        ["📦", "10 किलो", 560]
-    
-        ],
-
-        "नमकीन": [
-            ["🥔", "आलू भुजिया", 50],
-            ["🥜", "मसाला मूंगफली", 40],
-            ["🍘", "मूंग दाल", 50],
-            ["🍿", "मिक्सचर", 40],
-            ["🥨", "सेव", 30],
-            ["🍟", "चिप्स", 20]
-        ],
-
-        "कोल्ड ड्रिंक": [
-            ["🥤", "कोल्ड ड्रिंक", 40],
-            ["🧃", "फ्रूट जूस", 30],
-            ["💧", "पानी की बोतल", 20],
-            ["🥛", "एनर्जी ड्रिंक", 50],
-            ["🍋", "नींबू ड्रिंक", 25]
-        ],
-
-        "मिठाई": [
-            ["🍬", "लड्डू", 20],
-            ["🍥", "जलेबी", 30],
-            ["🧁", "बर्फी", 40],
-            ["🍮", "रसगुल्ला", 25],
-            ["🍡", "पेड़ा", 30]
-    ],
-    "पर्सनल केयर": [
-    ["🧴", "शैम्पू", 100],
-    ["🧼", "साबुन", 40],
-    ["🪥", "टूथब्रश", 30],
-    ["🦷", "टूथपेस्ट", 60],
-    ["🪒", "शेविंग क्रीम", 80]
-],
-
-"घर का सामान": [
-    ["🧹", "झाड़ू", 80],
-    ["🪣", "बाल्टी", 120],
-    ["🧽", "स्क्रबर", 30],
-    ["🧺", "टोकरी", 100],
-    ["🕯️", "मोमबत्ती", 20]
-],
-  "फर्नीचर": [
-
-    ["🛋️", "सोफा", 15000],
-    ["🪑", "मेज", 5000],
-    ["💺", "कुर्सी", 1500],
-    ["🧊", "फ्रिज", 18000],
-    ["🧺", "वॉशिंग मशीन", 15000]
-],
-    } ;
-
-
-    
-let items = products[category];
-
-if (!items) return;
-
-let html = "<h2>🛒 " + category + " स्टोर</h2>";
-
-items.forEach(function(item) {
-    html += `
-        <div class="product">
-            <div class="product-img">${item[0]}</div>
-            <h3>${item[1]}</h3>
-            ${products[item[1]]
-                ? `<button onclick="showCategory('${item[1]}')">
-                     खोलें
-                   </button>`
-                : `<p>₹${item[2]}</p>
-                   <button onclick="addCart('${item[1]}', ${item[2]})">
-                     कार्ट में जोड़ें
-                   </button>`
-            }
-        </div>
-    `;
-});
-
-let backCategory = "वापस";
-
-if (category === "आटा") {
-    backCategory = "किराना";
-} else if (category === "आशीर्वाद") {
-    backCategory = "आटा";
-}
-
-html += `
-    <button onclick="showCategory('${backCategory}')">
-        ← वापस जाएँ
-    </button>
-`;
-
-box.innerHTML = html;
-    
-}
-</script>
