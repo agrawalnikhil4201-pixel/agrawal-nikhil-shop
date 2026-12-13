@@ -594,6 +594,24 @@ footer {
     <p id="rechargeResult"></p>
 </section>
 
+<!-- ELECTRICITY BILL -->
+
+<section class="demo-box">
+    <h2>⚡ Electricity Bill Payment</h2>
+
+    <input type="text" id="consumerNumber"
+    placeholder="Consumer Number">
+
+    <input type="number" id="electricityAmount"
+    placeholder="बिजली बिल की राशि">
+
+    <button onclick="demoElectricityBill()">
+        Check Electricity Bill
+    </button>
+
+    <p id="electricityResult"></p>
+</section>
+    
 <!-- FOOTER -->
 
 <footer id="contact">
@@ -1171,7 +1189,7 @@ function demoRecharge() {
     document.getElementById("rechargeResult").innerText =
         "Demo Recharge: अभी वास्तविक रिचार्ज नहीं हुआ है।";
 }
-
+    
 /* ELECTRICITY BILL DEMO */
 
 function demoElectricityBill() {
@@ -1185,15 +1203,21 @@ function demoElectricityBill() {
     }
 
     if (!amount || amount <= 0) {
-        alert("बिजली बिल की सही राशि डालें।");
+        alert("सही बिजली बिल राशि डालें।");
         return;
     }
 
     document.getElementById("electricityResult").innerText =
         "Demo: Consumer Number " + consumer +
-        " का बिल ₹" + amount +
-        " दिखाया गया है। वास्तविक भुगतान नहीं हुआ।";
+        " का बिजली बिल ₹" + amount +
+        " है। वास्तविक भुगतान नहीं हुआ।";
 }
+    
+
+/* ELECTRICITY BILL DEMO */
+
+
+
 
 /* SEARCH */
 
