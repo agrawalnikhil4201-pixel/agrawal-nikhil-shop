@@ -562,6 +562,7 @@ footer {
     <input type="number" id="payAmount" readonly>
 
     <button onclick="payUPI()">Pay with UPI</button>
+    <button onclick="showPaymentQR()">Scan QR Code</button>
 
     <div id="paymentResult"></div>
 </section>
@@ -996,3 +997,225 @@ function showCart() {
 
 function changeQty(index, change) {
     
+function changeQty(index, change) {
+
+    if (!cartItems[index]) return;
+
+    cartItems[index].qty += change;
+
+    if (cartItems[index].qty <= 0) {
+        cartItems.splice(index, 1);
+    }
+
+    updateCartCount();
+    showCart();
+}
+
+/* REMOVE CART ITEM */
+
+function removeCartItem(index) {
+
+    if (index < 0 || index >= cartItems.length) return;
+
+    cartItems.splice(index, 1);
+
+    updateCartCount();
+    showCart();
+}
+
+/* CLOSE CART */
+
+function closeCart() {
+    document.getElementById("cartDisplay").style.display = "none";
+}
+
+/* CHECKOUT */
+
+function checkoutCart() {
+
+    if (cartItems.length === 0) {
+        alert("पहले Cart में सामान Add करें।");
+        return;
+    }
+
+    let customerName = prompt("Customer का नाम डालें:");
+    if (!customerName) return;
+
+    let mobile = prompt("10 अंकों का Mobile Number डालें:");
+
+    if (!/^[0-9]{10}$/.test(mobile || "")) {
+        alert("सही Mobile Number डालें।");
+        return;
+    }
+
+    let address = prompt("Delivery Address डालें। Pickup के लिए खाली छोड़ें:");
+    if (address === null) return;
+
+    let subtotal = cartItems.reduce((sum, item) => {
+        return sum + item.price * item.qty;
+    }, 0);
+
+    let deliveryCharge = address.trim() ? 10 : 0;
+    let finalTotal = subtotal + deliveryCharge;
+
+    document.getElementById("payAmount").value = finalTotal;
+
+    let orderDetails = cartItems.map(item => {
+        return item.name + " x " + item.qty;
+    }).join("\n");
+
+    let message =
+        "Agrawal Nikhil Shop Order\n" +
+        "Name: " + customerName + "\n" +
+        "Mobile: " + mobile + "\n" +
+        "Address: " + (address.trim() || "Store Pickup") + "\n" +
+        orderDetails + "\n" +
+        "Total: ₹" + finalTotal;
+
+    localStorage.setItem("lastOrder", message);
+
+    closeCart();
+
+    document.getElementById("payment").scrollIntoView();
+
+    alert("आपका कुल बिल ₹" + finalTotal + " है।");
+}
+
+/* UPI PAYMENT */
+
+function payUPI() {
+
+    let amount = Number(document.getElementById("payAmount").value);
+
+    if (!amount || amount <= 0) {
+        alert("पहले Checkout करें।");
+        return;
+    }
+
+    let upiID = "agrawalnikhil4201@okicici";
+
+    let upiLink =
+        "upi://pay?pa=" + encodeURIComponent(upiID) +
+        "&pn=" + encodeURIComponent("Agrawal Nikhil Shop") +
+        "&am=" + amount +
+        "&cu=INR";
+
+    document.getElementById("paymentResult").innerHTML = `
+        <h3>कुल भुगतान: ₹${amount}</h3>
+        <p>UPI ऐप से भुगतान करने के लिए नीचे क्लिक करें।</p>
+        <a href="${upiLink}"
+        style="display:inline-block;background:green;color:white;padding:12px;border-radius:6px;text-decoration:none;">
+        Pay ₹${amount} with UPI</a>
+        <p>भुगतान होने के बाद दुकान पर इसकी पुष्टि करें।</p>
+    `;
+}
+
+/* QR CODE DEMO */
+
+function showPaymentQR() {
+
+    let amount = Number(document.getElementById("payAmount").value);
+
+    if (!amount || amount <= 0) {
+        alert("पहले Checkout करें।");
+        return;
+    }
+
+    document.getElementById("paymentResult").innerHTML = `
+        <h3>भुगतान राशि ₹${amount}</h3>
+        <p>नीचे दुकान का QR कोड स्कैन करें।</p>
+        <img src="bharatpe-qr.jpg"
+        alt="BharatPe QR Code"
+        style="width:220px;max-width:100%;display:block;margin:15px auto;">
+        <p>QR स्कैन करने के बाद ₹${amount} दर्ज करके भुगतान करें।</p>
+        <p style="color:red;">यह स्थिर QR है। इसमें राशि अपने आप नहीं भरेगी और भुगतान की पुष्टि अपने आप नहीं होगी।</p>
+    `;
+}
+
+/* WALLET DEMO */
+
+function addMoney() {
+
+    let amount = Number(document.getElementById("walletAmount").value);
+
+    if (!amount || amount <= 0) {
+        alert("सही राशि डालें।");
+        return;
+    }
+
+    wallet += amount;
+
+    document.getElementById("walletBalance").innerText = wallet;
+    document.getElementById("walletAmount").value = "";
+
+    alert("Demo Wallet में पैसे जोड़ दिए गए।");
+}
+
+/* MOBILE RECHARGE DEMO */
+
+function demoRecharge() {
+
+    let mobile = document.getElementById("rechargeMobile").value;
+    let amount = Number(document.getElementById("rechargeAmount").value);
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        alert("सही 10 अंकों का Mobile Number डालें।");
+        return;
+    }
+
+    if (!amount || amount <= 0) {
+        alert("सही Recharge Amount डालें।");
+        return;
+    }
+
+    document.getElementById("rechargeResult").innerText =
+        "Demo Recharge: अभी वास्तविक रिचार्ज नहीं हुआ है।";
+}
+
+/* ELECTRICITY BILL DEMO */
+
+function demoElectricityBill() {
+
+    let consumer = document.getElementById("consumerNumber").value;
+    let amount = Number(document.getElementById("electricityAmount").value);
+
+    if (!consumer.trim()) {
+        alert("Consumer Number डालें।");
+        return;
+    }
+
+    if (!amount || amount <= 0) {
+        alert("बिजली बिल की सही राशि डालें।");
+        return;
+    }
+
+    document.getElementById("electricityResult").innerText =
+        "Demo: Consumer Number " + consumer +
+        " का बिल ₹" + amount +
+        " दिखाया गया है। वास्तविक भुगतान नहीं हुआ।";
+}
+
+/* SEARCH */
+
+function searchProducts() {
+
+    let search = document.getElementById("searchInput").value.toLowerCase();
+
+    document.querySelectorAll("#allProducts .product").forEach(card => {
+
+        card.style.display =
+            card.innerText.toLowerCase().includes(search) ? "" : "none";
+
+    });
+
+    document.getElementById("products").scrollIntoView();
+}
+
+/* LOAD PRODUCTS */
+
+loadAllProducts();
+
+</script>
+
+</body>
+</html>
