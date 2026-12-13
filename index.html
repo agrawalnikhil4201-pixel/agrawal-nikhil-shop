@@ -227,6 +227,18 @@ if (!/^[0-9]{10}$/.test(mobile)) {
     alert("कृपया सही 10 अंकों का मोबाइल नंबर लिखें।");
     return;
 }
+    message += "\nकुल कीमत: ₹" + total;
+let address = prompt("ग्राहक का डिलीवरी एड्रेस लिखें:");
+
+if (address === null) return;
+
+let deliveryCharge = address.trim() !== "" ? 10 : 0;
+
+total += deliveryCharge;
+
+message += "\nडिलीवरी एड्रेस: " + (address.trim() || "दुकान से Pickup");
+message += "\nडिलीवरी चार्ज: ₹" + deliveryCharge;
+    
   message += "\nकुल कीमत: ₹" + total;
   if (confirm(message + "\n\nपेमेंट करने के लिए OK दबाएं।")) {
     document.getElementById("payment").scrollIntoView({
