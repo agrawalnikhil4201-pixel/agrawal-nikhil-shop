@@ -1146,6 +1146,8 @@ async function checkoutCart() {
   }));
 
   let orderData = {
+    branch: selectedBranch,
+    paymentStatus: "pending",
     customerName: customerName.trim(),
     mobile: mobile,
     address: address.trim(),
@@ -1155,7 +1157,7 @@ async function checkoutCart() {
     total: finalTotal,
     status: "new",
     createdAt: firebase.firestore.FieldValue.serverTimestamp()
-  };
+};
 
   try {
     await db.collection("orders").add(orderData);
