@@ -780,7 +780,16 @@ let wallet = 0;
 
 let currentCategory = "";
 let currentSubCategory = "";
+let selectedBranch = "";
 
+function selectBranch(branch) {
+    selectedBranch = branch;
+
+    document.getElementById("selectedBranch").innerText =
+        "आपकी चुनी हुई दुकान: " + branch;
+
+    document.getElementById("branchSelection").style.display = "none";
+}
 /* PRODUCT CARD */
 
 function productCard(item) {
