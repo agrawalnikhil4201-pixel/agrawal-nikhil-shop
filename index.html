@@ -1122,8 +1122,8 @@ function removeCartItem(index) {
     if (index < 0 || index >= cartItems.length) return;
 
     cartItems.splice(index, 1);
+    
     saveCart();
-
     updateCartCount();
     showCart();
 }
