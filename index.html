@@ -1102,56 +1102,77 @@ function closeCart() {
 
 /* CHECKOUT */
 
-function checkoutCart() {
 
-    if (cartItems.length === 0) {
-        alert("पहले Cart में सामान Add करें।");
-        return;
-    }
+async function checkoutCart() {
 
-    let customerName = prompt("Customer का नाम डालें:");
-    if (!customerName) return;
+  if (cartItems.length === 0) {
+    alert("पहले Cart में सामान Add करें");
+    return;
+  }
 
-    let mobile = prompt("10 अंकों का Mobile Number डालें:");
+  let customerName = prompt("Customer का नाम डालें:");
+  if (!customerName || !customerName.trim()) return;
 
-    if (!/^[0-9]{10}$/.test(mobile || "")) {
-        alert("सही Mobile Number डालें।");
-        return;
-    }
+  let mobile = prompt("10 अंकों का Mobile Number डालें:");
 
-    let address = prompt("Delivery Address डालें। Pickup के लिए खाली छोड़ें:");
-    if (address === null) return;
+  if (!/^[0-9]{10}$/.test(mobile || "")) {
+    alert("सही Mobile Number डालें");
+    return;
+  }
 
-    let subtotal = cartItems.reduce((sum, item) => {
-        return sum + item.price * item.qty;
-    }, 0);
+  let address = prompt("Delivery Address डालें। Pickup के लिए खाली छोड़ें:");
+  if (address === null) return;
 
-    let deliveryCharge = address.trim() ? 10 : 0;
-    let finalTotal = subtotal + deliveryCharge;
+  let subtotal = cartItems.reduce((sum, item) => {
+    return sum + item.price * item.qty;
+  }, 0);
+
+  let deliveryCharge = address.trim() ? 10 : 0;
+  let finalTotal = subtotal + deliveryCharge;
+
+  let orderItems = cartItems.map(item => ({
+    name: item.name,
+    price: Number(item.price),
+    qty: Number(item.qty)
+  }));
+
+  let orderData = {
+    customerName: customerName.trim(),
+    mobile: mobile,
+    address: address.trim(),
+    items: orderItems,
+    subtotal: subtotal,
+    deliveryCharge: deliveryCharge,
+    total: finalTotal,
+    status: "new",
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  try {
+    await db.collection("orders").add(orderData);
 
     document.getElementById("payAmount").value = finalTotal;
 
-    let orderDetails = cartItems.map(item => {
-        return item.name + " x " + item.qty;
-    }).join("\n");
-
     let message =
-        "Agrawal Nikhil Shop Order\n" +
-        "Name: " + customerName + "\n" +
-        "Mobile: " + mobile + "\n" +
-        "Address: " + (address.trim() || "Store Pickup") + "\n" +
-        orderDetails + "\n" +
-        "Total: ₹" + finalTotal;
+      "Agrawal Nikhil Shop Order\n" +
+      "Name: " + customerName + "\n" +
+      "Mobile: " + mobile + "\n" +
+      "Address: " + (address.trim() || "Store Pickup") + "\n" +
+      "Total: ₹" + finalTotal;
 
     localStorage.setItem("lastOrder", message);
 
     closeCart();
-
     document.getElementById("payment").scrollIntoView();
 
-    alert("आपका कुल बिल ₹" + finalTotal + " है।");
-}
+    alert("आपका Order सफलतापूर्वक सेव हो गया! कुल रकम ₹" + finalTotal);
 
+  } catch (error) {
+    console.error("Order Error:", error);
+    alert("Order सेव नहीं हुआ। कृपया दोबारा कोशिश करें।");
+  }
+}
+    
 /* UPI PAYMENT */
 
 function payUPI() {
