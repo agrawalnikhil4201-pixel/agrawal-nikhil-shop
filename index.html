@@ -1183,7 +1183,7 @@ document.getElementById("payment").scrollIntoView({
 });
   } catch (error) {
     console.error("Order Error:", error);
-    alert("Order सेव नहीं हुआ। कृपया दोबारा कोशिश करें।");
+    alert("Firebase Error: " + error.code + " - " + error.message);
   }
 }
     
