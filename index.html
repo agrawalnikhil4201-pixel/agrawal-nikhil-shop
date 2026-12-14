@@ -795,8 +795,12 @@ const products = {
 
 /* CART DATA */
 
-let cartItems = [];
+let cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
 let wallet = 0;
+
+function saveCart() {
+    localStorage.setItem("cartItems", JSON.stringify(cartItems));
+}
 
 let currentCategory = "";
 let currentSubCategory = "";
@@ -1021,7 +1025,7 @@ function addCart(name, price) {
             qty: 1
         });
     }
-
+   saveCart();
     updateCartCount();
 
     alert(name + " Cart में Add हो गया।");
@@ -1106,9 +1110,9 @@ function changeQty(index, change) {
     if (cartItems[index].qty <= 0) {
         cartItems.splice(index, 1);
     }
-
-    updateCartCount();
-    showCart();
+       saveCart();
+     updateCartCount();
+       showCart();
 }
 
 /* REMOVE CART ITEM */
@@ -1118,6 +1122,7 @@ function removeCartItem(index) {
     if (index < 0 || index >= cartItems.length) return;
 
     cartItems.splice(index, 1);
+    saveCart();
 
     updateCartCount();
     showCart();
@@ -1351,3 +1356,4 @@ loadAllProducts();
 
 </body>
 </html>
+updateCartCount();
