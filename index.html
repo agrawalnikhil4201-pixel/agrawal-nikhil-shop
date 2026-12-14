@@ -1174,10 +1174,13 @@ async function checkoutCart() {
     localStorage.setItem("lastOrder", message);
 
     closeCart();
-    document.getElementById("payment").scrollIntoView();
 
-    alert("आपका Order सफलतापूर्वक सेव हो गया! कुल रकम ₹" + finalTotal);
+alert("आपका Order सफलतापूर्वक सेव हो गया! कुल रकम ₹" + finalTotal);
 
+document.getElementById("payment").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+});
   } catch (error) {
     console.error("Order Error:", error);
     alert("Order सेव नहीं हुआ। कृपया दोबारा कोशिश करें।");
