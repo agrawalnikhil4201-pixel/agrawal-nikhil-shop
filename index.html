@@ -1480,6 +1480,89 @@ function showCustomerLogin() {
     document.getElementById("customerLoginBox").style.display = "block";
 }
 
+/* CUSTOMER MOBILE OTP LOGIN */
+
+let confirmationResult = null;
+let recaptchaVerifier = null;
+
+async function sendCustomerOTP() {
+    const name = document.getElementById("customerName").value.trim();
+    const mobile = document.getElementById("customerMobile").value.trim();
+    const message = document.getElementById("customerAuthMessage");
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        message.innerText = "सही 10 अंकों का मोबाइल नंबर डालें";
+        return;
+    }
+
+    try {
+        if (!recaptchaVerifier) {
+            recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
+                "recaptcha-container",
+                { size: "normal" }
+            );
+            await recaptchaVerifier.render();
+        }
+
+        confirmationResult = await auth.signInWithPhoneNumber(
+            "+91" + mobile,
+            recaptchaVerifier
+        );
+
+        document.getElementById("otpBox").style.display = "block";
+        message.innerText = "OTP आपके मोबाइल पर भेज दिया गया है।";
+    } catch (error) {
+        message.innerText = "OTP Error: " + error.message;
+
+        if (recaptchaVerifier) {
+            recaptchaVerifier.clear();
+            recaptchaVerifier = null;
+        }
+    }
+}
+
+async function verifyCustomerOTP() {
+    const code = document.getElementById("customerOTP").value.trim();
+    const name = document.getElementById("customerName").value.trim();
+    const mobile = document.getElementById("customerMobile").value.trim();
+    const message = document.getElementById("customerAuthMessage");
+
+    if (!confirmationResult || !/^[0-9]{6}$/.test(code)) {
+        message.innerText = "6 अंकों का सही OTP डालें";
+        return;
+    }
+
+    try {
+        const result = await confirmationResult.confirm(code);
+        const user = result.user;
+
+        const customerRef = db.collection("customers").doc(user.uid);
+        const customerDoc = await customerRef.get();
+
+        if (!customerDoc.exists && !name) {
+            message.innerText = "पहली बार अकाउंट बनाने के लिए अपना नाम डालें।";
+            await auth.signOut();
+            return;
+        }
+
+        await customerRef.set({
+            name: customerDoc.exists ? customerDoc.data().name : name,
+            mobile: mobile,
+            phoneNumber: user.phoneNumber
+        }, { merge: true });
+
+        message.innerText = "मोबाइल OTP Verify सफल!";
+
+        document.getElementById("customerAuth").style.display = "none";
+        document.getElementById("otpBox").style.display = "none";
+
+    } catch (error) {
+        message.innerText = "OTP गलत है या समय समाप्त हो गया: " + error.message;
+    }
+}
+
+/* CUSTOMER MOBILE OTP LOGIN END */
+    
 
 /* CUSTOMER SIGNUP AND LOGIN END */ 
 /* SEARCH */
