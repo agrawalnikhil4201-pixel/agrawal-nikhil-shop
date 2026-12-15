@@ -1275,7 +1275,7 @@ localStorage.setItem("lastOrderId", orderRef.id);
 
     closeCart();
 
-alert("आपका Order सफलतापूर्वक सेव हो गया! कुल रकम ₹" + finalTotal);
+alert("आपका Order सफलतापूर्वक सेव हो गया!\nOrder ID: " + orderRef.id + "\nकुल रकम ₹" + finalTotal);
 
 document.getElementById("payment").scrollIntoView({
     behavior: "smooth",
