@@ -1515,8 +1515,7 @@ async function adminLogin() {
     loadAdminOrders();
 
   } catch (error) {
-    message.innerText = "गलत Email या Password!";
-  }
+   message.innerText = error.code + ": " + error.message;
 }
     
 
