@@ -1298,7 +1298,30 @@ await db.collection("orderTracking").doc(orderRef.id).set({
 
     closeCart();
 
-alert("आपका Order सफलतापूर्वक सेव हो गया!\nOrder ID: " + orderRef.id + "\nकुल रकम ₹" + finalTotal);
+const orderId = orderRef.id;
+
+// Tracking बॉक्स में Order ID अपने-आप भरें
+document.getElementById("trackOrderId").value = orderId;
+
+// Order ID कॉपी करें
+try {
+    await navigator.clipboard.writeText(orderId);
+
+    alert(
+        "आपका Order सफलतापूर्वक सेव हो गया!\n" +
+        "Order ID कॉपी हो गई है:\n" +
+        orderId +
+        "\nकुल रकम ₹" + finalTotal
+    );
+
+} catch (error) {
+    alert(
+        "आपका Order सफलतापूर्वक सेव हो गया!\n" +
+        "अपनी Order ID कॉपी करें:\n" +
+        orderId +
+        "\nकुल रकम ₹" + finalTotal
+    );
+}
 
 document.getElementById("payment").scrollIntoView({
     behavior: "smooth",
