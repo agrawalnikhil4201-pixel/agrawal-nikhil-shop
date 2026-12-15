@@ -644,9 +644,34 @@ style="background:#087b28">
     <p id="electricityResult"></p>
 </section>
   
-<!-- CUSTOMER SIGNUP AND LOGIN -->
+
+<!-- CUSTOMER MOBILE OTP LOGIN -->
 <section id="customerAuth" style="padding:20px; max-width:450px; margin:auto;">
 
+  <h2>Agrawal Nikhil Shop</h2>
+
+  <div id="signupBox">
+    <h3>मोबाइल से अकाउंट बनाएं / Login करें</h3>
+
+    <input type="text" id="customerName" placeholder="अपना नाम लिखें">
+
+    <input type="tel" id="customerMobile" placeholder="10 अंकों का मोबाइल नंबर" maxlength="10">
+
+    <div id="recaptcha-container"></div>
+
+    <button onclick="sendCustomerOTP()">OTP भेजें</button>
+
+    <div id="otpBox" style="display:none;">
+      <input type="text" id="customerOTP" placeholder="6 अंकों का OTP" maxlength="6">
+      <button onclick="verifyCustomerOTP()">OTP Verify करें</button>
+    </div>
+  </div>
+
+  <p id="customerAuthMessage"></p>
+
+</section>
+<!-- CUSTOMER MOBILE OTP LOGIN END -->
+    
   <h2>Agrawal Nikhil Shop</h2>
 
   <div id="signupBox">
