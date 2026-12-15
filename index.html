@@ -1361,6 +1361,47 @@ function showPaymentQR() {
     `;
 }
 
+/* ORDER TRACKING */
+
+async function trackOrder() {
+    const orderId = document.getElementById("trackOrderId").value.trim();
+    const result = document.getElementById("trackingResult");
+
+    if (!orderId) {
+        result.innerText = "कृपया Order ID डालें।";
+        return;
+    }
+
+    result.innerText = "Order की स्थिति देखी जा रही है...";
+
+    try {
+        const doc = await db.collection("orderTracking").doc(orderId).get();
+
+        if (!doc.exists) {
+            result.innerText = "Order ID नहीं मिली। कृपया सही ID डालें।";
+            return;
+        }
+
+        const status = doc.data().status;
+
+        const statusLabels = {
+            new: "ऑर्डर सफल हुआ",
+            packing: "पैकिंग में है",
+            out_for_delivery: "डिलीवरी के लिए निकल गया",
+            delivered: "सामान पहुँच गया",
+            cancelled: "ऑर्डर रद्द हो गया"
+        };
+
+        result.innerHTML =
+            "<h3>आपके ऑर्डर की स्थिति</h3>" +
+            "<p>" + (statusLabels[status] || "स्थिति: " + status) + "</p>";
+
+    } catch (error) {
+        console.error("Tracking Error:", error);
+        result.innerText = "Tracking Error: " + error.message;
+    }
+}
+    
 /* WALLET DEMO */
 
 function addMoney() {
