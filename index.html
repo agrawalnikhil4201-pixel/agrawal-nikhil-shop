@@ -1259,7 +1259,8 @@ async function checkoutCart() {
 };
 
   try {
-    await db.collection("orders").add(orderData);
+    const orderRef = await db.collection("orders").add(orderData);
+localStorage.setItem("lastOrderId", orderRef.id);
 
     document.getElementById("payAmount").value = finalTotal;
 
