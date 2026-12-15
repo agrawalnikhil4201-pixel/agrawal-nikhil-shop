@@ -706,7 +706,27 @@ style="background:#087b28">
 </section>
     
 <!-- FOOTER -->
+<!-- ORDER TRACKING -->
+<section class="section" id="orderTracking">
+    <h2>📦 अपना ऑर्डर ट्रैक करें</h2>
 
+    <p>अपना Order ID डालकर ऑर्डर की स्थिति देखें।</p>
+
+    <input
+        type="text"
+        id="trackOrderId"
+        placeholder="अपना Order ID डालें"
+        style="padding:12px;width:90%;max-width:350px;"
+    >
+
+    <br><br>
+
+    <button onclick="trackOrder()">
+        Track Order
+    </button>
+
+    <div id="trackingResult"></div>
+</section>
 <footer id="contact">
     <h3>Agrawal Nikhil Shop</h3>
     <p>Najibabad, Uttar Pradesh</p>
