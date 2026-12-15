@@ -1500,11 +1500,51 @@ async function loadAdminOrders() {
             const total = document.createElement("h3");
             total.textContent = "Total: ₹" + order.total;
 
-            const status = document.createElement("p");
-            status.textContent = "Status: " + order.status;
+            const statusLabel = {
+    new: "ऑर्डर सफल हुआ",
+    packing: "पैकिंग में है",
+    out_for_delivery: "डिलीवरी के लिए निकल गया",
+    delivered: "सामान पहुँच गया",
+    cancelled: "ऑर्डर रद्द हुआ"
+};
 
-            card.append(heading, details, productList, total, status);
-            box.appendChild(card);
+const status = document.createElement("p");
+status.textContent = "Status: " + (statusLabel[order.status] || order.status);
+
+const statusSelect = document.createElement("select");
+
+[
+    ["new", "ऑर्डर सफल हुआ"],
+    ["packing", "पैकिंग में है"],
+    ["out_for_delivery", "डिलीवरी के लिए निकल गया"],
+    ["delivered", "सामान पहुँच गया"],
+    ["cancelled", "ऑर्डर रद्द हुआ"]
+].forEach(([value, label]) => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    if (order.status === value) option.selected = true;
+    statusSelect.appendChild(option);
+});
+
+const updateButton = document.createElement("button");
+updateButton.textContent = "Update Status";
+
+updateButton.onclick = async () => {
+    try {
+        await db.collection("orders").doc(doc.id).update({
+            status: statusSelect.value
+        });
+        alert("Order Status अपडेट हो गया!");
+        loadAdminOrders();
+    } catch (error) {
+        alert("Error: " + error.message);
+    }
+};
+
+card.append(heading, details, 
+productList, total, status, statusSelect, 
+updateButton);
         });
 
     } catch (error) {
