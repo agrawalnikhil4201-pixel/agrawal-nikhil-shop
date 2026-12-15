@@ -1537,6 +1537,9 @@ updateButton.onclick = async () => {
         await db.collection("orders").doc(doc.id).update({
             status: statusSelect.value
         });
+        await db.collection("orderTracking").doc(doc.id).set({
+  status: statusSelect.value
+}, { merge: true });
         alert("Order Status अपडेट हो गया!");
         loadAdminOrders();
     } catch (error) {
