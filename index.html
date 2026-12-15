@@ -1282,7 +1282,9 @@ async function checkoutCart() {
   try {
     const orderRef = await db.collection("orders").add(orderData);
 localStorage.setItem("lastOrderId", orderRef.id);
-
+await db.collection("orderTracking").doc(orderRef.id).set({
+    status: "new"
+});
     document.getElementById("payAmount").value = finalTotal;
 
     let message =
