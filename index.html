@@ -655,7 +655,7 @@ style="background:#087b28">
     <input type="text" id="customerName" placeholder="अपना नाम का नाम">
 
     <input type="tel" id="customerMobile" placeholder="मोबाइल नंबर">
-      <input type="text" id="customerAddress" placeholder="अपना पूरा पता लिखें"
+      
     <input type="email" id="customerEmail" placeholder="Gmail ID">
 
     <input type="password" id="customerPassword" placeholder="Password बनाएँ">
@@ -1502,13 +1502,13 @@ function showCustomerSignup() {
 async function customerSignup() {
     const name = document.getElementById("customerName").value.trim();
     const mobile = document.getElementById("customerMobile").value.trim();
-    const address = document.getElementById("customerAddress").value.trim();
+    
     const email = document.getElementById("customerEmail").value.trim();
     const password = document.getElementById("customerPassword").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
     const message = document.getElementById("customerAuthMessage");
 
-    if (!name || !mobile || !address || !email || !password) {
+    if (!name || !mobile || !email || !password) {
         message.innerText = "सभी जानकारी भरें।";
         return;
     }
@@ -1536,7 +1536,7 @@ async function customerSignup() {
         await db.collection("customers").doc(result.user.uid).set({
             name: name,
             mobile: mobile,
-            address: address,
+        
             email: email
         });
 
