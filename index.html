@@ -1238,7 +1238,7 @@ async function checkoutCart() {
     branch: selectedBranch,
     paymentStatus: "pending",
     customerName: customerName.trim(),
-    customerUid: auth.currentUser ? auth.currentUser.uid : null,
+    customerUid: auth.currentUser ? auth.currentUser.uid : "guest",
     mobile: mobile,
     address: address.trim(),
     items: orderItems,
