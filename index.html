@@ -1355,9 +1355,93 @@ function demoElectricityBill() {
 
 /* ELECTRICITY BILL DEMO */
 
+/* ADMIN LOGIN */
+
+async function adminLogin() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("adminMessage");
+
+  try {
+    const result = await auth.signInWithEmailAndPassword(email, password);
+
+    if (result.user.uid !== "4kpjBxJyC1cT3DraVVIEmhUL7EI3") {
+      await auth.signOut();
+      message.innerText = "आप Admin नहीं हैं!";
+      return;
+    }
+
+    document.getElementById("adminLogin").style.display = "none";
+    document.getElementById("adminPanel").style.display = "block";
+
+    message.innerText = "Login Successful!";
+    loadAdminOrders();
+
+  } catch (error) {
+    message.innerText = "गलत Email या Password!";
+  }
+}
+    
 
 
 
+/* LOAD ADMIN ORDERS */
+
+async function loadAdminOrders() {
+    const box = document.getElementById("adminOrders");
+
+    box.innerHTML = "Orders Loading...";
+
+    try {
+        const snapshot = await db.collection("orders")
+            .orderBy("createdAt", "desc")
+            .get();
+
+        if (snapshot.empty) {
+            box.innerHTML = "अभी कोई Order नहीं आया है।";
+            return;
+        }
+
+        box.innerHTML = "";
+
+        snapshot.forEach(doc => {
+            const order = doc.data();
+
+            const items = (order.items || []).map(item =>
+                `${item.name} × ${item.qty}`
+            ).join("<br>");
+
+            const card = document.createElement("div");
+            card.style.cssText =
+                "border:1px solid #ccc;padding:15px;margin:10px;border-radius:10px;";
+
+            const heading = document.createElement("h3");
+            heading.textContent = order.customerName || "Customer";
+
+            const details = document.createElement("p");
+            details.textContent =
+                "Mobile: " + order.mobile +
+                " | Branch: " + order.branch +
+                " | Address: " + order.address;
+
+            const productList = document.createElement("p");
+            productList.textContent = items.replace(/<br>/g, ", ");
+
+            const total = document.createElement("h3");
+            total.textContent = "Total: ₹" + order.total;
+
+            const status = document.createElement("p");
+            status.textContent = "Status: " + order.status;
+
+            card.append(heading, details, productList, total, status);
+            box.appendChild(card);
+        });
+
+    } catch (error) {
+        box.textContent = "Orders Load Error: " + error.message;
+    }
+}
+    
 /* SEARCH */
 
 function searchProducts() {
