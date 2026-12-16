@@ -1635,11 +1635,14 @@ updateButton.onclick = async () => {
     }
 };
 
-card.append(heading, details,
-  paymentDetails, productList, total, status, statusSelect,
-  updateButton);
-        });
+card.append(
+    heading, details,
+    paymentDetails, productList, total, status, statusSelect,
+    updateButton
+);
 
+box.appendChild(card);
+});
     } catch (error) {
         box.textContent = "Orders Load Error: " + error.message;
     }
