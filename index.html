@@ -1518,7 +1518,7 @@ async function adminLogin() {
   try {
     const result = await auth.signInWithEmailAndPassword(email, password);
 
-    if (result.user.uid !== "4kpjBxJyC1cT3DraVVIEmhUL7EI3") {
+    if (result.user.uid !== "rB13qkVQ8sfTqUmRCcTuxx2STBE2") {
       await auth.signOut();
       message.innerText = "आप Admin नहीं हैं!";
       return;
