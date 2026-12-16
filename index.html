@@ -1730,6 +1730,81 @@ async function verifyCustomerOTP() {
     
 
 /* CUSTOMER SIGNUP AND LOGIN END */ 
+    
+/* CUSTOMER MOBILE PASSWORD SIGNUP */
+
+function customerLoginEmail(mobile) {
+  return mobile + "@agrawalnikhilshop.com";
+}
+
+async function signupCustomer() {
+  const name = document.getElementById("customerName").value.trim();
+  const mobile = document.getElementById("customerMobile").value.trim();
+  const password = document.getElementById("customerPassword").value;
+  const message = document.getElementById("customerAuthMessage");
+
+  if (!name || !/^[0-9]{10}$/.test(mobile) || password.length < 6) {
+    message.innerText = "नाम, सही 10 अंकों का मोबाइल और कम से कम 6 अक्षर का Password भरें।";
+    return;
+  }
+
+  try {
+    const email = customerLoginEmail(mobile);
+    const result = await auth.createUserWithEmailAndPassword(email, password);
+
+    await db.collection("customers").doc(result.user.uid).set({
+      name: name,
+      mobile: mobile,
+      phoneNumber: "+91" + mobile,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    localStorage.setItem("customerName", name);
+    localStorage.setItem("customerMobile", mobile);
+
+    message.innerText = "अकाउंट सफलतापूर्वक बन गया!";
+  } catch (error) {
+    message.innerText = "Signup Error: " + error.message;
+  }
+}
+
+/* CUSTOMER MOBILE PASSWORD LOGIN */
+
+async function loginCustomer() {
+  const mobile = document.getElementById("customerMobile").value.trim();
+  const password = document.getElementById("customerPassword").value;
+  const message = document.getElementById("customerAuthMessage");
+
+  if (!/^[0-9]{10}$/.test(mobile) || !password) {
+    message.innerText = "सही मोबाइल नंबर और Password भरें।";
+    return;
+  }
+
+  try {
+    const email = customerLoginEmail(mobile);
+    const result = await auth.signInWithEmailAndPassword(email, password);
+
+    const customerDoc = await db.collection("customers")
+      .doc(result.user.uid).get();
+
+    if (!customerDoc.exists ||
+        customerDoc.data().mobile !== mobile) {
+      await auth.signOut();
+      message.innerText = "Customer Account नहीं मिला।";
+      return;
+    }
+
+    localStorage.setItem("customerName", customerDoc.data().name);
+    localStorage.setItem("customerMobile", mobile);
+
+    message.innerText = "Login सफल हुआ!";
+    document.getElementById("customerAuth").style.display = "none";
+
+  } catch (error) {
+    message.innerText = "Login Error: " + error.message;
+  }
+}
+    
 /* SEARCH */
 
 function searchProducts() {
