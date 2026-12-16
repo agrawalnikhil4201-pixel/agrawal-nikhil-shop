@@ -1560,9 +1560,11 @@ async function loadAdminOrders() {
         snapshot.forEach(doc => {
             const order = doc.data();
 
-            const items = (order.items || []).map(item =>
-                `${item.name} × ${item.qty}`
-            ).join("<br>");
+            
+const items = (order.items || []).map(item =>
+  String(item.name || "Item") + " × " + String(item.qty || 1)
+).join("<br>");
+            
 
             const card = document.createElement("div");
             card.style.cssText =
