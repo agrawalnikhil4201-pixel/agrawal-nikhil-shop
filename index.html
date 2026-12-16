@@ -1578,7 +1578,12 @@ const items = (order.items || []).map(item =>
                 "Mobile: " + order.mobile +
                 " | Branch: " + order.branch +
                 " | Address: " + order.address;
+           const paymentDetails = document.createElement("p");
 
+paymentDetails.textContent =
+  "Payment Status: " + (order.paymentStatus || "Pending") +
+  " | Subtotal: ₹" + (order.subtotal || 0) +
+  " | Delivery Charge: ₹" + (order.deliveryCharge || 0);
             const productList = document.createElement("p");
             productList.textContent = items.replace(/<br>/g, ", ");
 
@@ -1630,10 +1635,9 @@ updateButton.onclick = async () => {
     }
 };
 
-card.append(heading, details, 
-productList, total, status, statusSelect, 
-updateButton);
-    box.appendChild(card);
+card.append(heading, details,
+  paymentDetails, productList, total, status, statusSelect,
+  updateButton);
         });
 
     } catch (error) {
