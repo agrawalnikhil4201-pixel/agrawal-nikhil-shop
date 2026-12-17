@@ -63,7 +63,7 @@ app.post("/create-order", async (req, res) => {
     });
 
   } catch (error) {
-    console.error("Create order error:", error.message);
+    console.error("Create order error:", error);
 
     res.status(500).json({
       error: "Unable to create payment order"
