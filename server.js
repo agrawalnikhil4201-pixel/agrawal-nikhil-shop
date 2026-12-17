@@ -18,8 +18,10 @@ app.get("/", (req, res) => {
 });
 
 function getRazorpay() {
-  if (!process.env.RAZORPAY_KEY_ID ||
-      !process.env.RAZORPAY_KEY_SECRET) {
+  if (
+    !process.env.RAZORPAY_KEY_ID ||
+    !process.env.RAZORPAY_KEY_SECRET
+  ) {
     throw new Error("Razorpay keys are not configured");
   }
 
@@ -29,11 +31,17 @@ function getRazorpay() {
   });
 }
 
+// CREATE PAYMENT ORDER
 app.post("/create-order", async (req, res) => {
   try {
+    // Amount frontend se paise mein aayega
     const amount = Number(req.body.amount);
 
-    if (!Number.isInteger(amount) || amount < 1 || amount > 1000000) {
+    if (
+      !Number.isSafeInteger(amount) ||
+      amount < 100 ||
+      amount > 100000000
+    ) {
       return res.status(400).json({
         error: "Invalid amount"
       });
@@ -56,13 +64,15 @@ app.post("/create-order", async (req, res) => {
 
   } catch (error) {
     console.error("Create order error:", error.message);
+
     res.status(500).json({
       error: "Unable to create payment order"
     });
   }
 });
 
-app.post("/verify-payment", (req, res) => {
+// VERIFY PAYMENT
+app.post("/verify-payment", async (req, res) => {
   try {
     const {
       razorpay_order_id,
@@ -70,9 +80,11 @@ app.post("/verify-payment", (req, res) => {
       razorpay_signature
     } = req.body;
 
-    if (!razorpay_order_id ||
-        !razorpay_payment_id ||
-        !razorpay_signature) {
+    if (
+      !razorpay_order_id ||
+      !razorpay_payment_id ||
+      !razorpay_signature
+    ) {
       return res.status(400).json({
         verified: false,
         error: "Payment details missing"
@@ -93,14 +105,53 @@ app.post("/verify-payment", (req, res) => {
     const expected = Buffer.from(expectedSignature);
     const received = Buffer.from(razorpay_signature);
 
-    const verified =
+    const signatureValid =
       expected.length === received.length &&
       crypto.timingSafeEqual(expected, received);
 
-    res.json({ verified });
+    if (!signatureValid) {
+      return res.status(400).json({
+        verified: false,
+        error: "Invalid payment signature"
+      });
+    }
+
+    const razorpay = getRazorpay();
+
+    // Razorpay se asli payment aur order details mangwayein
+    const payment = await razorpay.payments.fetch(
+      razorpay_payment_id
+    );
+
+    const order = await razorpay.orders.fetch(
+      razorpay_order_id
+    );
+
+    const verified =
+      payment.status === "captured" &&
+      payment.order_id === order.id &&
+      payment.amount === order.amount &&
+      payment.currency === "INR" &&
+      order.currency === "INR";
+
+    if (!verified) {
+      return res.status(400).json({
+        verified: false,
+        error: "Payment is not captured or details do not match"
+      });
+    }
+
+    res.json({
+      verified: true,
+      payment_id: payment.id,
+      order_id: order.id,
+      amount: payment.amount,
+      currency: payment.currency
+    });
 
   } catch (error) {
     console.error("Verify payment error:", error.message);
+
     res.status(500).json({
       verified: false,
       error: "Payment verification failed"
