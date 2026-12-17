@@ -1537,114 +1537,130 @@ async function adminLogin() {
 
 
 /* LOAD ADMIN ORDERS */
-
-async function loadAdminOrders() {
+let adminOrdersUnsubscribe = null;
+function loadAdminOrders() {
     const box = document.getElementById("adminOrders");
+
+    if (adminOrdersUnsubscribe) {
+        adminOrdersUnsubscribe();
+    }
 
     box.innerHTML = "Orders Loading...";
 
-    try {
-        const snapshot = await db.collection("orders")
-            .orderBy("createdAt", "desc")
-            .get();
+    adminOrdersUnsubscribe = db.collection("orders")
+        .orderBy("createdAt", "desc")
+        .onSnapshot(snapshot => {
 
-        if (snapshot.empty) {
-            box.innerHTML = "अभी कोई Order नहीं आया है।";
-            return;
-        }
+            if (snapshot.empty) {
+                box.innerHTML = "अभी कोई Order नहीं आया है।";
+                return;
+            }
 
-        box.innerHTML = "";
+            box.innerHTML = "";
 
-        snapshot.forEach(doc => {
-            const order = doc.data();
+            snapshot.forEach(doc => {
+                const order = doc.data();
 
-            
-const items = (order.items || []).map(item =>
-  String(item.name || "Item") + " × " + String(item.qty || 1)
-).join("<br>");
-            
+                const items = (order.items || []).map(item =>
+                    String(item.name || "Item") + " x " +
+                    String(item.qty || 1)
+                ).join(", ");
 
-            const card = document.createElement("div");
-            card.style.cssText =
-                "border:1px solid #ccc;padding:15px;margin:10px;border-radius:10px;";
+                const card = document.createElement("div");
+                card.style.cssText =
+                    "border:1px solid #ccc;padding:15px;margin:10px;border-radius:10px;";
 
-            const heading = document.createElement("h3");
-            heading.textContent = order.customerName || "Customer";
+                const heading = document.createElement("h3");
+                heading.textContent = order.customerName || "Customer";
 
-            const details = document.createElement("p");
-            details.textContent =
-                "Mobile: " + order.mobile +
-                " | Branch: " + order.branch +
-                " | Address: " + order.address;
-           const paymentDetails = document.createElement("p");
+                const details = document.createElement("p");
+                details.textContent =
+                    "Mobile: " + order.mobile +
+                    " | Branch: " + order.branch +
+                    " | Address: " + order.address;
 
-paymentDetails.textContent =
-  "Payment Status: " + (order.paymentStatus || "Pending") +
-  " | Subtotal: ₹" + (order.subtotal || 0) +
-  " | Delivery Charge: ₹" + (order.deliveryCharge || 0);
-            const productList = document.createElement("p");
-            productList.textContent = items.replace(/<br>/g, ", ");
+                const paymentDetails = document.createElement("p");
+                paymentDetails.textContent =
+                    "Payment Status: " + (order.paymentStatus || "Pending") +
+                    " | Subtotal: ₹" + (order.subtotal || 0) +
+                    " | Delivery Charge: ₹" + (order.deliveryCharge || 0);
 
-            const total = document.createElement("h3");
-            total.textContent = "Total: ₹" + order.total;
+                const productList = document.createElement("p");
+                productList.textContent = items;
 
-            const statusLabel = {
-    new: "ऑर्डर सफल हुआ",
-    packing: "पैकिंग में है",
-    out_for_delivery: "डिलीवरी के लिए निकल गया",
-    delivered: "सामान पहुँच गया",
-    cancelled: "ऑर्डर रद्द हुआ"
-};
+                const total = document.createElement("h3");
+                total.textContent = "Total: ₹" + order.total;
 
-const status = document.createElement("p");
-status.textContent = "Status: " + (statusLabel[order.status] || order.status);
+                const statusLabel = {
+                    new: "ऑर्डर सफल हुआ",
+                    packing: "पैकिंग में है",
+                    out_for_delivery: "डिलीवरी के लिए निकल गया",
+                    delivered: "सामान पहुँच गया",
+                    cancelled: "ऑर्डर रद्द हुआ"
+                };
 
-const statusSelect = document.createElement("select");
+                const status = document.createElement("p");
+                status.textContent =
+                    "Status: " + (statusLabel[order.status] || order.status);
 
-[
-    ["new", "ऑर्डर सफल हुआ"],
-    ["packing", "पैकिंग में है"],
-    ["out_for_delivery", "डिलीवरी के लिए निकल गया"],
-    ["delivered", "सामान पहुँच गया"],
-    ["cancelled", "ऑर्डर रद्द हुआ"]
-].forEach(([value, label]) => {
-    const option = document.createElement("option");
-    option.value = value;
-    option.textContent = label;
-    if (order.status === value) option.selected = true;
-    statusSelect.appendChild(option);
-});
+                const statusSelect = document.createElement("select");
 
-const updateButton = document.createElement("button");
-updateButton.textContent = "Update Status";
+                [
+                    ["new", "ऑर्डर सफल हुआ"],
+                    ["packing", "पैकिंग में है"],
+                    ["out_for_delivery", "डिलीवरी के लिए निकल गया"],
+                    ["delivered", "सामान पहुँच गया"],
+                    ["cancelled", "ऑर्डर रद्द हुआ"]
+                ].forEach(([value, label]) => {
+                    const option = document.createElement("option");
+                    option.value = value;
+                    option.textContent = label;
 
-updateButton.onclick = async () => {
-    try {
-        await db.collection("orders").doc(doc.id).update({
-            status: statusSelect.value
+                    if (order.status === value) {
+                        option.selected = true;
+                    }
+
+                    statusSelect.appendChild(option);
+                });
+
+                const updateButton = document.createElement("button");
+                updateButton.textContent = "Update Status";
+
+                updateButton.onclick = async () => {
+                    try {
+                        await db.collection("orders").doc(doc.id).update({
+                            status: statusSelect.value
+                        });
+
+                        await db.collection("orderTracking").doc(doc.id).set({
+                            status: statusSelect.value
+                        }, { merge: true });
+
+                        alert("Order Status अपडेट हो गया!");
+                    } catch (error) {
+                        alert("Error: " + error.message);
+                    }
+                };
+
+                card.append(
+                    heading,
+                    details,
+                    paymentDetails,
+                    productList,
+                    total,
+                    status,
+                    statusSelect,
+                    updateButton
+                );
+
+                box.appendChild(card);
+            });
+
+        }, error => {
+            box.textContent = "Orders Load Error: " + error.message;
         });
-        await db.collection("orderTracking").doc(doc.id).set({
-  status: statusSelect.value
-}, { merge: true });
-        alert("Order Status अपडेट हो गया!");
-        loadAdminOrders();
-    } catch (error) {
-        alert("Error: " + error.message);
-    }
-};
-
-card.append(
-    heading, details,
-    paymentDetails, productList, total, status, statusSelect,
-    updateButton
-);
-
-box.appendChild(card);
-});
-    } catch (error) {
-        box.textContent = "Orders Load Error: " + error.message;
-    }
-}
+                                                      }
+    
    /* CUSTOMER SIGNUP AND LOGIN */
 
 function showCustomerLogin() {
