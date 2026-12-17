@@ -1248,7 +1248,7 @@ function closeCart() {
 /* CHECKOUT */
 
 
-async function checkoutCart() {
+ async function checkoutCart() {
 
   if (cartItems.length === 0) {
     alert("पहले Cart में सामान Add करें");
@@ -1264,7 +1264,7 @@ async function checkoutCart() {
     alert("सही Mobile Number डालें");
     return;
   }
-
+    
   let address = prompt("Delivery Address डालें। Pickup के लिए खाली छोड़ें:");
   if (address === null) return;
 
@@ -1333,10 +1333,8 @@ try {
 
 } catch (error) {
     alert(
-        "आपका Order सफलतापूर्वक सेव हो गया!\n" +
-        "अपनी Order ID कॉपी करें:\n" +
-        orderId +
-        "\nकुल रकम ₹" + finalTotal
+        "Order बन गया है, लेकिन Order ID कॉपी नहीं हुई।\n" +
+        "Order ID: " + orderId
     );
 }
 
