@@ -1350,31 +1350,128 @@ document.getElementById("payment").scrollIntoView({
     
 /* UPI PAYMENT */
 
-function payUPI() {
+async function payUPI() {
+    const amount = Number(
+        document.getElementById("payAmount").value
+    );
 
-    let amount = Number(document.getElementById("payAmount").value);
+    const result = document.getElementById("paymentResult");
 
     if (!amount || amount <= 0) {
-        alert("पहले Checkout करें।");
+        alert("कृपया सही भुगतान राशि भरें।");
         return;
     }
 
-    let upiID = "agrawalnikhil4201@okicici";
+    result.textContent = "भुगतान की तैयारी हो रही है...";
 
-    let upiLink =
-        "upi://pay?pa=" + encodeURIComponent(upiID) +
-        "&pn=" + encodeURIComponent("Agrawal Nikhil Shop") +
-        "&am=" + amount +
-        "&cu=INR";
+    try {
+        // Razorpay Checkout script load
+        if (!window.Razorpay) {
+            await new Promise((resolve, reject) => {
+                const script = document.createElement("script");
+                script.src = "https://checkout.razorpay.com/v1/checkout.js";
+                script.onload = resolve;
+                script.onerror = () => reject(
+                    new Error("Razorpay Checkout लोड नहीं हुआ।")
+                );
+                document.body.appendChild(script);
+            });
+        }
 
-    document.getElementById("paymentResult").innerHTML = `
-        <h3>कुल भुगतान: ₹${amount}</h3>
-        <p>UPI ऐप से भुगतान करने के लिए नीचे क्लिक करें।</p>
-        <a href="${upiLink}"
-        style="display:inline-block;background:green;color:white;padding:12px;border-radius:6px;text-decoration:none;">
-        Pay ₹${amount} with UPI</a>
-        <p>भुगतान होने के बाद दुकान पर इसकी पुष्टि करें।</p>
-    `;
+        // Backend से नया order बनाना
+        const orderResponse = await fetch(
+            "https://agrawal-nikhil-shop-2.onrender.com/create-order",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    amount: Math.round(amount * 100)
+                })
+            }
+        );
+
+        const orderData = await orderResponse.json();
+
+        if (!orderResponse.ok) {
+            throw new Error(orderData.error || "Order नहीं बना।");
+        }
+
+        // Razorpay payment window
+        const options = {
+            key: orderData.key_id,
+            amount: orderData.amount,
+            currency: orderData.currency,
+            name: "Agrawal Nikhil Shop",
+            description: "Shopping Payment",
+            order_id: orderData.id,
+
+            handler: async function (response) {
+                result.textContent = "भुगतान सत्यापित हो रहा है...";
+
+                try {
+                    const verifyResponse = await fetch(
+                        "https://agrawal-nikhil-shop-2.onrender.com/verify-payment",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                razorpay_order_id:
+                                    response.razorpay_order_id,
+                                razorpay_payment_id:
+                                    response.razorpay_payment_id,
+                                razorpay_signature:
+                                    response.razorpay_signature
+                            })
+                        }
+                    );
+
+                    const verifyData = await verifyResponse.json();
+
+                    if (!verifyResponse.ok || !verifyData.verified) {
+                        throw new Error(
+                            verifyData.error || "भुगतान सत्यापित नहीं हुआ।"
+                        );
+                    }
+
+                    result.textContent =
+                        "भुगतान सफल और सत्यापित हो गया है।";
+
+                    alert("भुगतान सफल हो गया!");
+
+                } catch (error) {
+                    result.textContent =
+                        "भुगतान का सत्यापन नहीं हो सका: " + error.message;
+                }
+            },
+
+            modal: {
+                ondismiss: function () {
+                    result.textContent = "भुगतान विंडो बंद कर दी गई।";
+                }
+            },
+
+            theme: {
+                color: "#003366"
+            }
+        };
+
+        const razorpay = new Razorpay(options);
+
+        razorpay.on("payment.failed", function (response) {
+            result.textContent =
+                "भुगतान असफल: " +
+                response.error.description;
+        });
+
+        razorpay.open();
+
+    } catch (error) {
+        result.textContent = "त्रुटि: " + error.message;
+    }
 }
 
 /* QR CODE DEMO */
