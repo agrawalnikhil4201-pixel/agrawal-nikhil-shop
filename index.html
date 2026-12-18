@@ -1678,7 +1678,16 @@ async function payUPI() {
                             verifyData.error || "भुगतान सत्यापित नहीं हुआ।"
                         );
                     }
+                  
+// Payment verify hone ke baad Firestore order update
+const savedOrderId = localStorage.getItem("lastOrderId");
 
+if (savedOrderId) {
+    await db.collection("orders").doc(savedOrderId).update({
+        paymentStatus: "paid"
+    });
+}
+                    
                     result.textContent =
                         "भुगतान सफल और सत्यापित हो गया है।";
 
