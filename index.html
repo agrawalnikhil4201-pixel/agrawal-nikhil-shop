@@ -1987,20 +1987,7 @@ const pendingOrders = allOrders.filter(order =>
 document.getElementById("totalOrders").innerText = totalOrders;
 document.getElementById("totalSales").innerText = totalSales;
 document.getElementById("pendingOrders").innerText = pendingOrders;
-            const productSales = {};
-
-
-
-const topProducts = Object.entries(productSales)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 5);
-
-document.getElementById("topSellingProducts").innerHTML =
-    topProducts.length
-    ? topProducts.map((item, index) =>
-        `<p>${index + 1}. ${item[0]} — ${item[1]} पीस</p>`
-      ).join("")
-    : "अभी बिक्री का डेटा नहीं है।";
+            
         if (firstOrdersSnapshot) {
     snapshot.forEach(doc => knownOrderIds.add(doc.id));
     firstOrdersSnapshot = false;
