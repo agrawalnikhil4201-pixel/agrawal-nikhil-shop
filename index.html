@@ -978,6 +978,12 @@ style="background:#087b28">
 <section id="adminPanel"
 style="display:none;">
 <h2>Admin Dashboard</h2>
+    <div id="salesSummary">
+    <h3>📊 दुकान की बिक्री का हिसाब</h3>
+    <p>कुल ऑर्डर: <span id="totalOrders">0</span></p>
+    <p>कुल बिक्री: ₹<span id="totalSales">0</span></p>
+    <p>Pending Orders: <span id="pendingOrders">0</span></p>
+    </div>
 <div id="adminOrders"></div>
 </section>
     
@@ -1921,6 +1927,21 @@ function loadAdminOrders() {
     adminOrdersUnsubscribe = db.collection("orders")
         .orderBy("createdAt", "desc")
         .onSnapshot(snapshot => {
+            const allOrders = snapshot.docs.map(doc => doc.data());
+
+const totalOrders = allOrders.length;
+
+const totalSales = allOrders
+    .filter(order => order.status !== "cancelled")
+    .reduce((sum, order) => sum + Number(order.total || 0), 0);
+
+const pendingOrders = allOrders.filter(order =>
+    ["new", "packing", "out_for_delivery"].includes(order.status)
+).length;
+
+document.getElementById("totalOrders").innerText = totalOrders;
+document.getElementById("totalSales").innerText = totalSales;
+document.getElementById("pendingOrders").innerText = pendingOrders;
         if (firstOrdersSnapshot) {
     snapshot.forEach(doc => knownOrderIds.add(doc.id));
     firstOrdersSnapshot = false;
