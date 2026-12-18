@@ -1989,14 +1989,7 @@ document.getElementById("totalSales").innerText = totalSales;
 document.getElementById("pendingOrders").innerText = pendingOrders;
             const productSales = {};
 
-allOrders.forEach(order => {
-    (order.items || []).forEach(item => {
-        const name = item.name || "Unknown Item";
-        const qty = Number(item.qty || 1);
 
-        productSales[name] = (productSales[name] || 0) + qty;
-    });
-});
 
 const topProducts = Object.entries(productSales)
     .sort((a, b) => b[1] - a[1])
