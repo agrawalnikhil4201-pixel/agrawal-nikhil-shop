@@ -1632,9 +1632,16 @@ async function adminLogin() {
     
 
 
-
+function playOrderSound() {
+    const audio = new Audio(
+        "https://actions.google.com/sounds/v1/alarms/beep_short.ogg"
+    );
+    audio.play().catch(() => {});
+}
 /* LOAD ADMIN ORDERS */
 let adminOrdersUnsubscribe = null;
+    let firstOrdersSnapshot = true;
+let knownOrderIds = new Set();
 function loadAdminOrders() {
     const box = document.getElementById("adminOrders");
 
@@ -1647,6 +1654,19 @@ function loadAdminOrders() {
     adminOrdersUnsubscribe = db.collection("orders")
         .orderBy("createdAt", "desc")
         .onSnapshot(snapshot => {
+        if (firstOrdersSnapshot) {
+    snapshot.forEach(doc => knownOrderIds.add(doc.id));
+    firstOrdersSnapshot = false;
+} else {
+    snapshot.docChanges().forEach(change => {
+        if (change.type === "added" && !knownOrderIds.has(change.doc.id)) {
+            knownOrderIds.add(change.doc.id);
+
+            playOrderSound();
+alert("🔔 नया ऑर्डर आया है!");
+        }
+    });
+        }
 
             if (snapshot.empty) {
                 box.innerHTML = "अभी कोई Order नहीं आया है।";
