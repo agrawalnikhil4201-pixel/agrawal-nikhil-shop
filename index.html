@@ -920,7 +920,21 @@ style="background:#087b28">
   <button onclick="signupCustomer()">
     नया अकाउंट बनाएं
   </button>
+<div id="otpBox" style="display:none; margin:10px 0;">
 
+  <input
+    type="text"
+    id="customerOTP"
+    placeholder="मोबाइल पर आया 6 अंकों का OTP डालें"
+    maxlength="6"
+    style="width:100%; padding:12px; margin:8px 0;"
+  >
+
+  <button onclick="verifyCustomerOTP()">
+    OTP Verify करें
+  </button>
+
+</div>
   <button onclick="loginCustomer()">
     Login करें
   </button>
@@ -2062,11 +2076,12 @@ async function sendCustomerOTP() {
 
         confirmationResult = await auth.signInWithPhoneNumber(
             "+91" + mobile,
-            recaptchaVerifier
-        );
-
+            recaptchaVerifier);
         document.getElementById("otpBox").style.display = "block";
-        message.innerText = "OTP आपके मोबाइल पर भेज दिया गया है।";
+message.innerText = "आपके मोबाइल पर OTP भेज दिया गया है।";
+
+    
+    
     } catch (error) {
         message.innerText = "OTP Error: " + error.message;
 
@@ -2082,7 +2097,7 @@ async function verifyCustomerOTP() {
     const name = document.getElementById("customerName").value.trim();
     const mobile = document.getElementById("customerMobile").value.trim();
     const message = document.getElementById("customerAuthMessage");
-
+    const password = document.getElementById("customerPassword").value;
     if (!confirmationResult || !/^[0-9]{6}$/.test(code)) {
         message.innerText = "6 अंकों का सही OTP डालें";
         return;
