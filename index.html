@@ -1932,7 +1932,7 @@ function loadAdminOrders() {
 const totalOrders = allOrders.length;
 
 const totalSales = allOrders
-    .filter(order => order.status !== "cancelled")
+    .filter(order => order.paymentStatus === "paid" && order.status !== "cancelled")
     .reduce((sum, order) => sum + Number(order.total || 0), 0);
 
 const pendingOrders = allOrders.filter(order =>
