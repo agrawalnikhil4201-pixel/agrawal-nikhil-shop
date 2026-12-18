@@ -985,6 +985,8 @@ style="display:none;">
     <p>Pending Orders: <span id="pendingOrders">0</span></p>
         <p>आज के ऑर्डर: <span id="todayOrders">0</span></p>
 <p>आज की बिक्री: ₹<span id="todaySales">0</span></p>
+        <h3>🏆 सबसे ज्यादा बिकने वाले सामान</h3>
+<div id="topSellingProducts">लोड हो रहा है...</div>
     </div>
 <div id="adminOrders"></div>
 </section>
@@ -1941,7 +1943,29 @@ const todayOrdersList = allOrders.filter(order => {
 
     return orderDate.toDateString() === today;
 });
+const productSales = {};
 
+allOrders
+    .filter(order => order.paymentStatus === "paid" && order.status !== "cancelled")
+    .forEach(order => {
+        (order.items || []).forEach(item => {
+            const name = item.name || "Unknown Item";
+            const qty = Number(item.qty || 1);
+
+            productSales[name] = (productSales[name] || 0) + qty;
+        });
+    });
+
+const topProducts = Object.entries(productSales)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+
+document.getElementById("topSellingProducts").textContent =
+    topProducts.length
+        ? topProducts.map((item, index) =>
+            `${index + 1}. ${item[0]} — ${item[1]} बिके`
+          ).join("\n")
+        : "अभी कोई सफल बिक्री नहीं हुई है।";
 const todayOrders = todayOrdersList.length;
 
 const todaySales = todayOrdersList
