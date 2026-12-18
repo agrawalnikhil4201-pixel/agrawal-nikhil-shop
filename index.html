@@ -916,7 +916,7 @@ style="background:#087b28">
     placeholder="अपना Password बनाएं"
     style="width:100%;padding:12px;margin:8px 0;"
   >
-
+<div id="recaptcha-container"></div>
   <button onclick="signupCustomer()">
     नया अकाउंट बनाएं
   </button>
@@ -2108,7 +2108,12 @@ async function verifyCustomerOTP() {
     try {
         const result = await confirmationResult.confirm(code);
         const user = result.user;
-
+       const email = customerLoginEmail(mobile);
+const credential = firebase.auth.EmailAuthProvider.credential(
+  email,
+  password
+);
+await user.linkWithCredential(credential);
         const customerRef = db.collection("customers").doc(user.uid);
         const customerDoc = await customerRef.get();
 
