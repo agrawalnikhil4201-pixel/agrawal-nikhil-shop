@@ -2151,6 +2151,7 @@ function customerLoginEmail(mobile) {
 }
 
 
+
 async function signupCustomer() {
     const name = document.getElementById("customerName").value.trim();
     const mobile = document.getElementById("customerMobile").value.trim();
@@ -2158,11 +2159,28 @@ async function signupCustomer() {
     const message = document.getElementById("customerAuthMessage");
 
     if (!name || !/^[0-9]{10}$/.test(mobile) || password.length < 6) {
-        message.innerText = "नाम, सही 10 अंकों का मोबाइल नंबर और कम से कम 6 अक्षर का Password भरें।";
+        message.innerText = "नाम, सही 10 अंकों का मोबाइल नंबर और कम से कम 6 अक्षर का Password डालें।";
         return;
     }
 
-    await sendCustomerOTP();
+    try {
+        const email = customerLoginEmail(mobile);
+
+        const result = await auth.createUserWithEmailAndPassword(email, password);
+
+        await db.collection("customers").doc(result.user.uid).set({
+            name: name,
+            mobile: mobile,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        localStorage.setItem("customerName", name);
+        localStorage.setItem("customerMobile", mobile);
+
+        message.innerText = "Customer Account सफलतापूर्वक बन गया!";
+    } catch (error) {
+        message.innerText = "Signup Error: " + error.message;
+    }
 }
     
 
