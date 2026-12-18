@@ -61,20 +61,18 @@ app.post("/create-order", async (req, res) => {
       currency: order.currency,
       key_id: process.env.RAZORPAY_KEY_ID
     });
-  } catch (error) {
-    console.error(
-      "Create order error:",
-      error?.message || error?.error?.description || JSON.stringify(error)
-    );
+    } catch (error) {
+    console.error("Create order error:", error.message);
 
-    res.status(500).json({
+    return res.status(500).json({
       error: "Unable to create payment order",
-      details: error?.message || error?.error?.description || "Unknown error"
-    });
-  }
-
+      details: error.message || "Unknown error"
+  });
+    }
+});
 // VERIFY PAYMENT
 app.post("/verify-payment", async (req, res) => {
+
   try {
     const {
       razorpay_order_id,
