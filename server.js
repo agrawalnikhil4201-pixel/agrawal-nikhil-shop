@@ -62,7 +62,8 @@ app.post("/create-order", async (req, res) => {
       key_id: process.env.RAZORPAY_KEY_ID
     });
     } catch (error) {
-    console.error("Create order error:", error.message);
+    console.error("Create order error full:", 
+   JSON.stringify(error, Object.getOwnPropertyNames(error)));
 
     return res.status(500).json({
       error: "Unable to create payment order",
