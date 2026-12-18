@@ -983,6 +983,8 @@ style="display:none;">
     <p>कुल ऑर्डर: <span id="totalOrders">0</span></p>
     <p>कुल बिक्री: ₹<span id="totalSales">0</span></p>
     <p>Pending Orders: <span id="pendingOrders">0</span></p>
+        <p>आज के ऑर्डर: <span id="todayOrders">0</span></p>
+<p>आज की बिक्री: ₹<span id="todaySales">0</span></p>
     </div>
 <div id="adminOrders"></div>
 </section>
@@ -1928,7 +1930,26 @@ function loadAdminOrders() {
         .orderBy("createdAt", "desc")
         .onSnapshot(snapshot => {
             const allOrders = snapshot.docs.map(doc => doc.data());
+const today = new Date().toDateString();
 
+const todayOrdersList = allOrders.filter(order => {
+    if (!order.createdAt) return false;
+
+    const orderDate = order.createdAt.toDate
+        ? order.createdAt.toDate()
+        : new Date(order.createdAt);
+
+    return orderDate.toDateString() === today;
+});
+
+const todayOrders = todayOrdersList.length;
+
+const todaySales = todayOrdersList
+    .filter(order => order.paymentStatus === "paid" && order.status !== "cancelled")
+    .reduce((sum, order) => sum + Number(order.total || 0), 0);
+
+document.getElementById("todayOrders").innerText = todayOrders;
+document.getElementById("todaySales").innerText = todaySales;
 const totalOrders = allOrders.length;
 
 const totalSales = allOrders
