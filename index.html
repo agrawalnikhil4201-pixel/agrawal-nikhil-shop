@@ -999,7 +999,7 @@ style="display:none;">
 
 <input
     type="number"
-    id="newProductPrice"
+    id="priceAmount"
     placeholder="नया रेट डालें"
     style="padding:10px;width:90%;max-width:350px;"
 >
@@ -1068,6 +1068,32 @@ style="display:none;">
 </button>
 
 <p id="newProductMessage"></p>
+<!-- STOCK MANAGEMENT -->
+<div id="stockManagement" class="stock-panel">
+
+    <h2>📦 स्टॉक मैनेजमेंट</h2>
+    <p>यहाँ दुकान के सभी सामान का स्टॉक देखें और अपडेट करें।</p>
+
+    <input
+        type="text"
+        id="stockSearch"
+        placeholder="🔍 सामान खोजें..."
+        oninput="searchStock()"
+    >
+
+    <div class="stock-summary">
+        <div>📦 कुल सामान <h2 id="totalStockProducts">0</h2></div>
+        <div>✅ स्टॉक में <h2 id="availableStock">0</h2></div>
+        <div>⚠️ स्टॉक कम <h2 id="lowStock">0</h2></div>
+        <div>❌ स्टॉक खत्म <h2 id="outOfStock">0</h2></div>
+    </div>
+
+    <div id="stockProductList">
+        सामान की सूची यहाँ दिखाई देगी।
+    </div>
+
+</div>
+<!-- END STOCK MANAGEMENT -->
 </section>
     
 <!-- FOOTER -->
@@ -2004,7 +2030,7 @@ async function adminLogin() {
 
     message.innerText = "Login Successful!";
     loadAdminOrders();
-
+⁷
   } catch (error) {
    message.innerText = error.code + ": " + error.message;
 }
