@@ -2404,9 +2404,11 @@ async function loadProductPrices() {
         console.error("Price loading error:", error);
     }
 
-    fillPriceProductList();
-    loadProductPrices();
+    
+     fillPriceProductList();
+
 }
+    loadProductPrices();
 loadAllProducts();
     
 updateCartCount();
