@@ -2400,6 +2400,7 @@ async function loadProductPrices() {
             const data = doc.data();
             productPriceOverrides[data.name] = Number(data.price);
         });
+        loadAllProducts();
     } catch (error) {
         console.error("Price loading error:", error);
     }
