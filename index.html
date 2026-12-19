@@ -688,6 +688,77 @@ section h2 {
     border-radius: 8px;
     padding: 11px 16px;
 } 
+    /* STOCK MANAGEMENT PREMIUM DESIGN */
+
+.stock-panel {
+    background: #f4f7fc;
+    padding: 22px;
+    margin: 15px;
+    border-radius: 16px;
+    border: 1px solid #e1e8f0;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+}
+
+.stock-panel h2 {
+    color: #003366;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+#stockSearch {
+    width: 100%;
+    max-width: 450px;
+    padding: 14px;
+    border: 1px solid #ccd6e0;
+    border-radius: 10px;
+    margin: 18px 0;
+    font-size: 16px;
+}
+
+.stock-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.stock-summary > div {
+    padding: 22px 12px;
+    border-radius: 13px;
+    text-align: center;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+#totalStockProducts { background: #08ad83; }
+#availableStock { background: #1688e8; }
+#lowStock { background: #ed5268; }
+#outOfStock { background: #7545c8; }
+
+#stockProductList {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+}
+
+@media (max-width: 700px) {
+    .stock-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stock-panel {
+        padding: 14px;
+        margin: 8px;
+    }
+
+    .stock-panel h2 {
+        font-size: 21px;
+    }
+}
 </style>
 </head>
 
