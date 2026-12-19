@@ -2471,8 +2471,9 @@ loadAllProducts();
     
 updateCartCount();
    
+
 /* ADD NEW PRODUCT */
-function addNewProduct() {
+async function addNewProduct() {
     const name = document.getElementById("newProductName").value.trim();
     const category = document.getElementById("newProductCategory").value;
     const price = Number(document.getElementById("newProductPrice").value);
@@ -2484,27 +2485,17 @@ function addNewProduct() {
         return;
     }
 
-    if (products[category] && !Array.isArray(products[category])) {
-        message.innerText = "इस श्रेणी में सामान जोड़ने का तरीका अभी उपलब्ध नहीं है।";
+    let target;
+
+    if (products["किराना"] && products["किराना"][category]) {
+        target = products["किराना"][category];
+    } else if (Array.isArray(products[category])) {
+        target = products[category];
+    } else {
+        message.innerText = "कृपया सही सामान श्रेणी चुनें।";
         return;
     }
 
-    try {
-        const newItem = [name, price, icon];
-
-        if (!products[category]) {
-            products[category] = [];
-        }
-
-        products[category].push(newItem);
-
-        awaitSaveNewProduct(name, category, price, icon, message);
-    } catch (error) {
-        message.innerText = "Error: " + error.message;
-    }
-}
-
-async function awaitSaveNewProduct(name, category, price, icon, message) {
     try {
         await db.collection("products").doc(encodeURIComponent(name)).set({
             name: name,
@@ -2514,7 +2505,8 @@ async function awaitSaveNewProduct(name, category, price, icon, message) {
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
 
-        loadAllProducts();
+        loadNewProductsFromFirestore();
+
         message.innerText = "नया सामान सफलतापूर्वक जुड़ गया!";
         document.getElementById("newProductName").value = "";
         document.getElementById("newProductPrice").value = "";
@@ -2523,6 +2515,36 @@ async function awaitSaveNewProduct(name, category, price, icon, message) {
         message.innerText = "Error: " + error.message;
     }
 }
+
+/* LOAD NEW PRODUCTS */
+async function loadNewProductsFromFirestore() {
+    try {
+        const snapshot = await db.collection("products").get();
+
+        snapshot.forEach(doc => {
+            const item = doc.data();
+            let target;
+
+            if (products["किराना"] && products["किराना"][item.category]) {
+                target = products["किराना"][item.category];
+            } else if (Array.isArray(products[item.category])) {
+                target = products[item.category];
+            }
+
+            if (target && !target.some(p => p[0] === item.name)) {
+                target.push([item.name, Number(item.price), item.icon || "🛒"]);
+            }
+        });
+
+        loadAllProducts();
+    } catch (error) {
+        console.error("New product loading error:", error);
+    }
+}
+
+loadNewProductsFromFirestore();
+    
+
     
 </script>
 </body>
