@@ -1011,6 +1011,63 @@ style="display:none;">
 </button>
 
 <p id="priceUpdateMessage"></p>
+    <hr>
+<h3>➕ नया सामान जोड़ें</h3>
+
+<input
+    type="text"
+    id="newProductName"
+    placeholder="सामान का नाम"
+    style="padding:10px;width:90%;max-width:350px;"
+>
+
+<br><br>
+
+<select
+    id="newProductCategory"
+    style="padding:10px;width:90%;max-width:350px;"
+>
+    <option value="">श्रेणी चुनें</option>
+    <option value="किराना">किराना</option>
+    <option value="चावल">चावल</option>
+    <option value="दाल">दाल</option>
+    <option value="चीनी">चीनी</option>
+    <option value="नमक">नमक</option>
+    <option value="तेल">तेल</option>
+    <option value="चाय पत्ती">चाय पत्ती</option>
+    <option value="मसाले">मसाले</option>
+    <option value="पर्सनल केयर">पर्सनल केयर</option>
+    <option value="घर का सामान">घर का सामान</option>
+    <option value="फर्नीचर">फर्नीचर</option>
+    <option value="Keypad Mobile">Keypad Mobile</option>
+    <option value="Mobile Accessories">Mobile Accessories</option>
+</select>
+
+<br><br>
+
+<input
+    type="number"
+    id="newProductPrice"
+    placeholder="सामान की कीमत"
+    style="padding:10px;width:90%;max-width:350px;"
+>
+
+<br><br>
+
+<input
+    type="text"
+    id="newProductIcon"
+    placeholder="सामान का आइकन (जैसे 🛒)"
+    style="padding:10px;width:90%;max-width:350px;"
+>
+
+<br><br>
+
+<button onclick="addNewProduct()">
+    Add New Product
+</button>
+
+<p id="newProductMessage"></p>
 </section>
     
 <!-- FOOTER -->
@@ -2413,6 +2470,59 @@ async function loadProductPrices() {
 loadAllProducts();
     
 updateCartCount();
+   
+/* ADD NEW PRODUCT */
+function addNewProduct() {
+    const name = document.getElementById("newProductName").value.trim();
+    const category = document.getElementById("newProductCategory").value;
+    const price = Number(document.getElementById("newProductPrice").value);
+    const icon = document.getElementById("newProductIcon").value.trim() || "🛒";
+    const message = document.getElementById("newProductMessage");
+
+    if (!name || !category || !Number.isFinite(price) || price <= 0) {
+        message.innerText = "कृपया नाम, श्रेणी और सही कीमत भरें।";
+        return;
+    }
+
+    if (products[category] && !Array.isArray(products[category])) {
+        message.innerText = "इस श्रेणी में सामान जोड़ने का तरीका अभी उपलब्ध नहीं है।";
+        return;
+    }
+
+    try {
+        const newItem = [name, price, icon];
+
+        if (!products[category]) {
+            products[category] = [];
+        }
+
+        products[category].push(newItem);
+
+        awaitSaveNewProduct(name, category, price, icon, message);
+    } catch (error) {
+        message.innerText = "Error: " + error.message;
+    }
+}
+
+async function awaitSaveNewProduct(name, category, price, icon, message) {
+    try {
+        await db.collection("products").doc(encodeURIComponent(name)).set({
+            name: name,
+            category: category,
+            price: price,
+            icon: icon,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        loadAllProducts();
+        message.innerText = "नया सामान सफलतापूर्वक जुड़ गया!";
+        document.getElementById("newProductName").value = "";
+        document.getElementById("newProductPrice").value = "";
+        document.getElementById("newProductIcon").value = "";
+    } catch (error) {
+        message.innerText = "Error: " + error.message;
+    }
+}
     
 </script>
 </body>
