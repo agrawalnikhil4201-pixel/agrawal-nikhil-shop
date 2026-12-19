@@ -989,6 +989,28 @@ style="display:none;">
 <div id="topSellingProducts">लोड हो रहा है...</div>
     </div>
 <div id="adminOrders"></div>
+    <h3>🛒 सामान का रेट बदलें</h3>
+
+<select id="priceProduct" style="padding:10px;width:90%;max-width:350px;">
+    <option value="">सामान चुनें</option>
+</select>
+
+<br><br>
+
+<input
+    type="number"
+    id="newProductPrice"
+    placeholder="नया रेट डालें"
+    style="padding:10px;width:90%;max-width:350px;"
+>
+
+<br><br>
+
+<button onclick="updateProductPrice()">
+    Update Price
+</button>
+
+<p id="priceUpdateMessage"></p>
 </section>
     
 <!-- FOOTER -->
@@ -1194,11 +1216,11 @@ function selectBranch(branch) {
     document.getElementById("branchSelection").style.display = "none";
 }
 /* PRODUCT CARD */
-
+let productPriceOverrides = {};
 function productCard(item) {
 
     let name = item[0];
-    let price = item[1];
+    let price = productPriceOverrides[name] ?? item[1];
     let icon = item[2] || "🛍️";
 
     return `
@@ -2306,7 +2328,85 @@ function searchProducts() {
 }
 
 /* LOAD PRODUCTS */
+// PRODUCT PRICE MANAGEMENT
 
+function getAllProductNames(data) {
+    let names = [];
+
+    function collect(obj) {
+        if (Array.isArray(obj)) {
+            if (
+                typeof obj[0] === "string" &&
+                typeof obj[1] === "number"
+            ) {
+                names.push(obj[0]);
+            } else {
+                obj.forEach(collect);
+            }
+        } else if (obj && typeof obj === "object") {
+            Object.values(obj).forEach(collect);
+        }
+    }
+
+    collect(data);
+    return [...new Set(names)];
+}
+
+function fillPriceProductList() {
+    const select = document.getElementById("priceProduct");
+    select.innerHTML = '<option value="">सामान चुनें</option>';
+
+    getAllProductNames(products).forEach(name => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
+    });
+}
+
+async function updateProductPrice() {
+    const name = document.getElementById("priceProduct").value;
+    const price = Number(document.getElementById("newProductPrice").value);
+    const message = document.getElementById("priceUpdateMessage");
+
+    if (!name || !Number.isFinite(price) || price <= 0) {
+        message.innerText = "सामान और सही कीमत डालें।";
+        return;
+    }
+
+    try {
+        await db.collection("productPrices")
+            .doc(encodeURIComponent(name))
+            .set({
+                name: name,
+                price: price,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+        productPriceOverrides[name] = price;
+        loadAllProducts();
+
+        message.innerText = "नई कीमत सफलतापूर्वक सेव हो गई!";
+    } catch (error) {
+        message.innerText = "Error: " + error.message;
+    }
+}
+
+async function loadProductPrices() {
+    try {
+        const snapshot = await db.collection("productPrices").get();
+
+        snapshot.forEach(doc => {
+            const data = doc.data();
+            productPriceOverrides[data.name] = Number(data.price);
+        });
+    } catch (error) {
+        console.error("Price loading error:", error);
+    }
+
+    fillPriceProductList();
+    loadProductPrices();
+}
 loadAllProducts();
     
 updateCartCount();
