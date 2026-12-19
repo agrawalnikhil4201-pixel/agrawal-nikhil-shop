@@ -2475,7 +2475,7 @@ updateCartCount();
 function addNewProduct() {
     const name = document.getElementById("newProductName").value.trim();
     const category = document.getElementById("newProductCategory").value;
-    const price = Number(document.getElementById("addProductPrice").value);
+    const price = Number(document.getElementById("newProductPrice").value);
     const icon = document.getElementById("newProductIcon").value.trim() || "🛒";
     const message = document.getElementById("newProductMessage");
 
@@ -2517,7 +2517,7 @@ async function awaitSaveNewProduct(name, category, price, icon, message) {
         loadAllProducts();
         message.innerText = "नया सामान सफलतापूर्वक जुड़ गया!";
         document.getElementById("newProductName").value = "";
-        document.getElementById("addProductPrice").value = "";
+        document.getElementById("newProductPrice").value = "";
         document.getElementById("newProductIcon").value = "";
     } catch (error) {
         message.innerText = "Error: " + error.message;
