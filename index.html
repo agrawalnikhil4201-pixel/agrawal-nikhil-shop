@@ -2667,6 +2667,105 @@ loadNewProductsFromFirestore();
     
 
     
+/* STOCK MANAGEMENT SYSTEM */
+
+async function loadStock() {
+    const list = document.getElementById("stockProductList");
+    if (!list) return;
+
+    try {
+        const stockSnap = await db.collection("stock").get();
+        const stockData = {};
+
+        stockSnap.forEach(doc => {
+            stockData[doc.id] = doc.data();
+        });
+
+        const names = getAllProductNames(products);
+
+        const newProducts = await db.collection("products").get();
+        newProducts.forEach(doc => {
+            const item = doc.data();
+            if (item.name && !names.includes(item.name)) {
+                names.push(item.name);
+            }
+        });
+
+        let html = "";
+
+        names.forEach(name => {
+            const id = encodeURIComponent(name);
+            const item = stockData[id] || {};
+            const quantity = Number(item.quantity || 0);
+            const unit = item.unit || "पैकेट";
+
+            html += `
+                <div style="padding:12px;margin:10px 0;background:#fff;border:1px solid #ddd;border-radius:10px">
+                    <b>${name}</b>
+                    <p>मौजूदा स्टॉक: ${quantity} ${unit}</p>
+                    <input type="number" min="0" id="qty_${id}"
+                        value="${quantity}" placeholder="मात्रा"
+                        style="width:90px;padding:8px">
+                    <input type="text" id="unit_${id}"
+                        value="${unit}" placeholder="इकाई"
+                        style="width:90px;padding:8px">
+                    <button onclick="saveStock('${id}')">
+                        स्टॉक सेव करें
+                    </button>
+                </div>
+            `;
+        });
+
+        list.innerHTML = html || "अभी कोई सामान नहीं मिला।";
+
+        document.getElementById("totalStockProducts").innerText = names.length;
+        document.getElementById("availableStock").innerText =
+            Object.values(stockData).filter(x => Number(x.quantity) > 0).length;
+        document.getElementById("lowStock").innerText =
+            Object.values(stockData).filter(x => Number(x.quantity) > 0 && Number(x.quantity) <= 5).length;
+        document.getElementById("outOfStock").innerText =
+            Object.values(stockData).filter(x => Number(x.quantity) <= 0).length;
+
+    } catch (error) {
+        console.error("Stock loading error:", error);
+        list.innerText = "स्टॉक लोड नहीं हुआ: " + error.message;
+    }
+}
+
+async function saveStock(id) {
+    const quantity = Number(document.getElementById("qty_" + id).value);
+    const unit = document.getElementById("unit_" + id).value.trim();
+
+    if (!Number.isFinite(quantity) || quantity < 0 || !unit) {
+        alert("सही मात्रा और इकाई भरें।");
+        return;
+    }
+
+    try {
+        await db.collection("stock").doc(id).set({
+            quantity: quantity,
+            unit: unit,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        alert("स्टॉक सफलतापूर्वक सेव हो गया!");
+        loadStock();
+    } catch (error) {
+        alert("स्टॉक सेव नहीं हुआ: " + error.message);
+    }
+}
+
+function searchStock() {
+    const search = document.getElementById("stockSearch").value.toLowerCase();
+
+    document.querySelectorAll("#stockProductList > div").forEach(item => {
+        item.style.display =
+            item.innerText.toLowerCase().includes(search) ? "" : "none";
+    });
+}
+
+loadStock();
+    
 </script>
 </body>
 </html>
