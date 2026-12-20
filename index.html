@@ -66,15 +66,18 @@ section h2{font-size:23px;text-align:center;color:var(--navy);margin:2px 0 17px}
 .cart-box,.payment-box,.demo-box{width:min(96%,900px);margin:14px auto;padding:18px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 15px #00000010}
 .cart-box{
     display:none;
-    position:fixed;
-    top:80px;
-    left:50%;
-    transform:translateX(-50%);
-    z-index:9999;
-    width:min(94vw,560px);
-    max-height:calc(100vh - 110px);
+    position:fixed !important;
+    top:75px !important;
+    left:50% !important;
+    transform:translateX(-50%) !important;
+    z-index:99999 !important;
+    width:94% !important;
+    max-width:560px;
+    max-height:75vh;
     overflow-y:auto;
-    margin:0;
+    margin:0 !important;
+    background:#fff;
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
 }
 .cart-box h2,.payment-box h2,.demo-box h2{color:var(--navy);margin-bottom:12px}
 .cart-total{font-size:20px;font-weight:900;margin:15px 0;color:var(--navy)}
