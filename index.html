@@ -44,7 +44,14 @@ nav a:hover{color:var(--gold)}
 section h2{font-size:23px;text-align:center;color:var(--navy);margin:2px 0 17px}
 #categories{padding-top:14px!important}
 .category-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
-.category-btn{border:1px solid #e0e5ed;border-radius:13px;background:linear-gradient(#fff,#f7f8fb);color:var(--navy);min-height:94px;padding:10px 5px;font-weight:800;font-size:14px;box-shadow:0 3px 8px #00000010;transition:.2s}
+.category-btn{
+    border:1px solid #064aa0;
+    border-radius:13px;
+    padding:12px;
+    background:#064aa0;
+    color:#ffffff;
+    font-weight:700;
+}
 .category-btn:hover{transform:translateY(-3px);border-color:var(--gold);background:#fff9dc}
 #categoryProducts{scroll-margin-top:15px}
 .back-btn{background:var(--navy2);color:#fff;border:0;border-radius:8px;padding:9px 14px;margin-bottom:12px}
@@ -57,7 +64,18 @@ section h2{font-size:23px;text-align:center;color:var(--navy);margin:2px 0 17px}
 .product button{width:100%;margin-top:7px;padding:9px 6px;border:0;border-radius:8px;background:#064aa0;color:white;font-weight:800}
 .product button:hover{background:#07346e}
 .cart-box,.payment-box,.demo-box{width:min(96%,900px);margin:14px auto;padding:18px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 15px #00000010}
-.cart-box{display:none}
+.cart-box{
+    display:none;
+    position:fixed;
+    top:80px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:9999;
+    width:min(94vw,560px);
+    max-height:calc(100vh - 110px);
+    overflow-y:auto;
+    margin:0;
+}
 .cart-box h2,.payment-box h2,.demo-box h2{color:var(--navy);margin-bottom:12px}
 .cart-total{font-size:20px;font-weight:900;margin:15px 0;color:var(--navy)}
 .close-btn,.checkout-btn,.payment-box button,.demo-box button,#customerAuth button,#adminLogin button,#adminPanel button,#orderTracking button{border:0;border-radius:8px;padding:10px 15px;background:var(--blue);color:white;font-weight:800;margin:5px 4px 5px 0}
@@ -166,13 +184,13 @@ footer button{margin-top:12px;padding:10px 18px;border:1px solid var(--gold);bor
           
 <button class="category-btn"
 onclick="showCategory('Keypad Mobile',this)"
-style="background:#087b28">
+
 📱 Keypad Mobile
 </button>
 
 <button class="category-btn"
 onclick="showCategory('Mobile Accessories',this)"
-style="background:#087b28">
+    
 🔌 Mobile Accessories
 </button> 
     </div>
