@@ -1,878 +1,89 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Agrawal Nikhil Shop </title>
+<title>Agrawal Nikhil Store | Online Shopping</title>
 
 <meta name="description" content="Agrawal Nikhil Shop Najibabad - किराना, नमकीन, मिठाई और घर का सामान ऑनलाइन खरीदें।">
 <meta name="keywords" content="Agrawal Nikhil Shop, Najibabad grocery shop, online kirana">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f1f3f6;
-    color: #222;
-}
+:root{--navy:#071735;--navy2:#102b59;--gold:#ffd21f;--blue:#0754a6;--ink:#17233b;--muted:#64748b;--paper:#f4f6fb;--line:#e3e8f0;--green:#16843b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--paper);color:var(--ink);line-height:1.45}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{background:linear-gradient(105deg,#06132d,#102653);color:#fff;padding:10px 3%;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--gold);box-shadow:0 4px 15px #07173530}
+.logo{display:flex;align-items:center;gap:9px;min-width:190px;font-weight:900;font-size:21px;line-height:1.05;color:#fff}
+.logo-mark{font-size:35px}
+.logo span{color:var(--gold)}
+.search-box{display:flex;flex:1;min-width:220px;max-width:520px;height:43px}
+.search-box input{width:100%;min-width:0;padding:0 14px;border:0;border-radius:9px 0 0 9px;outline:none;color:#17233b}
+.search-box button{border:0;background:var(--gold);color:#101b34;padding:0 18px;border-radius:0 9px 9px 0;font-weight:900}
+.header-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-left:auto}
+.header-buttons button,.header-buttons a{border:1px solid #71809c;background:transparent;color:#fff;text-decoration:none;border-radius:8px;padding:9px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.header-buttons button:hover,.header-buttons a:hover{background:#ffffff18;border-color:var(--gold)}
+#branchSelection{order:5;width:100%;flex-basis:100%;margin:0!important;padding:9px 12px!important;background:#fff!important;color:var(--ink);border-radius:9px!important;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+#branchSelection h2{font-size:14px;margin:0;color:var(--navy)}
+#branchSelection .category-btn{padding:7px 12px;min-height:0}
+#selectedBranch{font-size:13px;color:var(--muted)}
+nav{background:#102653;color:#fff;padding:10px 3%;display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,36px);flex-wrap:wrap;box-shadow:0 3px 8px #0002}
+nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:4px 0}
+nav a:hover{color:var(--gold)}
+.radha-banner{margin:12px auto!important;padding:0!important;width:min(98%,1500px);height:clamp(150px,24vw,330px);overflow:hidden;border-radius:16px;background:linear-gradient(110deg,#341044,#071735);box-shadow:0 5px 16px #10265325}
+.radha-banner img{display:block;width:100%;height:100%;object-fit:cover}
+.shop-brand{display:none}
+.features{width:min(98%,1450px);margin:10px auto!important;padding:9px 12px!important;display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 12px #10265310}
+.feature{padding:9px 7px;text-align:center;font-weight:800;font-size:14px;color:var(--navy);border-right:1px solid #d6dce7}
+.feature:last-child{border:0}
+.section{width:min(98%,1450px);margin:13px auto!important;padding:18px!important;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px #1026530b}
+section h2{font-size:23px;text-align:center;color:var(--navy);margin:2px 0 17px}
+#categories{padding-top:14px!important}
+.category-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
+.category-btn{border:1px solid #e0e5ed;border-radius:13px;background:linear-gradient(#fff,#f7f8fb);color:var(--navy);min-height:94px;padding:10px 5px;font-weight:800;font-size:14px;box-shadow:0 3px 8px #00000010;transition:.2s}
+.category-btn:hover{transform:translateY(-3px);border-color:var(--gold);background:#fff9dc}
+#categoryProducts{scroll-margin-top:15px}
+.back-btn{background:var(--navy2);color:#fff;border:0;border-radius:8px;padding:9px 14px;margin-bottom:12px}
+.product-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.product{min-width:0;margin:0!important;padding:10px!important;border:1px solid var(--line)!important;border-radius:13px!important;background:#fff;box-shadow:0 3px 10px #0000000d!important;text-align:left;overflow:hidden}
+.product:hover{transform:translateY(-2px);box-shadow:0 6px 16px #00000016!important}
+.product img{display:block;width:100%;height:125px;object-fit:contain;background:#fff;border-radius:8px}
+.product h3{font-size:14px;color:var(--navy);margin:8px 0 4px}
+.product p{font-size:13px;margin:2px 0;color:#45546c}
+.product button{width:100%;margin-top:7px;padding:9px 6px;border:0;border-radius:8px;background:#064aa0;color:white;font-weight:800}
+.product button:hover{background:#07346e}
+.cart-box,.payment-box,.demo-box{width:min(96%,900px);margin:14px auto;padding:18px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 15px #00000010}
+.cart-box{display:none}
+.cart-box h2,.payment-box h2,.demo-box h2{color:var(--navy);margin-bottom:12px}
+.cart-total{font-size:20px;font-weight:900;margin:15px 0;color:var(--navy)}
+.close-btn,.checkout-btn,.payment-box button,.demo-box button,#customerAuth button,#adminLogin button,#adminPanel button,#orderTracking button{border:0;border-radius:8px;padding:10px 15px;background:var(--blue);color:white;font-weight:800;margin:5px 4px 5px 0}
+.checkout-btn{background:#13833d}
+.payment-box input,.demo-box input,#customerAuth input,#adminLogin input,#orderTracking input{display:block;width:100%;max-width:430px;padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;margin:8px 0}
+#paymentResult,#customerAuthMessage,#adminMessage,#trackingResult{margin-top:10px}
+#customerAuth,#adminLogin,#adminPanel{width:min(96%,900px);margin:15px auto!important;padding:20px!important;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 15px #00000010}
+#customerAuth h2,#adminLogin h2,#adminPanel h2{color:var(--navy);margin-bottom:12px}
+#adminPanel{overflow:hidden}
+.stock-panel{margin:15px 0;padding:16px;background:#f5f8fc;border:1px solid var(--line);border-radius:12px}
+.stock-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+.stock-summary>div{padding:14px 8px;border-radius:10px;text-align:center;color:#fff;background:#1688e8;font-weight:800}
+#totalStockProducts{color:inherit}#availableStock{color:inherit}#lowStock{color:inherit}#outOfStock{color:inherit}
+#totalStockProducts{background:#08ad83}#availableStock{background:#1688e8}#lowStock{background:#ed8a19}#outOfStock{background:#7545c8}
+#stockSearch{width:100%;max-width:450px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;margin:12px 0}
+#stockProductList{background:#fff;padding:12px;border:1px solid var(--line);border-radius:9px;overflow:auto}
+#orderTracking{text-align:center}
+footer{margin-top:20px;background:linear-gradient(110deg,#06132d,#102653);color:#fff;padding:25px 4%;text-align:center;border-top:3px solid var(--gold)}
+footer h3{font-size:22px;color:var(--gold);margin-bottom:8px}
+footer p{margin:6px}
+footer a{color:#fff}
+footer button{margin-top:12px;padding:10px 18px;border:1px solid var(--gold);border-radius:8px;background:transparent;color:#fff;font-weight:800}
+@media(max-width:1100px){.category-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.logo{min-width:160px}}
+@media(max-width:760px){header{padding:10px;gap:9px}.logo{width:100%;justify-content:center;text-align:center;font-size:20px}.search-box{order:2;max-width:none;width:100%;flex-basis:100%}.header-buttons{order:3;width:100%;justify-content:center;margin:0}.header-buttons button,.header-buttons a{font-size:12px;padding:8px}#branchSelection{order:4}nav{justify-content:flex-start;gap:16px;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}nav a{font-size:13px}.features{grid-template-columns:repeat(2,1fr)}.feature{border-bottom:1px solid #d6dce7}.feature:nth-child(2n){border-right:0}.feature:last-child{grid-column:1/-1;border-bottom:0}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.category-btn{min-height:78px;font-size:12px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product img{height:105px}.product h3{font-size:13px}.section{padding:13px!important}section h2{font-size:20px}.stock-summary{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:390px){.header-buttons{gap:5px}.header-buttons button,.header-buttons a{font-size:11px;padding:7px 6px}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product{padding:7px!important}.product img{height:88px}}
 
-/* HEADER */
-
-header {
-    background: #003366;
-    color: white;
-    padding: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: #ffdf00;
-}
-
-.search-box {
-    display: flex;
-    flex: 1;
-    max-width: 500px;
-}
-
-.search-box input {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 5px 0 0 5px;
-    outline: none;
-}
-
-.search-box button {
-    padding: 12px 18px;
-    border: none;
-    background: #ffcc00;
-    cursor: pointer;
-    border-radius: 0 5px 5px 0;
-}
-
-.header-buttons {
-    display: flex;
-    gap: 10px;
-}
-
-.header-buttons button {
-    padding: 10px 13px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-/* NAVIGATION */
-
-nav {
-    background: #0755a0;
-    padding: 12px;
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    flex-wrap: wrap;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-/* BANNER */
-
-.banner {
-    background: linear-gradient(120deg, #073d83, #2874f0);
-    color: white;
-    min-height: 280px;
-    padding: 35px 20px;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    text-align: center;
-}
-
-.banner h1 {
-    color: #ffdf00;
-    font-size: 32px;
-    margin-bottom: 15px;
-}
-
-.banner p {
-    font-size: 18px;
-    margin-bottom: 18px;
-}
-
-.banner img {
-    width: 220px;
-    max-width: 90%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 15px;
-}
-
-.banner button {
-    background: #ffcc00;
-    color: #222;
-    padding: 12px 22px;
-    border: none;
-    border-radius: 5px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-/* FEATURES */
-
-.features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    padding: 20px;
-}
-
-.feature {
-    background: white;
-    padding: 18px 8px;
-    text-align: center;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px #ddd;
-    font-weight: bold;
-}
-
-/* COMMON SECTION */
-
-.section {
-    padding: 20px;
-    margin: 12px;
-    background: white;
-    border-radius: 8px;
-}
-
-.section h2 {
-    color: #003366;
-    margin-bottom: 18px;
-}
-
-/* CATEGORIES */
-
-.category-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-}
-
-.category-btn {
-    padding: 18px 8px;
-    background: #2874f0;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    min-height: 65px;
-}
-
-.category-btn:hover,
-.category-btn.active {
-    background: #ff9900;
-    color: #111;
-}
-
-.back-btn {
-    background: #444;
-    color: white;
-    padding: 10px 18px;
-    border: none;
-    border-radius: 5px;
-    margin-bottom: 15px;
-    cursor: pointer;
-}
-
-/* PRODUCTS */
-
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
-}
-
-.product {
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 12px;
-    text-align: center;
-    background: white;
-    box-shadow: 0 2px 5px #eee;
-}
-
-.product .product-icon {
-    height: 105px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 55px;
-    background: #f7f7f7;
-    border-radius: 6px;
-    margin-bottom: 10px;
-}
-
-.product h3 {
-    font-size: 16px;
-    margin: 8px 0;
-}
-
-.price {
-    color: #087b28;
-    font-weight: bold;
-    margin: 8px 0;
-    font-size: 17px;
-}
-
-.add-btn {
-    background: #ffcc00;
-    color: #222;
-    padding: 10px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    width: 100%;
-    font-weight: bold;
-}
-
-/* CART */
-
-.cart-box {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    top: 8%;
-    right: 3%;
-    width: 94%;
-    max-width: 430px;
-    max-height: 85vh;
-    overflow-y: auto;
-    background: white;
-    padding: 18px;
-    border-radius: 10px;
-    box-shadow: 0 0 20px #555;
-}
-
-.cart-box h2 {
-    color: #003366;
-    margin-bottom: 15px;
-}
-
-.close-btn {
-    float: right;
-    background: #d62828;
-    color: white;
-    border: none;
-    padding: 7px 12px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.cart-item {
-    border-bottom: 1px solid #ddd;
-    padding: 12px 0;
-}
-
-.cart-item strong {
-    display: block;
-    margin-bottom: 8px;
-}
-
-.cart-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.cart-controls button {
-    padding: 6px 10px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-.qty-btn {
-    background: #2874f0;
-    color: white;
-}
-
-.remove-btn {
-    background: #d62828;
-    color: white;
-}
-
-.cart-total {
-    font-size: 19px;
-    font-weight: bold;
-    margin: 15px 0;
-}
-
-.checkout-btn {
-    width: 100%;
-    padding: 13px;
-    background: #ff9900;
-    border: none;
-    border-radius: 5px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-/* PAYMENT */
-
-.payment-box {
-    background: white;
-    padding: 20px;
-    margin: 12px;
-    border-radius: 8px;
-}
-
-.payment-box h2 {
-    color: #003366;
-    margin-bottom: 12px;
-}
-
-.payment-box input {
-    width: 100%;
-    padding: 12px;
-    margin: 8px 0;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
-
-.payment-box button {
-    padding: 12px 18px;
-    border: none;
-    background: #087b28;
-    color: white;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 8px;
-}
-
-#paymentResult {
-    margin-top: 15px;
-    overflow-wrap: anywhere;
-}
-
-/* WALLET AND RECHARGE */
-
-.demo-box {
-    background: white;
-    margin: 12px;
-    padding: 20px;
-    border-radius: 8px;
-}
-
-.demo-box button {
-    padding: 10px 15px;
-    background: #2874f0;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 8px;
-}
-
-footer {
-    background: #003366;
-    color: white;
-    text-align: center;
-    padding: 22px;
-    margin-top: 20px;
-}
-
-/* MOBILE DESIGN */
-
-@media(max-width: 768px) {
-    header {
-        justify-content: center;
-    }
-
-    .logo {
-        width: 100%;
-        text-align: center;
-    }
-
-    .search-box {
-        max-width: 100%;
-        width: 100%;
-    }
-
-    .category-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .features {
-        grid-template-columns: 1fr;
-    }
-
-    .banner h1 {
-        font-size: 25px;
-    }
-}
-
-@media(max-width: 380px) {
-    .category-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* MOBILE RESPONSIVE DESIGN */
-
-@media (max-width: 768px) {
-    header {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-        padding: 12px;
-    }
-
-    .logo {
-        text-align: center;
-        font-size: 22px;
-    }
-
-    .search-box {
-        width: 100%;
-        max-width: 100%;
-    }
-
-    .header-buttons {
-        justify-content: center;
-    }
-
-    nav {
-        gap: 12px;
-        padding: 12px 5px;
-        flex-wrap: wrap;
-    }
-
-    nav a {
-        font-size: 14px;
-    }
-
-    .banner {
-        flex-direction: column;
-        text-align: center;
-        padding: 25px 12px;
-        gap: 15px;
-    }
-
-    .banner img {
-        max-width: 200px;
-        width: 100%;
-        height: auto;
-    }
-
-    .category-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .product {
-        min-width: 0;
-    }
-
-    button {
-        max-width: 100%;
-    }
-}
-
-@media (max-width: 400px) {
-    .category-grid,
-    .product-grid {
-        grid-template-columns: 1fr;
-    }
-}  
-    
-/* PRODUCT CARD DESIGN */
-
-.product {
-    background: #ffffff;
-    border: 1px solid #e0e0e0;
-    border-radius: 12px;
-    padding: 14px;
-    margin: 8px;
-    text-align: center;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-    transition: 0.3s;
-}
-
-.product:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-}
-
-.product img {
-    max-width: 100%;
-    height: 150px;
-    object-fit: contain;
-    border-radius: 8px;
-}
-
-.product button,
-.category-btn {
-    background: #2874f0;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    padding: 10px 14px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.product button:hover,
-.category-btn:hover {
-    background: #ff9900;
-}
-
-.product h3 {
-    color: #003366;
-    margin: 10px 0;
-}
-    
-/* HOME PAGE BANNER DESIGN */
-
-.banner {
-    background: linear-gradient(120deg, #073d83, #2874f0);
-    color: white;
-    border-radius: 12px;
-    padding: 45px 25px;
-    align-items: center;
-    justify-content: space-around;
-    gap: 25px;
-}
-
-.banner h1 {
-    color: #ffdf00;
-    font-size: 32px;
-    margin-bottom: 12px;
-}
-
-.banner p {
-    font-size: 18px;
-    line-height: 1.6;
-}
-
-.banner button {
-    background: #ffcc00;
-    color: #003366;
-    border: none;
-    border-radius: 8px;
-    padding: 13px 25px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 12px;
-}
-
-.banner button:hover {
-    background: #ffffff;
-    transform: scale(1.04);
-}
-
-/* FEATURES DESIGN */
-
-.features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    padding: 25px 15px;
-}
-
-.feature {
-    background: white;
-    padding: 20px 10px;
-    border-radius: 10px;
-    text-align: center;
-    font-weight: bold;
-    color: #003366;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-}
-
-@media (max-width: 600px) {
-    .banner h1 {
-        font-size: 25px;
-    }
-
-    .features {
-        grid-template-columns: 1fr;
-    }
-}
-    
-/* SHOP DESIGN IMPROVEMENT */
-
-#branchSelection {
-    margin: 15px;
-    padding: 25px 15px !important;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 14px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-}
-
-#branchSelection h2 {
-    color: #003366;
-    margin-bottom: 18px;
-}
-
-.features {
-    padding: 25px 15px;
-}
-
-.feature {
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    transition: 0.3s;
-}
-
-.feature:hover {
-    transform: translateY(-4px);
-}
-
-section h2 {
-    color: #003366;
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.category-btn {
-    border-radius: 10px;
-    padding: 12px 16px;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
-}
-
-.product {
-    border-radius: 14px;
-    overflow: hidden;
-}
-
-.product button {
-    border-radius: 8px;
-    padding: 11px 16px;
-} 
-    /* STOCK MANAGEMENT PREMIUM DESIGN */
-
-.stock-panel {
-    background: #f4f7fc;
-    padding: 22px;
-    margin: 15px;
-    border-radius: 16px;
-    border: 1px solid #e1e8f0;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.07);
-}
-
-.stock-panel h2 {
-    color: #003366;
-    font-size: 27px;
-    margin-bottom: 12px;
-}
-
-#stockSearch {
-    width: 100%;
-    max-width: 450px;
-    padding: 14px;
-    border: 1px solid #ccd6e0;
-    border-radius: 10px;
-    margin: 18px 0;
-    font-size: 16px;
-}
-/* PREMIUM WEBSITE DESIGN */
-body {
-    background: #f4f7fb;
-    color: #243247;
-    font-family: Arial, sans-serif;
-}
-
-header {
-    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
-}
-
-section {
-    border-radius: 14px;
-    margin: 15px 10px;
-    padding: 20px 15px;
-    background: #ffffff;
-}
-
-.category-btn {
-    border-radius: 12px;
-    min-height: 58px;
-    font-weight: bold;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
-}
-
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
-}
-
-.product {
-    background: #ffffff;
-    border: 1px solid #e5eaf0;
-    border-radius: 14px;
-    padding: 12px;
-    text-align: center;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
-}
-
-.product button {
-    width: 100%;
-    border-radius: 8px;
-    font-weight: bold;
-}
-
-@media (max-width: 768px) {
-    .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-}
-
-@media (max-width: 380px) {
-    .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-.stock-summary {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    margin: 20px 0;
-}
-
-.stock-summary > div {
-    padding: 22px 12px;
-    border-radius: 13px;
-    text-align: center;
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-}
-
-#totalStockProducts { background: #08ad83; }
-#availableStock { background: #1688e8; }
-#lowStock { background: #ed5268; }
-#outOfStock { background: #7545c8; }
-
-#stockProductList {
-    background: white;
-    padding: 18px;
-    border-radius: 12px;
-    overflow-x: auto;
-    border: 1px solid #e2e8f0;
-}
-
-@media (max-width: 700px) {
-    .stock-summary {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .stock-panel {
-        padding: 14px;
-        margin: 8px;
-    }
-
-    .stock-panel h2 {
-        font-size: 21px;
-    }
-}
-    @media (max-width: 768px) {
-    #products .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10px !important;
-    }
-
-    #products .product {
-        min-width: 0 !important;
-    }
-    }
-    
-/* RADHA RANI BANNER DESIGN */
-
-.radha-banner {
-    width: 100%;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: hidden;
-    background: #4b160d;
-    border-radius: 0 0 15px 15px;
-}
-
-.radha-banner img {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-}
-
-@media (max-width: 768px) {
-    .radha-banner img {
-        width: 100%;
-        height: auto;
-    }
-}
-  
-.shop-brand {
-    text-align: center;
-    background: linear-gradient(135deg, #003366, #0755a0);
-    color: white;
-    padding: 30px 15px;
-    margin: 15px 0;
-    border-radius: 12px;
-}
-
-.shop-brand h2 {
-    color: #ffcc00;
-    font-size: 28px;
-    font-weight: bold;
-    margin-bottom: 12px;
-}
-
-.shop-brand p {
-    font-size: 16px;
-    margin: 8px 0;
-}
-    
 </style>
 </head>
 
@@ -881,50 +92,35 @@ section {
 
     
 <!-- HEADER -->
-
 <header>
-    <div class="logo">🛒 Agrawal Nikhil Shop</div>
-<!-- BRANCH SELECTION -->
-<div id="branchSelection" style="width:100%; flex-basis:100%; text-align:center; 
-    padding:15px; background:white; border-radius:10px;">
-
-    <h2>अपनी दुकान चुनें</h2>
-
-    <button class="category-btn"
-    onclick="selectBranch('Najibabad')">
-        Najibabad Branch
-    </button>
-
-    <button class="category-btn"
-    onclick="selectBranch('Kotkadar')">
-        Kotkadar Branch
-    </button>
-
+  <div class="logo"><span class="logo-mark">🏪</span><div>Agrawal<br><span>Nikhil Store</span></div></div>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="यहाँ सामान खोजें... (जैसे - आटा, चावल, तेल, दाल)" oninput="searchProducts()">
+    <button onclick="searchProducts()" aria-label="Search">🔍</button>
+  </div>
+  <div class="header-buttons">
+    <a href="#branchSelection">📍 Branch</a>
+    <a href="#wallet">👛 Wallet</a>
+    <button onclick="document.getElementById('customerAuth').style.display='block';document.getElementById('customerAuth').scrollIntoView({behavior:'smooth'})">👤 Login / Signup</button>
+    <button onclick="document.getElementById('adminLogin').style.display='block';document.getElementById('adminLogin').scrollIntoView({behavior:'smooth'})">⚙ Admin Login</button>
+    <button onclick="showCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+  </div>
+  <!-- BRANCH SELECTION -->
+  <div id="branchSelection">
+    <h2>अपनी दुकान चुनें:</h2>
+    <button class="category-btn" onclick="selectBranch('Najibabad')">📍 Najibabad Branch</button>
+    <button class="category-btn" onclick="selectBranch('Kotkadar')">📍 Kotkadar Branch</button>
     <p id="selectedBranch">कृपया अपनी दुकान चुनें</p>
-
-</div>
-<!-- END BRANCH SELECTION -->
-    <div class="search-box">
-        <input type="text" id="searchInput"
-        placeholder="सामान खोजें..."
-        oninput="searchProducts()">
-        <button onclick="searchProducts()">Search</button>
-    </div>
-
-    <div class="header-buttons">
-        <button onclick="showCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
-    </div>
+  </div>
 </header>
-
-<!-- NAV -->
-
 <nav>
-    <a href="#home">Home</a>
-    <a href="#categories">Categories</a>
-    <a href="#products">Products</a>
-    <a href="#wallet">Wallet</a>
-    <a href="#contact">Contact</a>
-    <a href="#orderTracking">📦 My Orders</a>
+  <a href="#home">⌂ Home</a>
+  <a href="#categories">▦ सभी श्रेणियाँ</a>
+  <a href="#products">🏷 Products</a>
+  <a href="#wallet">👛 Wallet</a>
+  <a href="#orderTracking">📦 Track Order</a>
+  <a href="#customerAuth">👤 My Account</a>
+  <a href="#contact">☎ Contact</a>
 </nav>
 
 <!-- BANNER -->
@@ -934,7 +130,7 @@ section {
 <section class="radha-banner" id="home">
     <img
         src="file_000000003f1c82119faa6fcff8ab8177.png"
-        alt="श्री राधा रानी और बाँके बिहारी जी"
+        alt="श्री राधा रानी और बाँके बिहारी जी - Agrawal Nikhil Store Banner"
     >
 </section>
    <!-- SHOP BRAND NAME -->
@@ -957,7 +153,7 @@ section {
 <!-- CATEGORIES -->
 
 <section class="section" id="categories">
-    <h2>Shop By Category</h2>
+    <h2>✨ हमारी मुख्य श्रेणियाँ ✨</h2>
 
     <div class="category-grid" id="categoryButtons">
         <button class="category-btn" onclick="showCategory('किराना',this)">🌾 किराना</button>
@@ -993,7 +189,7 @@ style="background:#087b28">
 <!-- ALL PRODUCTS -->
 
 <section class="section" id="products">
-    <h2>Popular Products</h2>
+    <h2>🔥 लोकप्रिय उत्पाद</h2>
     <div class="product-grid" id="allProducts"></div>
 </section>
 
@@ -1104,7 +300,7 @@ style="background:#087b28">
     placeholder="अपना Password बनाएं"
     style="width:100%;padding:12px;margin:8px 0;"
   >
-<div id="recaptcha-container"></div>
+
   <button onclick="signupCustomer()">
     नया अकाउंट बनाएं
   </button>
@@ -1530,7 +726,6 @@ function productCard(item) {
         </div>
     `;
 }
-
 /* SHOW ALL PRODUCTS */
 
 function loadAllProducts() {
@@ -1737,7 +932,6 @@ function updateCartCount() {
 
     document.getElementById("cartCount").innerText = count;
 }
-
 /* SHOW CART */
 
 function showCart() {
@@ -2077,8 +1271,7 @@ function showPaymentQR() {
     if (!amount || amount <= 0) {
         alert("पहले Checkout करें।");
         return;
-    }
-
+                }
     document.getElementById("paymentResult").innerHTML = `
         <h3>भुगतान राशि ₹${amount}</h3>
         <p>नीचे दुकान का QR कोड स्कैन करें।</p>
@@ -2361,7 +1554,6 @@ details.textContent =
 
                 const productList = document.createElement("p");
                 productList.textContent = items;
-
                 const total = document.createElement("h3");
                 total.textContent = "Total: ₹" + order.total;
                 total.style.cssText = "font-size:20px;font-weight:bold;color:#15803d;margin:12px 0;";
@@ -2714,9 +1906,7 @@ async function loadProductPrices() {
 loadAllProducts();
     
 updateCartCount();
-   
-
-/* ADD NEW PRODUCT */
+    /* ADD NEW PRODUCT */
 async function addNewProduct() {
     const name = document.getElementById("newProductName").value.trim();
     const category = document.getElementById("newProductCategory").value;
@@ -2892,4 +2082,3 @@ loadStock();
 </script>
 </body>
 </html>
-
