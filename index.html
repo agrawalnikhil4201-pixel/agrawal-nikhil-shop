@@ -826,6 +826,32 @@ section {
         min-width: 0 !important;
     }
     }
+    
+/* RADHA RANI BANNER DESIGN */
+
+.radha-banner {
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+    background: #4b160d;
+    border-radius: 0 0 15px 15px;
+}
+
+.radha-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .radha-banner img {
+        width: 100%;
+        height: auto;
+    }
+}
+    
 </style>
 </head>
 
@@ -882,19 +908,16 @@ section {
 
 <!-- BANNER -->
 
-<section class="banner" id="home">
-    <div>
-        <h1>Agrawal Nikhil Shop</h1>
-        <p>आपकी अपनी ऑनलाइन किराना और शॉपिंग दुकान</p>
-        <p>Najibabad</p>
-        <button onclick="document.getElementById('categories').scrollIntoView()">
-            Shop Now
-        </button>
-    </div>
 
-    <img src="banner.jpeg" alt="Agrawal Nikhil Shop Banner"
-    onerror="this.style.display='none'">
+<!-- RADHA RANI BANNER -->
+<section class="radha-banner" id="home">
+    <img
+        src="radha-bihari-banner.png"
+        alt="श्री राधा रानी और बाँके बिहारी जी"
+    >
 </section>
+<!-- END RADHA RANI BANNER -->
+    
 
 <!-- FEATURES -->
 
