@@ -2292,10 +2292,16 @@ alert("🔔 नया ऑर्डर आया है!");
                 heading.textContent = order.customerName || "Customer";
 
                 const details = document.createElement("p");
-                details.textContent =
-                    "Mobile: " + order.mobile +
-                    " | Branch: " + order.branch +
-                    " | Address: " + order.address;
+                const orderDate = order.createdAt?.toDate
+    ? order.createdAt.toDate().toLocaleString("en-IN")
+    : "उपलब्ध नहीं";
+
+details.textContent =
+    "Order ID: " + doc.id +
+    " | Date: " + orderDate +
+    " | Mobile: " + order.mobile +
+    " | Branch: " + order.branch +
+    " | Address: " + order.address;
 
                 const paymentDetails = document.createElement("p");
                 paymentDetails.textContent =
