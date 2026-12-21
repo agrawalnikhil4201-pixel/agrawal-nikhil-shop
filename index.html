@@ -480,6 +480,7 @@ style="display:none;">
 
 <p id="newProductMessage"></p>
 <!-- STOCK MANAGEMENT -->
+    <!-- STOCK MANAGEMENT -->
 <div id="stockManagement" class="stock-panel">
 
     <h2>📦 स्टॉक मैनेजमेंट</h2>
@@ -559,8 +560,8 @@ style="display:none;">
 
   </main>
   <aside class="admin-side-column" aria-label="Admin Login">
-    <section id="adminLogin" class="admin-login-card">
-      <button class="admin-close" type="button" aria-label="Admin login panel">⚙</button>
+    <section id="adminLogin" class="admin-login-card" style="display:none;">
+      <button class="admin-close" type="button" aria-label="Admin login panel बंद करें" onclick="closeAdminLogin()">×</button>
       <div class="admin-store-logo">🏪</div>
       <h2>Agrawal Nikhil Store</h2>
       <h3>Nikhil Login</h3>
@@ -846,8 +847,7 @@ function loadAllProducts() {
         }
 
     });
-
-    document.getElementById("allProducts").innerHTML = html;
+document.getElementById("allProducts").innerHTML = html;
 }
 
 /* SHOW CATEGORY */
@@ -1294,8 +1294,7 @@ const orderData = await orderResponse.json();
                             })
                         }
                     );
-
-                    const verifyData = await verifyResponse.json();
+const verifyData = await verifyResponse.json();
 
                     if (!verifyResponse.ok || !verifyData.verified) {
                         throw new Error(
@@ -1477,6 +1476,11 @@ document.getElementById("electricityResult").innerText =
 /* ELECTRICITY BILL DEMO */
 
 /* ADMIN LOGIN */
+
+function closeAdminLogin() {
+  const panel = document.getElementById("adminLogin");
+  if (panel) panel.style.display = "none";
+}
 
 async function adminLogin() {
   const email = document.getElementById("adminEmail").value.trim();
@@ -1693,7 +1697,6 @@ statusSelect.appendChild(option);
                         alert("Error: " + error.message);
                     }
                 };
-
                 card.append(
                     heading,
                     details,
@@ -2113,7 +2116,6 @@ async function loadStock() {
                 </div>
             `;
         });
-
         list.innerHTML = html || "अभी कोई सामान नहीं मिला।";
 
         document.getElementById("totalStockProducts").innerText = names.length;
