@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -479,7 +478,6 @@ style="display:none;">
 </button>
 
 <p id="newProductMessage"></p>
-<!-- STOCK MANAGEMENT -->
     <!-- STOCK MANAGEMENT -->
 <div id="stockManagement" class="stock-panel">
 
@@ -847,7 +845,7 @@ function loadAllProducts() {
         }
 
     });
-document.getElementById("allProducts").innerHTML = html;
+    document.getElementById("allProducts").innerHTML = html;
 }
 
 /* SHOW CATEGORY */
@@ -1213,9 +1211,8 @@ document.getElementById("payment").scrollIntoView({
     console.error("Order Error:", error);
     alert("Firebase Error: " + error.code + " - " + error.message);
   }
-}
-    
-/* UPI PAYMENT */
+        }
+    /* UPI PAYMENT */
 
 async function payUPI() {
     const amount = Number(
@@ -1294,7 +1291,8 @@ const orderData = await orderResponse.json();
                             })
                         }
                     );
-const verifyData = await verifyResponse.json();
+
+                    const verifyData = await verifyResponse.json();
 
                     if (!verifyResponse.ok || !verifyData.verified) {
                         throw new Error(
@@ -1496,6 +1494,7 @@ async function adminLogin() {
       return;
     }
 
+   
     document.getElementById("adminLogin").style.display = "none";
     document.getElementById("adminPanel").style.display = "block";
 
@@ -1697,6 +1696,7 @@ statusSelect.appendChild(option);
                         alert("Error: " + error.message);
                     }
                 };
+
                 card.append(
                     heading,
                     details,
@@ -1752,10 +1752,7 @@ async function sendCustomerOTP() {
             recaptchaVerifier);
         document.getElementById("otpBox").style.display = "block";
 message.innerText = "आपके मोबाइल पर OTP भेज दिया गया है।";
-
-    
-    
-    } catch (error) {
+} catch (error) {
         message.innerText = "OTP Error: " + error.message;
 
         if (recaptchaVerifier) {
@@ -2116,6 +2113,7 @@ async function loadStock() {
                 </div>
             `;
         });
+
         list.innerHTML = html || "अभी कोई सामान नहीं मिला।";
 
         document.getElementById("totalStockProducts").innerText = names.length;
@@ -2165,9 +2163,7 @@ function searchStock() {
 }
 
 loadStock();
-    
-
-/* FIRESTORE CUSTOMER SUPPORT CHAT
+    /* FIRESTORE CUSTOMER SUPPORT CHAT
    Messages are stored in supportMessages. Configure Firestore rules before production use. */
 let shopChatUnsubscribe = null;
 let adminChatUnsubscribe = null;
