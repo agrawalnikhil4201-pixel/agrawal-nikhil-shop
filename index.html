@@ -34,27 +34,13 @@ header{background:linear-gradient(105deg,#06132d,#102653);color:#fff;padding:10p
 nav{background:#102653;color:#fff;padding:10px 3%;display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,36px);flex-wrap:wrap;box-shadow:0 3px 8px #0002}
 nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:4px 0}
 nav a:hover{color:var(--gold)}
-.radha-banner{margin:12px auto!important;padding:0!important;width:min(98%,1500px);height:clamp(150px,24vw,330px);overflow:hidden;border-radius:16px;background:linear-gradient(110deg,#341044,#071735);box-shadow:0 5px 16px #10265325}
+.radha-banner{position:relative;margin:12px auto!important;padding:0!important;width:min(98%,1500px);height:clamp(170px,25vw,340px);overflow:hidden;border-radius:16px;background:linear-gradient(110deg,#341044,#071735);box-shadow:0 5px 16px #10265325}
 .radha-banner img{display:block;width:100%;height:100%;object-fit:cover}
-.shop-brand{
-    display:block;
-    text-align:center;
-    background:#ffffff;
-    padding:15px 10px;
-    margin:10px auto;
-    border-radius:12px;
-}
-
-.shop-brand h2{
-    color:#003366;
-    font-size:23px;
-    margin:5px 0;
-}
-
-.shop-brand p{
-    color:#333333;
-    margin:5px 0;
-}
+.radha-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 35%,rgba(3,10,39,.18) 48%,rgba(3,10,39,.62) 100%);pointer-events:none}
+.banner-brand{position:absolute;z-index:2;top:50%;right:5%;transform:translateY(-50%);width:47%;text-align:center;color:#fff;text-shadow:0 3px 5px #000b;padding:10px}
+.banner-brand h1{font-family:Georgia,serif;font-size:clamp(25px,4.3vw,58px);font-weight:900;font-style:italic;line-height:1.03;color:#ffe36a;margin:0 0 10px}
+.banner-brand p{font-size:clamp(13px,1.8vw,23px);font-weight:800;line-height:1.25;margin:5px 0}
+.banner-brand .radhe{font-size:clamp(17px,2.3vw,30px);color:#ffe36a;margin-top:9px}
 .features{width:min(98%,1450px);margin:10px auto!important;padding:9px 12px!important;display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 12px #10265310}
 .feature{padding:9px 7px;text-align:center;font-weight:800;font-size:14px;color:var(--navy);border-right:1px solid #d6dce7}
 .feature:last-child{border:0}
@@ -121,6 +107,7 @@ footer a{color:#fff}
 footer button{margin-top:12px;padding:10px 18px;border:1px solid var(--gold);border-radius:8px;background:transparent;color:#fff;font-weight:800}
 @media(max-width:1100px){.category-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.logo{min-width:160px}}
 @media(max-width:760px){header{padding:10px;gap:9px}.logo{width:100%;justify-content:center;text-align:center;font-size:20px}.search-box{order:2;max-width:none;width:100%;flex-basis:100%}.header-buttons{order:3;width:100%;justify-content:center;margin:0}.header-buttons button,.header-buttons a{font-size:12px;padding:8px}#branchSelection{order:4}nav{justify-content:flex-start;gap:16px;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}nav a{font-size:13px}.features{grid-template-columns:repeat(2,1fr)}.feature{border-bottom:1px solid #d6dce7}.feature:nth-child(2n){border-right:0}.feature:last-child{grid-column:1/-1;border-bottom:0}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.category-btn{min-height:78px;font-size:12px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product img{height:105px}.product h3{font-size:13px}.section{padding:13px!important}section h2{font-size:20px}.stock-summary{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.radha-banner{height:190px}.banner-brand{right:2%;width:53%;padding:5px}.banner-brand h1{font-size:clamp(21px,6vw,30px)}.banner-brand p{font-size:12px}.banner-brand .radhe{font-size:15px}.radha-banner::after{background:linear-gradient(90deg,transparent 22%,rgba(3,10,39,.25) 42%,rgba(3,10,39,.72) 100%)}}
 @media(max-width:390px){.header-buttons{gap:5px}.header-buttons button,.header-buttons a{font-size:11px;padding:7px 6px}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product{padding:7px!important}.product img{height:88px}}
 
 </style>
@@ -169,15 +156,14 @@ footer button{margin-top:12px;padding:10px 18px;border:1px solid var(--gold);bor
 <section class="radha-banner" id="home">
     <img
         src="file_000000003f1c82119faa6fcff8ab8177.png"
-        alt="श्री राधा रानी और बाँके बिहारी जी - Agrawal Nikhil Store Banner"
+        alt="श्री राधा रानी और बाँके बिहारी जी - Agrawal Nikhil Shop Banner"
     >
+    <div class="banner-brand">
+        <h1>Agrawal<br>Nikhil Shop</h1>
+        <p>आपकी अपनी ऑनलाइन<br>किराना एवं शॉपिंग दुकान</p>
+        <p class="radhe">🙏 श्री राधे राधे 🙏</p>
+    </div>
 </section>
-   <!-- SHOP BRAND NAME -->
-<section class="shop-brand">
-    <h2>AGRAWAL NIKHIL SHOP</h2>
-    <p>आपकी अपनी ऑनलाइन किराना एवं शॉपिंग दुकान</p>
-    <p>🙏 श्री राधे राधे 🙏</p>
-</section> 
 <!-- END RADHA RANI BANNER -->
     
 
@@ -492,7 +478,8 @@ style="display:none;">
 
 <p id="newProductMessage"></p>
 <!-- STOCK MANAGEMENT -->
-<div id="stockManagement" class="stock-panel">
+
+    <div id="stockManagement" class="stock-panel">
 
     <h2>📦 स्टॉक मैनेजमेंट</h2>
     <p>यहाँ दुकान के सभी सामान का स्टॉक देखें और अपडेट करें।</p>
@@ -796,8 +783,7 @@ function loadAllProducts() {
         }
 
     });
-
-    document.getElementById("allProducts").innerHTML = html;
+document.getElementById("allProducts").innerHTML = html;
 }
 
 /* SHOW CATEGORY */
@@ -1017,8 +1003,7 @@ function showCart() {
         });
 
     }
-
-    document.getElementById("cartItems").innerHTML = html;
+document.getElementById("cartItems").innerHTML = html;
 
     let total = cartItems.reduce((sum,item) => {
         return sum + item.price * item.qty;
@@ -1246,7 +1231,6 @@ async function payUPI() {
                             })
                         }
                     );
-
                     const verifyData = await verifyResponse.json();
 
                     if (!verifyResponse.ok || !verifyData.verified) {
@@ -1549,8 +1533,7 @@ document.getElementById("pendingOrders").innerText = pendingOrders;
 alert("🔔 नया ऑर्डर आया है!");
         }
     });
-        }
-
+    }
             if (snapshot.empty) {
                 box.innerHTML = "अभी कोई Order नहीं आया है।";
                 return;
@@ -1842,8 +1825,7 @@ async function loginCustomer() {
     message.innerText = "Login Error: " + error.message;
   }
 }
-    
-/* SEARCH */
+    /* SEARCH */
 
 function searchProducts() {
 
@@ -2067,7 +2049,6 @@ async function loadStock() {
                 </div>
             `;
         });
-
         list.innerHTML = html || "अभी कोई सामान नहीं मिला।";
 
         document.getElementById("totalStockProducts").innerText = names.length;
