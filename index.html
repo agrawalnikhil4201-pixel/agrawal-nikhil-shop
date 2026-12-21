@@ -3,523 +3,343 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agrawal Nikhil Shop</title>
+
+<title>Agrawal Nikhil Store | Online Shopping</title>
+
+<meta name="description" content="Agrawal Nikhil Shop Najibabad - किराना, नमकीन, मिठाई और घर का सामान ऑनलाइन खरीदें।">
+<meta name="keywords" content="Agrawal Nikhil Shop, Najibabad grocery shop, online kirana">
+
 <style>
-:root{--navy:#071735;--gold:#ffd21f;--blue:#0754a6;--paper:#f4f6fb}
+
+:root{--navy:#071735;--navy2:#102b59;--gold:#ffd21f;--blue:#0754a6;--ink:#17233b;--muted:#64748b;--paper:#f4f6fb;--line:#e3e8f0;--green:#16843b}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:var(--paper);color:#17233b}
-button,input{font:inherit}
+html{scroll-behavior:smooth}
+body{font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--paper);color:var(--ink);line-height:1.45}
+button,input,select{font:inherit}
 button{cursor:pointer}
-header{background:linear-gradient(105deg,#06132d,#102653);color:white;padding:12px 3%;display:flex;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:3px solid var(--gold)}
-.logo{font-size:22px;font-weight:bold;color:white}
+header{background:linear-gradient(105deg,#06132d,#102653);color:#fff;padding:10px 3%;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--gold);box-shadow:0 4px 15px #07173530}
+.logo{display:flex;align-items:center;gap:9px;min-width:190px;font-weight:900;font-size:21px;line-height:1.05;color:#fff}
+.logo-mark{font-size:35px}
 .logo span{color:var(--gold)}
 .search-box{display:flex;flex:1;min-width:220px;max-width:520px;height:43px}
-.search-box input{width:100%;padding:0 12px;border:0;border-radius:8px 0 0 8px}
-.search-box button{border:0;background:var(--gold);padding:0 18px;border-radius:0 8px 8px 0}
-.header-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
-.header-buttons button{padding:9px 12px;border:1px solid #71809c;border-radius:8px;background:transparent;color:white;font-weight:bold}
-.header-buttons button:hover{background:#ffffff20}
-nav{background:#102653;padding:12px;display:flex;justify-content:center;gap:25px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-weight:bold}
+.search-box input{width:100%;min-width:0;padding:0 14px;border:0;border-radius:9px 0 0 9px;outline:none;color:#17233b}
+.search-box button{border:0;background:var(--gold);color:#101b34;padding:0 18px;border-radius:0 9px 9px 0;font-weight:900}
+.header-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-left:auto}
+.header-buttons button,.header-buttons a{border:1px solid #71809c;background:transparent;color:#fff;text-decoration:none;border-radius:8px;padding:9px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.header-buttons button:hover,.header-buttons a:hover{background:#ffffff18;border-color:var(--gold)}
+#branchSelection{order:5;width:100%;flex-basis:100%;margin:0!important;padding:9px 12px!important;background:#fff!important;color:var(--ink);border-radius:9px!important;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+#branchSelection h2{font-size:14px;margin:0;color:var(--navy)}
+#branchSelection .category-btn{padding:7px 12px;min-height:0}
+#selectedBranch{font-size:13px;color:var(--muted)}
+nav{background:#102653;color:#fff;padding:10px 3%;display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,36px);flex-wrap:wrap;box-shadow:0 3px 8px #0002}
+nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:4px 0}
 nav a:hover{color:var(--gold)}
-.radha-banner{width:98%;height:280px;margin:12px auto;border-radius:14px;overflow:hidden;background:#071735}
-.radha-banner img{width:100%;height:100%;object-fit:cover}
-.shop-brand{text-align:center;background:white;padding:15px;margin:10px;border-radius:12px}
-.shop-brand h2{color:#003366;font-size:24px}
-.features{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;background:white;padding:15px;margin:12px;border-radius:12px}
-.feature{text-align:center;font-weight:bold;color:#071735}
-.section{background:white;padding:18px;margin:13px auto;width:98%;border-radius:14px}
-section h2{text-align:center;color:#071735;margin-bottom:16px}
-.category-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.category-btn{background:#064aa0;color:white;border:0;border-radius:10px;padding:13px;font-weight:bold}
-.category-btn:hover{background:#ffd21f;color:#071735}
-.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.product{padding:12px;border:1px solid #ddd;border-radius:12px;background:white}
-.product img{width:100%;height:130px;object-fit:contain}
-.product h3{font-size:15px;margin:8px 0}
-.product button{width:100%;background:#0754a6;color:white;border:0;border-radius:8px;padding:10px;margin-top:8px}
-.cart-box,.payment-box{background:white;padding:18px;margin:15px auto;border-radius:12px;width:95%}
-.cart-box{display:none;position:fixed;top:75px;left:50%;transform:translateX(-50%);z-index:99999;max-width:560px;max-height:75vh;overflow:auto;box-shadow:0 8px 30px #0005}
-.cart-box button,.payment-box button{padding:10px 15px;border:0;border-radius:8px;background:#0754a6;color:white;font-weight:bold}
-#customerAuth,#adminLogin,#adminPanel{background:white;padding:20px;margin:15px auto;width:95%;max-width:900px;border-radius:12px}
-#customerAuth input,#adminLogin input{display:block;width:100%;max-width:430px;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
-#customerAuth button,#adminLogin button,#adminPanel button{padding:10px 15px;background:#0754a6;color:white;border:0;border-radius:8px;margin:5px}
-.stock-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stock-summary div{padding:15px;background:#1688e8;color:white;text-align:center;border-radius:9px}
-footer{background:#071735;color:white;text-align:center;padding:25px;margin-top:20px}
-@media(max-width:760px){
-header{padding:10px}
-.logo{width:100%;text-align:center}
-.search-box{max-width:none;width:100%;flex-basis:100%}
-.header-buttons{width:100%;justify-content:center;margin:0}
-nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}
-.features{grid-template-columns:repeat(2,1fr)}
-.category-grid{grid-template-columns:repeat(3,1fr)}
-.product-grid{grid-template-columns:repeat(2,1fr)}
-.stock-summary{grid-template-columns:repeat(2,1fr)}
-.radha-banner{height:170px}
+.radha-banner{position:relative;margin:12px auto!important;padding:0!important;width:min(98%,1500px);height:clamp(170px,25vw,340px);overflow:hidden;border-radius:16px;background:linear-gradient(110deg,#341044,#071735);box-shadow:0 5px 16px #10265325}
+.radha-banner img{display:block;width:100%;height:100%;object-fit:cover}
+.radha-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 35%,rgba(3,10,39,.18) 48%,rgba(3,10,39,.62) 100%);pointer-events:none}
+.banner-brand{position:absolute;z-index:2;top:50%;right:5%;transform:translateY(-50%);width:47%;text-align:center;color:#fff;text-shadow:0 3px 5px #000b;padding:10px}
+.banner-brand h1{font-family:Georgia,serif;font-size:clamp(25px,4.3vw,58px);font-weight:900;font-style:italic;line-height:1.03;color:#ffe36a;margin:0 0 10px}
+.banner-brand p{font-size:clamp(13px,1.8vw,23px);font-weight:800;line-height:1.25;margin:5px 0}
+.banner-brand .radhe{font-size:clamp(17px,2.3vw,30px);color:#ffe36a;margin-top:9px}
+.features{width:min(98%,1450px);margin:10px auto!important;padding:9px 12px!important;display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 12px #10265310}
+.feature{padding:9px 7px;text-align:center;font-weight:800;font-size:14px;color:var(--navy);border-right:1px solid #d6dce7}
+.feature:last-child{border:0}
+.section{width:min(98%,1450px);margin:13px auto!important;padding:18px!important;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px #1026530b}
+section h2{font-size:23px;text-align:center;color:var(--navy);margin:2px 0 17px}
+#categories{padding-top:14px!important}
+.category-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
+.category-btn{
+    border:1px solid #064aa0;
+    border-radius:13px;
+    padding:12px;
+    background:#064aa0;
+    color:#ffffff;
+    font-weight:700;
 }
+.category-btn:hover{transform:translateY(-3px);border-color:var(--gold);background:#fff9dc}
+#categoryProducts{scroll-margin-top:15px}
+.back-btn{background:var(--navy2);color:#fff;border:0;border-radius:8px;padding:9px 14px;margin-bottom:12px}
+.product-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.product{min-width:0;margin:0!important;padding:10px!important;border:1px solid var(--line)!important;border-radius:13px!important;background:#fff;box-shadow:0 3px 10px #0000000d!important;text-align:left;overflow:hidden}
+.product:hover{transform:translateY(-2px);box-shadow:0 6px 16px #00000016!important}
+.product img{display:block;width:100%;height:125px;object-fit:contain;background:#fff;border-radius:8px}
+.product h3{font-size:14px;color:var(--navy);margin:8px 0 4px}
+.product p{font-size:13px;margin:2px 0;color:#45546c}
+.product button{width:100%;margin-top:7px;padding:9px 6px;border:0;border-radius:8px;background:#064aa0;color:white;font-weight:800}
+.product button:hover{background:#07346e}
+.cart-box,.payment-box,.demo-box{width:min(96%,900px);margin:14px auto;padding:18px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 15px #00000010}
+.cart-box{
+    display:none;
+    position:fixed !important;
+    top:75px !important;
+    left:50% !important;
+    transform:translateX(-50%) !important;
+    z-index:99999 !important;
+    width:94% !important;
+    max-width:560px;
+    max-height:75vh;
+    overflow-y:auto;
+    margin:0 !important;
+    background:#fff;
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
+}
+.cart-box h2,.payment-box h2,.demo-box h2{color:var(--navy);margin-bottom:12px}
+.cart-total{font-size:20px;font-weight:900;margin:15px 0;color:var(--navy)}
+.close-btn,.checkout-btn,.payment-box button,.demo-box button,#customerAuth button,#adminLogin button,#adminPanel button,#orderTracking button{border:0;border-radius:8px;padding:10px 15px;background:var(--blue);color:white;font-weight:800;margin:5px 4px 5px 0}
+.checkout-btn{background:#13833d}
+.payment-box input,.demo-box input,#customerAuth input,#adminLogin input,#orderTracking input{display:block;width:100%;max-width:430px;padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;margin:8px 0}
+#paymentResult,#customerAuthMessage,#adminMessage,#trackingResult{margin-top:10px}
+#customerAuth,#adminLogin,#adminPanel{width:min(96%,900px);margin:15px auto!important;padding:20px!important;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 15px #00000010}
+#customerAuth h2,#adminLogin h2,#adminPanel h2{color:var(--navy);margin-bottom:12px}
+#adminPanel{overflow:hidden}
+.stock-panel{margin:15px 0;padding:16px;background:#f5f8fc;border:1px solid var(--line);border-radius:12px}
+.stock-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+.stock-summary>div{padding:14px 8px;border-radius:10px;text-align:center;color:#fff;background:#1688e8;font-weight:800}
+#totalStockProducts{color:inherit}#availableStock{color:inherit}#lowStock{color:inherit}#outOfStock{color:inherit}
+#totalStockProducts{background:#08ad83}#availableStock{background:#1688e8}#lowStock{background:#ed8a19}#outOfStock{background:#7545c8}
+#stockSearch{width:100%;max-width:450px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;margin:12px 0}
+#stockProductList{background:#fff;padding:12px;border:1px solid var(--line);border-radius:9px;overflow:auto}
+#orderTracking{text-align:center}
+footer{margin-top:20px;background:linear-gradient(110deg,#06132d,#102653);color:#fff;padding:25px 4%;text-align:center;border-top:3px solid var(--gold)}
+footer h3{font-size:22px;color:var(--gold);margin-bottom:8px}
+footer p{margin:6px}
+footer a{color:#fff}
+footer button{margin-top:12px;padding:10px 18px;border:1px solid var(--gold);border-radius:8px;background:transparent;color:#fff;font-weight:800}
+@media(max-width:1100px){.category-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.logo{min-width:160px}}
+@media(max-width:760px){header{padding:10px;gap:9px}.logo{width:100%;justify-content:center;text-align:center;font-size:20px}.search-box{order:2;max-width:none;width:100%;flex-basis:100%}.header-buttons{order:3;width:100%;justify-content:center;margin:0}.header-buttons button,.header-buttons a{font-size:12px;padding:8px}#branchSelection{order:4}nav{justify-content:flex-start;gap:16px;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}nav a{font-size:13px}.features{grid-template-columns:repeat(2,1fr)}.feature{border-bottom:1px solid #d6dce7}.feature:nth-child(2n){border-right:0}.feature:last-child{grid-column:1/-1;border-bottom:0}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.category-btn{min-height:78px;font-size:12px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product img{height:105px}.product h3{font-size:13px}.section{padding:13px!important}section h2{font-size:20px}.stock-summary{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.radha-banner{height:190px}.banner-brand{right:2%;width:53%;padding:5px}.banner-brand h1{font-size:clamp(21px,6vw,30px)}.banner-brand p{font-size:12px}.banner-brand .radhe{font-size:15px}.radha-banner::after{background:linear-gradient(90deg,transparent 22%,rgba(3,10,39,.25) 42%,rgba(3,10,39,.72) 100%)}}
+@media(max-width:390px){.header-buttons{gap:5px}.header-buttons button,.header-buttons a{font-size:11px;padding:7px 6px}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product{padding:7px!important}.product img{height:88px}}
+
 </style>
 </head>
-#adminSupportInbox h3{color:#073b75}
-.admin-chat-row{padding:10px;margin:8px 0;background:#fff;border:1px solid #dbe4f0;border-radius:9px}
-.admin-chat-row input{width:min(70%,360px);padding:8px;border:1px solid #cbd5e1;border-radius:7px}
-@media(max-width:760px){
-.radha-banner{height:clamp(150px,27vw,205px)!important}
-.hero-brand{right:2%;width:48%}
-.hero-brand strong{font-size:clamp(19px,5vw,30px)}
-.hero-brand p{font-size:10px;margin:4px 0}
-.hero-brand b{font-size:12px}
-.features{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.category-btn{min-height:66px;padding:7px;font-size:12px}
-.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-.chat-launcher{width:68px;height:68px;right:12px;bottom:12px;font-size:12px}
-.chat-launcher span{font-size:22px}
-.chat-panel{right:10px;bottom:90px}
-}
 
-/* FINAL APPROVED TWO-COLUMN REFERENCE LAYOUT */
-*{box-sizing:border-box}
-body{background:#f4f6fb}
-header{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:9px 3%;background:#061735;color:#fff}
-header .logo{flex:0 0 235px}
-header .search-box{flex:1 1 280px;min-width:220px}
-header .header-buttons{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
-header .header-buttons a,header .header-buttons button{white-space:nowrap}
-nav{display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;background:#09234d;padding:10px 2%;gap:8px}
-nav a{color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
-.reference-layout{width:min(1500px,99%);margin:10px auto 16px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:12px;align-items:start}
-.store-column{min-width:0}
-.admin-side-column{position:sticky;top:10px;min-width:0}
-.admin-login-card{display:block!important;position:relative;padding:14px 13px!important;margin:0!important;border:3px solid #102d67;border-radius:20px;background:linear-gradient(180deg,#061b4d 0,#092b72 23%,#fff 23%,#fff 100%);box-shadow:0 5px 16px #06173530;color:#101d45;overflow:hidden}
-.admin-close{position:absolute;right:10px;top:9px;border:0;border-radius:50%;width:30px;height:30px;background:#fff;color:#061735;font-size:20px}
-.admin-store-logo{text-align:center;font-size:45px;line-height:1.2;margin-top:4px}
-.admin-login-card h2{text-align:center;color:#fff;font-size:20px;margin:3px 0 1px}
-.admin-login-card h3{text-align:center;color:#ffdb25;font-size:22px;margin:0}
-.admin-subtitle{text-align:center;color:#fff;font-weight:700;margin:2px 0 14px}
-.admin-login-card>label{display:block;font-size:12px;font-weight:800;margin:8px 2px 4px;color:#13244b}
-.admin-login-card>input,.admin-password-wrap input{width:100%;min-width:0;padding:11px 12px;border:1px solid #b8c7dc;border-radius:10px;background:#fff;font-size:14px}
-.admin-password-wrap{display:flex;align-items:center;border:1px solid #b8c7dc;border-radius:10px;padding-right:7px}
-.admin-password-wrap input{border:0;outline:0}
-.admin-password-wrap button{border:0;background:transparent;font-size:18px}
-.admin-login-options{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;margin:10px 1px}
-.admin-login-options label{display:flex;align-items:center;gap:4px}
-.admin-login-options a{color:#064db0;text-decoration:none;font-weight:800}
-.admin-submit{width:100%;border:0;border-radius:10px;padding:12px;background:linear-gradient(#1766ed,#0643a4);color:#fff;font-weight:900;font-size:16px;box-shadow:0 3px 7px #0002}
-.admin-message{font-size:12px;color:#b91c1c;overflow-wrap:anywhere}
-.admin-tools-heading{color:#061b4d!important;font-size:19px!important;margin:14px 0 9px!important}
-.admin-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.admin-tools-grid a{min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#071d50;background:linear-gradient(#fff,#f4f7fc);border:1px solid #c7d1e0;border-radius:12px;padding:7px;font-size:23px;box-shadow:0 2px 5px #06173512}
-.admin-tools-grid b{font-size:13px;margin-top:3px}
-.admin-tools-grid small{font-size:10px;color:#52627d}
-.admin-secure-note{text-align:center;font-size:10px;color:#5b6680;margin:10px 0 0}
-.radha-banner{width:100%!important}
-.offer-strip{max-width:100%}
-#products .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-#products .product{min-width:0}
-@media(max-width:1050px){
-.reference-layout{grid-template-columns:minmax(0,1fr) 290px}
-header .logo{flex-basis:190px}
-}
-@media(max-width:760px){
-.reference-layout{display:flex;flex-direction:column;width:100%;padding:0 8px}
-.store-column,.admin-side-column{width:100%}
-.admin-side-column{position:static;order:-1}
-.admin-login-card{max-width:520px;margin:0 auto!important}
-#products .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-header{justify-content:center}
-header .logo{flex:1 1 100%;text-align:center}
-header .search-box{flex:1 1 100%}
-header .header-buttons{justify-content:center;width:100%}
-nav{justify-content:center}
-}
-
-/* CUSTOMER CHAT – final visual override */
-.chat-launcher{
-position:fixed!important;right:18px!important;bottom:18px!important;z-index:100000!important;
-width:86px!important;height:86px!important;border-radius:50%!important;
-border:4px solid #fff!important;background:linear-gradient(145deg,#0872ff,#073baf)!important;
-color:#fff!important;box-shadow:0 5px 18px #001b4d70!important;
-font-weight:900!important;font-size:15px!important;line-height:1.15!important;
-display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
-}
-.chat-launcher span{display:block!important;font-size:27px!important;line-height:1.05!important}
-.chat-panel{
-display:none!important;position:fixed!important;right:18px!important;bottom:116px!important;z-index:100001!important;
-width:min(370px,calc(100vw - 26px))!important;height:min(540px,calc(100dvh - 145px))!important;
-background:#fff!important;border:3px solid #092d72!important;border-radius:18px!important;
-box-shadow:0 12px 38px #06173570!important;overflow:hidden!important;
-}
-.chat-panel.open{display:flex!important;flex-direction:column!important}
-.chat-head{display:flex!important;align-items:center!important;gap:9px!important;padding:12px!important;color:#fff!important;background:linear-gradient(110deg,#061735,#0754a6)!important}
-.chat-avatar{width:40px!important;height:40px!important;display:grid!important;place-items:center!important;background:#fff!important;border-radius:50%!important;font-size:23px!important;flex:0 0 40px!important}
-.chat-head-main{flex:1!important;min-width:0!important}
-.chat-head-main strong{display:block!important;font-size:14px!important;color:#fff!important}
-.chat-online{font-size:11px!important;color:#baf7c7!important}
-.chat-close{border:0!important;background:transparent!important;color:#fff!important;font-size:27px!important;padding:0 5px!important}
-.chat-messages{flex:1!important;min-height:100px!important;overflow-y:auto!important;padding:12px!important;background:#f3f6fb!important}
-.chat-bubble{max-width:88%!important;padding:10px 12px!important;margin:7px 0!important;border-radius:13px!important;font-size:13px!important;line-height:1.45!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
-.chat-bubble.bot{background:#fff!important;border:1px solid #dce5f0!important;border-top-left-radius:3px!important}
-.chat-bubble.user{margin-left:auto!important;background:#dcecff!important;border:1px solid #b9d7ff!important;border-top-right-radius:3px!important}
-.chat-quick{display:flex!important;flex-wrap:wrap!important;gap:5px!important;padding:8px!important;background:#fff!important;border-top:1px solid #e5eaf2!important}
-.chat-quick button{border:1px solid #8bb5df!important;border-radius:18px!important;padding:7px 9px!important;background:#f8fbff!important;color:#06478f!important;font-size:11px!important;font-weight:700!important}
-.chat-compose{display:flex!important;gap:6px!important;padding:9px!important;background:#fff!important;border-top:1px solid #e5eaf2!important}
-.chat-compose input{flex:1!important;min-width:0!important;border:1px solid #cbd5e1!important;border-radius:22px!important;padding:10px 12px!important;font-size:13px!important;background:#fff!important;color:#15233d!important}
-.chat-compose button{width:42px!important;min-width:42px!important;border:0!important;border-radius:50%!important;background:#064aa0!important;color:#fff!important;font-size:19px!important}
-@media(max-width:760px){
-.chat-launcher{width:70px!important;height:70px!important;right:12px!important;bottom:12px!important;font-size:12px!important}
-.chat-launcher span{font-size:23px!important}
-.chat-panel{right:10px!important;bottom:92px!important;width:calc(100vw - 20px)!important;height:min(530px,calc(100dvh - 115px))!important}
-}
-
-/* Product cards: photo-led grocery storefront */
-.product-photo-card{padding:9px!important;text-align:left!important;border:1px solid #e2e8f0!important;border-radius:14px!important;background:#fff!important;box-shadow:0 3px 10px #10265312!important;display:flex;flex-direction:column}
-.product-photo-wrap{height:clamp(105px,11vw,155px);display:flex;align-items:center;justify-content:center;background:#f6f8fc;border-radius:10px;overflow:hidden;margin-bottom:7px}
-.product-photo-wrap img{width:100%;height:100%;object-fit:contain;padding:5px;background:#fff}
-.product-emoji{font-size:52px}
-.product-photo-card h3{font-size:13px!important;line-height:1.3;min-height:34px;margin:3px 2px!important;color:#071735}
-.product-unit{font-size:11px!important;color:#64748b!important;margin:0 2px!important}
-.product-price{font-size:17px;font-weight:900;color:#16843b;margin:3px 2px 5px}
-.product-photo-card .add-btn{margin-top:auto!important;width:100%;padding:8px 5px!important;border-radius:8px!important;background:#0754a6!important;color:#fff!important;font-size:12px;font-weight:800}
-@media(max-width:760px){.product-photo-wrap{height:105px}.product-photo-card{padding:7px!important}.product-photo-card h3{font-size:12px!important}}
-
-/* ===== FINAL DESIGN POLISH: clean desktop + mobile layout ===== */
-:root{--navy:#071735;--navy2:#102b59;--gold:#ffd21f;--blue:#0754a6;--paper:#f3f6fc;--line:#dfe6f0;--ink:#17233b;--green:#16843b}
-body{background:linear-gradient(180deg,#eef3fb 0,#f7f9fd 360px,#f3f6fc 100%);color:var(--ink)}
-header{position:relative;z-index:20;padding:12px clamp(12px,3vw,42px);gap:14px}
-.logo{letter-spacing:.1px}
-.search-box{max-width:600px}
-.search-box input{box-shadow:inset 0 1px 3px #00000012}
-.header-buttons button,.header-buttons a{transition:background .18s,border-color .18s,transform .18s}
-.header-buttons button:hover,.header-buttons a:hover{transform:translateY(-1px)}
-nav{position:sticky;top:0;z-index:15;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff20}
-nav a{padding:7px 10px;border-radius:7px}
-nav a:hover{background:#ffffff16}
-.reference-layout{width:min(1540px,98%);grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin:16px auto 22px}
-.store-column{min-width:0}
-.admin-side-column{position:sticky;top:64px}
-.admin-login-card{border:1px solid #b9c9e2!important;border-top:5px solid var(--gold)!important;border-radius:18px!important;background:linear-gradient(180deg,#09265c 0,#0c367d 170px,#fff 170px,#fff 100%)!important;box-shadow:0 12px 30px #09234d20!important;padding:18px!important}
-.admin-store-logo{font-size:42px}
-.admin-login-card h2{font-size:19px}
-.admin-login-card h3{font-size:21px}
-.admin-login-card>label{margin-top:11px}
-.admin-login-card>input,.admin-password-wrap{min-height:43px}
-.admin-tools-grid{gap:9px}
-.admin-tools-grid a{min-height:92px;border-color:#d6dfec;border-radius:12px;transition:transform .18s,box-shadow .18s,border-color .18s}
-.admin-tools-grid a:hover{transform:translateY(-2px);border-color:#7ba7dc;box-shadow:0 6px 15px #09234d18}
-.section,.features{box-shadow:0 6px 22px #1026530a;border-color:#e1e8f2}
-.section{padding:clamp(14px,1.5vw,22px)!important}
-</style>
-/* ===== HOME PAGE BANNER AND SHOP BRAND ===== */
-.hero-banner{position:relative;width:100%;min-height:260px;border-radius:16px;overflow:hidden;background:linear-gradient(120deg,#172c67,#762b83);display:flex;align-items:center;justify-content:center}
-.hero-banner img{width:100%;height:100%;object-fit:cover}
-.hero-text{position:absolute;left:5%;top:50%;transform:translateY(-50%);color:#fff;text-shadow:0 2px 6px #0008}
-.hero-text h1{font-size:clamp(25px,4vw,45px);color:#ffd21f}
-.hero-text p{font-size:18px;margin-top:8px}
-.shop-brand{border:1px solid #e3e8f0;box-shadow:0 4px 14px #10265310}
-.shop-brand h2{font-weight:900;letter-spacing:.3px}
-.shop-brand p{font-size:14px}
-
-/* ===== CATEGORY SECTION ===== */
-#categories{scroll-margin-top:65px}
-#categories h2{font-size:24px;font-weight:900}
-.category-grid{gap:12px}
-.category-btn{min-height:75px;display:flex;align-items:center;justify-content:center;text-align:center;gap:5px;box-shadow:0 3px 9px #001b4d12;transition:all .2s}
-.category-btn:hover{transform:translateY(-3px);box-shadow:0 7px 14px #001b4d20}
-#categoryProducts{display:none;scroll-margin-top:65px}
-#categoryProducts.active{display:block}
-#categoryProducts h2{color:#06458d}
-
-/* ===== PRODUCT LIST ===== */
-#products{scroll-margin-top:65px}
-#products h2{font-weight:900}
-.product-grid{align-items:stretch}
-.product{display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-.product img{background:#f7f9fc}
-.product h3{font-weight:800;line-height:1.4}
-.product p{line-height:1.5}
-.product button{margin-top:auto}
-.product button:hover{background:#062f6e}
-
-/* ===== CART PANEL ===== */
-.cart-box{border:2px solid #0b3b7b;box-shadow:0 15px 45px #06173545}
-.cart-box h2{border-bottom:2px solid #ffd21f;padding-bottom:10px}
-.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e5eaf2}
-.cart-item-name{font-weight:800;color:#102653}
-.cart-item-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.cart-item-actions button{padding:6px 10px;border:0;border-radius:6px;background:#0754a6;color:white}
-.cart-item-actions .remove-btn{background:#c62828}
-.cart-total{border-top:2px solid #e3e8f0;padding-top:12px}
-
-/* ===== ADMIN LOGIN AND DASHBOARD ===== */
-#adminLogin{scroll-margin-top:70px}
-#adminPanel{scroll-margin-top:70px}
-#adminLogin input:focus,#customerAuth input:focus{outline:2px solid #5a9ae8;border-color:#0754a6}
-#adminPanel .stock-panel h3{color:#092b59;margin-bottom:10px}
-.admin-action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.admin-action-grid button{min-height:75px;font-size:14px;background:linear-gradient(135deg,#0754a6,#092b59)}
-.admin-action-grid button:hover{background:#07346e}
-.admin-stat-card{padding:15px;border-radius:12px;background:#eef5ff;border:1px solid #d3e2f5;text-align:center}
-.admin-stat-card strong{display:block;font-size:22px;color:#0754a6}
-
-/* ===== CUSTOMER ACCOUNT ===== */
-#customerAuth{scroll-margin-top:70px}
-#customerAuth h2{text-align:center}
-#customerAuth button:hover{background:#07346e}
-#customerAuthMessage{font-weight:700;font-size:13px}
-
-/* ===== PAYMENT AND ORDER TRACKING ===== */
-.payment-box{scroll-margin-top:70px;border:1px solid #d9e5f4}
-.payment-box h2{text-align:center}
-.payment-box button{background:#13833d}
-.payment-box button:hover{background:#0d6730}
-#orderTracking{scroll-margin-top:70px}
-#trackingResult{padding:12px;background:#f3f7fc;border-radius:9px}
-
-/* ===== FOOTER ===== */
-footer{line-height:1.8}
-footer h3{font-weight:900}
-footer a{text-decoration:none}
-footer a:hover{color:#ffd21f}
-
-/* ===== RESPONSIVE LAYOUT ===== */
-@media(max-width:1100px){
-.reference-layout{grid-template-columns:minmax(0,1fr) 300px}
-.category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.admin-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:760px){
-.reference-layout{display:flex;flex-direction:column}
-.store-column{width:100%}
-.admin-side-column{width:100%;position:static}
-.admin-login-card{width:100%;max-width:520px;margin:0 auto!important}
-.hero-banner{min-height:180px}
-.hero-text{left:4%}
-.hero-text h1{font-size:25px}
-.hero-text p{font-size:13px}
-.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.admin-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cart-item{align-items:flex-start;flex-direction:column}
-.cart-item-actions{width:100%}
-}
-@media(max-width:390px){
-.category-grid{gap:6px}
-.category-btn{font-size:11px;padding:8px;min-height:62px}
-.product-grid{gap:7px}
-.product{padding:7px!important}
-}
-
-/* ===== ADMIN PANEL VISIBILITY ===== */
-.admin-panel-hidden{display:none!important}
-.admin-panel-visible{display:block!important}
-.admin-side-column .admin-login-card{display:block}
-.admin-login-card input{color:#17233b}
-.admin-login-card button{cursor:pointer}
-
-/* ===== CHAT MESSAGE DESIGN ===== */
-.chat-message{padding:9px 12px;border-radius:12px;margin:7px 0;max-width:85%;font-size:13px;overflow-wrap:anywhere}
-.chat-message.customer{background:#dcecff;margin-left:auto}
-.chat-message.admin{background:#fff;border:1px solid #dce5f0}
-.chat-time{font-size:10px;color:#64748b;margin-top:3px}
-
-/* ===== ACCESSIBILITY AND FOCUS ===== */
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffbd25;outline-offset:2px}
-[hidden]{display:none!important}
-</style>
-</head>
 <body>
-<header>
-<div class="logo">🛍️ <span>Agrawal Nikhil Shop</span></div>
-<div class="search-box">
-<input id="searchInput" type="search" placeholder="सामान खोजें...">
-<button type="button" onclick="searchProducts()">🔍 Search</button>
-</div>
-<div class="header-buttons">
-<button type="button" onclick="toggleCart()">🛒 Cart <span id="cartCount">0</span></button>
-<button type="button" onclick="showCustomerLogin()">👤 Login</button>
-<button type="button" onclick="showAdminLogin()">🔐 Admin Login</button>
-<button type="button" onclick="showWallet()">💰 Wallet</button>
-</div>
-</header>
 
+
+    
+<!-- HEADER -->
+<header>
+  <div class="logo"><span class="logo-mark">🏪</span><div>Agrawal<br><span>Nikhil Store</span></div></div>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="यहाँ सामान खोजें... (जैसे - आटा, चावल, तेल, दाल)" oninput="searchProducts()">
+    <button onclick="searchProducts()" aria-label="Search">🔍</button>
+  </div>
+  <div class="header-buttons">
+    <a href="#branchSelection">📍 Branch</a>
+    <a href="#wallet">👛 Wallet</a>
+    <button onclick="document.getElementById('customerAuth').style.display='block';document.getElementById('customerAuth').scrollIntoView({behavior:'smooth'})">👤 Login / Signup</button>
+    <button onclick="document.getElementById('adminLogin').style.display='block';document.getElementById('adminLogin').scrollIntoView({behavior:'smooth'})">⚙ Admin Login</button>
+    <button onclick="showCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+  </div>
+  <!-- BRANCH SELECTION -->
+  <div id="branchSelection">
+    <h2>अपनी दुकान चुनें:</h2>
+    <button class="category-btn" onclick="selectBranch('Najibabad')">📍 Najibabad Branch</button>
+    <button class="category-btn" onclick="selectBranch('Kotkadar')">📍 Kotkadar Branch</button>
+    <p id="selectedBranch">कृपया अपनी दुकान चुनें</p>
+  </div>
+</header>
 <nav>
-<a href="#home">🏠 Home</a>
-<a href="#categories">📦 Categories</a>
-<a href="#products">🛍️ Products</a>
-<a href="#offers">🎁 Offers</a>
-<a href="#orderTracking">📍 Track Order</a>
-<a href="#contact">☎️ Contact</a>
+  <a href="#home">⌂ Home</a>
+  <a href="#categories">▦ सभी श्रेणियाँ</a>
+  <a href="#products">🏷 Products</a>
+  <a href="#wallet">👛 Wallet</a>
+  <a href="#orderTracking">📦 Track Order</a>
+  <a href="#customerAuth">👤 My Account</a>
+  <a href="#contact">☎ Contact</a>
 </nav>
 
-<main class="reference-layout" id="home">
-<div class="store-column">
-<div class="radha-banner">
-<img src="https://images.unsplash.com/photo-1604608672516-9f9b2b0c8d6c?w=1200" alt="Agrawal Nikhil Shop banner" onerror="this.style.display='none'">
-</div>
-<div class="shop-brand">
-<h2>🙏 श्री राधे राधे 🙏</h2>
-<h2>AGRAWAL NIKHIL SHOP</h2>
-<p>आपकी अपनी भरोसेमंद दुकान — नजीबाबाद</p>
-</div>
-<div class="features">
-<div class="feature">🚚 Fast Delivery</div>
-<div class="feature">💳 Easy Payment</div>
-<div class="feature">⭐ Best Quality</div>
-<div class="feature">🛒 Easy Shopping</div>
-<div class="feature">☎️ Customer Support</div>
-</div>
-</div>
+<!-- BANNER -->
 
-<aside class="admin-side-column">
-<div class="admin-login-card" id="adminLoginCard">
-<button type="button" class="admin-close" onclick="hideAdminLogin()">×</button>
-<div class="admin-store-logo">🛍️</div>
-<h2>AGRAWAL NIKHIL</h2>
-<h3>ADMIN LOGIN</h3>
-<p class="admin-subtitle">Shop Management Panel</p>
-<label for="adminEmail">Admin Email</label>
-<input id="adminEmail" type="email" placeholder="Admin Email">
-<label for="adminPassword">Password</label>
-<div class="admin-password-wrap">
-<input id="adminPassword" type="password" placeholder="Password">
-<button type="button" onclick="toggleAdminPassword()">👁️</button>
-</div>
-<button class="admin-submit" type="button" onclick="adminLoginUser()">LOGIN</button>
-<div id="adminMessage" class="admin-message"></div>
-<h3 class="admin-tools-heading">Admin Features</h3>
-<div class="admin-tools-grid">
-<a href="#adminPanel" onclick="openAdminSection('stockManager')">📦<b>Stock Manager</b><small>Manage Stock</small></a>
-<a href="#adminPanel" onclick="openAdminSection('adminOrders')">🧾<b>Orders</b><small>View Orders</small></a>
-<a href="#adminPanel" onclick="openAdminSection('adminProducts')">🛍️<b>Products</b><small>Manage Products</small></a>
-<a href="#adminPanel" onclick="openAdminSection('adminReports')">📊<b>Reports</b><small>Shop Reports</small></a>
-<a href="#adminPanel" onclick="openAdminSection('adminOffers')">🎁<b>Offers</b><small>Shop Offers</small></a>
-<a href="#adminPanel" onclick="openAdminSection('adminSettings')">⚙️<b>Settings</b><small>Shop Settings</small></a>
-</div>
-<p class="admin-secure-note">🔒 Secure Admin Access</p>
-</div>
-</aside>
-</main>
-<section id="categories" class="section">
-<h2>🛍️ हमारी सभी कैटेगरी</h2>
-<div class="category-grid">
-<button class="category-btn" onclick="showCategory('kirana')">🌾 किराना</button>
-<button class="category-btn" onclick="showCategory('namkeen')">🍿 नमकीन</button>
-<button class="category-btn" onclick="showCategory('coldDrink')">🥤 कोल्ड ड्रिंक</button>
-<button class="category-btn" onclick="showCategory('sweets')">🍬 मिठाई</button>
-<button class="category-btn" onclick="showCategory('personalCare')">🧴 पर्सनल केयर</button>
-<button class="category-btn" onclick="showCategory('homeItems')">🏠 घर का सामान</button>
-<button class="category-btn" onclick="showCategory('furniture')">🪑 फर्नीचर</button>
-<button class="category-btn" onclick="showCategory('mobile')">📱 मोबाइल</button>
-<button class="category-btn" onclick="showCategory('other')">📦 अन्य सामान</button>
-</div>
+
+<!-- RADHA RANI BANNER -->
+<section class="radha-banner" id="home">
+    <img
+        src="file_000000003f1c82119faa6fcff8ab8177.png"
+        alt="श्री राधा रानी और बाँके बिहारी जी - Agrawal Nikhil Shop Banner"
+    >
+    <div class="banner-brand">
+        <h1>Agrawal<br>Nikhil Shop</h1>
+        <p>आपकी अपनी ऑनलाइन<br>किराना एवं शॉपिंग दुकान</p>
+        <p class="radhe">🙏 श्री राधे राधे 🙏</p>
+    </div>
+</section>
+<!-- END RADHA RANI BANNER -->
+    
+
+<!-- FEATURES -->
+
+<section class="features">
+    <div class="feature">🚚 आसान डिलीवरी</div>
+    <div class="feature">🛍️ आसान शॉपिंग</div>
+    <div class="feature">💳 UPI पेमेंट</div>
 </section>
 
-<section id="categoryProducts" class="section">
-<button class="back-btn" onclick="backCategory()">⬅ वापस कैटेगरी में</button>
-<h2 id="categoryTitle">सामान चुनें</h2>
-<div id="subcategoryGrid" class="category-grid"></div>
-<div id="brandGrid" class="category-grid"></div>
-<div id="categoryProductGrid" class="product-grid"></div>
+<!-- CATEGORIES -->
+
+<section class="section" id="categories">
+    <h2>✨ हमारी मुख्य श्रेणियाँ ✨</h2>
+
+    <div class="category-grid" id="categoryButtons">
+        <button class="category-btn" onclick="showCategory('किराना',this)">🌾 किराना</button>
+        <button class="category-btn" onclick="showCategory('नमकीन',this)">🍿 नमकीन</button>
+        <button class="category-btn" onclick="showCategory('कोल्ड ड्रिंक',this)">🥤 कोल्ड ड्रिंक</button>
+        <button class="category-btn" onclick="showCategory('मिठाई',this)">🍬 मिठाई</button>
+        <button class="category-btn" onclick="showCategory('पर्सनल केयर',this)">🧴 पर्सनल केयर</button>
+        <button class="category-btn" onclick="showCategory('घर का सामान',this)">🏠 घर का सामान</button>
+        <button class="category-btn" onclick="showCategory('फर्नीचर',this)">🪑 फर्नीचर</button>    
+          
+<button class="category-btn"
+onclick="showCategory('Keypad Mobile',this)"
+
+📱 Keypad Mobile
+</button>
+
+<button class="category-btn"
+onclick="showCategory('Mobile Accessories',this)"
+    
+🔌 Mobile Accessories
+</button> 
+    </div>
 </section>
 
-<section id="products" class="section">
-<h2>⭐ हमारे लोकप्रिय प्रोडक्ट</h2>
-<div id="productGrid" class="product-grid">
-<div class="product product-photo-card">
-<div class="product-photo-wrap"><img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=300" alt="आटा"></div>
-<h3>गेहूं का आटा</h3>
-<p class="product-unit">1 किलो</p>
-<div class="product-price">₹40</div>
-<button class="add-btn" onclick="addCart('गेहूं का आटा',40)">🛒 Add to Cart</button>
-</div>
-<div class="product product-photo-card">
-<div class="product-photo-wrap"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300" alt="चावल"></div>
-<h3>बासमती चावल</h3>
-<p class="product-unit">1 किलो</p>
-<div class="product-price">₹90</div>
-<button class="add-btn" onclick="addCart('बासमती चावल',90)">🛒 Add to Cart</button>
-</div>
-<div class="product product-photo-card">
-<div class="product-photo-wrap"><img src="https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=300" alt="दाल"></div>
-<h3>अरहर दाल</h3>
-<p class="product-unit">1 किलो</p>
-<div class="product-price">₹120</div>
-<button class="add-btn" onclick="addCart('अरहर दाल',120)">🛒 Add to Cart</button>
-</div>
-<div class="product product-photo-card">
-<div class="product-photo-wrap"><img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=300" alt="चीनी"></div>
-<h3>चीनी</h3>
-<p class="product-unit">1 किलो</p>
-<div class="product-price">₹45</div>
-<button class="add-btn" onclick="addCart('चीनी',45)">🛒 Add to Cart</button>
-</div>
-</div>
+<!-- CATEGORY PRODUCTS -->
+
+<section class="section" id="categoryProducts" style="display:none">
+    <h2 id="categoryTitle">सामान</h2>
+    <button class="back-btn" onclick="backCategory()">← वापस जाएं</button>
+    <div class="product-grid" id="categoryProductGrid"></div>
 </section>
 
-<section id="offers" class="section">
-<h2>🎁 आज के खास ऑफर</h2>
-<div class="offer-strip">
-<div class="offer-card">
-<h3>🛒 किराना ऑफर</h3>
-<p>चुनिंदा सामान पर शानदार बचत</p>
-</div>
-<div class="offer-card">
-<h3>🚚 डिलीवरी ऑफर</h3>
-<p>नजीबाबाद में घर तक डिलीवरी</p>
-</div>
-<div class="offer-card">
-<h3>⭐ क्वालिटी ऑफर</h3>
-<p>अच्छा सामान, सही दाम</p>
-</div>
-</div>
+<!-- ALL PRODUCTS -->
+
+<section class="section" id="products">
+    <h2>🔥 लोकप्रिय उत्पाद</h2>
+    <div class="product-grid" id="allProducts"></div>
 </section>
 
-<div id="cartBox" class="cart-box">
-<h2>🛒 आपका शॉपिंग कार्ट</h2>
-<div id="cartItems"></div>
-<div class="cart-total">कुल: ₹<span id="cartTotal">0</span></div>
-<button class="checkout-btn" onclick="checkoutCart()">Checkout करें</button>
-<button class="close-btn" onclick="toggleCart()">बंद करें</button>
+<!-- CART -->
+
+<div class="cart-box" id="cartDisplay">
+    <button class="close-btn" onclick="closeCart()">बंद करें ✖</button>
+    <h2>आपका Cart</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+        Total: ₹<span id="cartTotal">0</span>
+    </div>
+
+    <button class="checkout-btn" onclick="checkoutCart()">
+        Checkout करें
+    </button>
 </div>
 
-<section id="customerAuth">
-<h2>👤 Customer Login / Signup</h2>
-<input type="text" id="customerName" placeholder="आपका नाम">
-<input type="tel" id="customerMobile" placeholder="10 अंकों का मोबाइल नंबर" maxlength="10">
-<input type="email" id="customerEmail" placeholder="Email (वैकल्पिक)">
-<input type="password" id="customerPassword" placeholder="Password">
-<button onclick="customerSignup()">Signup</button>
-<button onclick="customerLogin()">Login</button>
-<button onclick="forgotCustomerPassword()">Password भूल गए?</button>
-<p id="customerAuthMessage"></p>
+<!-- PAYMENT -->
+
+<section class="payment-box" id="payment">
+    <h2>💳 Payment Section</h2>
+
+    <p>आपके ऑर्डर का भुगतान UPI से करें।</p>
+
+    <label>भुगतान की राशि:</label>
+    <input type="number" id="payAmount" readonly>
+
+    <button onclick="payUPI()">Pay with UPI</button>
+    <button onclick="showPaymentQR()">Scan QR Code</button>
+
+    <div id="paymentResult"></div>
 </section>
 
-<section id="paymentSection" class="payment-box">
-<h2>💳 Payment Section</h2>
-<p>आपका भुगतान योग्य अमाउंट:</p>
-<h2>₹<span id="paymentAmount">0</span></h2>
-<input id="paymentInput" type="number" placeholder="Payment Amount">
-<button onclick="payUPI()">UPI से भुगतान करें</button>
-<div id="paymentResult"></div>
+<!-- WALLET -->
+
+<section class="demo-box" id="wallet">
+    <h2>👛 Demo Wallet</h2>
+    <p>Wallet Balance: ₹<span id="walletBalance">0</span></p>
+
+    <input type="number" id="walletAmount" placeholder="राशि डालें">
+
+    <button onclick="addMoney()">Add Money</button>
 </section>
 
-<section id="orderTracking" class="section">
-<h2>📦 अपना ऑर्डर ट्रैक करें</h2>
-<input id="trackingOrderId" type="text" placeholder="Order ID डालें">
-<button onclick="trackOrder()">Track Order</button>
-<div id="trackingResult"></div>
+<!-- RECHARGE -->
+
+<section class="demo-box">
+    <h2>📱 Recharge & Bill Payment</h2>
+
+    <input type="text" id="rechargeMobile"
+    placeholder="Mobile Number">
+
+    <input type="number" id="rechargeAmount"
+    placeholder="Recharge Amount">
+
+    <button onclick="demoRecharge()">Mobile Recharge Demo</button>
+
+    <p id="rechargeResult"></p>
 </section>
 
-<section id="walletSection" class="demo-box">
-<h2>💰 मेरा Wallet</h2>
-<p>Wallet Balance: ₹<strong id="walletBalance">0</strong></p>
-<input type="number" id="walletAmount" placeholder="रकम डालें">
-<button onclick="addMoney()">Wallet में पैसे जोड़ें</button>
-<button onclick="demoUPI()">Demo UPI</button>
+<!-- ELECTRICITY BILL -->
+
+<section class="demo-box">
+    <h2>⚡ Electricity Bill Payment</h2>
+
+    <input type="text" id="consumerNumber"
+    placeholder="Consumer Number">
+
+    <input type="number" id="electricityAmount"
+    placeholder="बिजली बिल की राशि">
+
+    <button onclick="demoElectricityBill()">
+        Check Electricity Bill
+    </button>
+
+    <p id="electricityResult"></p>
 </section>
+  
+
+
+<!-- CUSTOMER SIGNUP AND LOGIN -->
+    <section id="customerAuth" style="display:none;">
+<div id="recaptcha-container"></div>
+  <h2>Agrawal Nikhil Shop</h2>
+  <h3>Customer Account</h3>
+
+  <input
+    type="text"
+    id="customerName"
+    placeholder="अपना नाम लिखें"
+    style="width:100%;padding:12px;margin:8px 0;"
+  >
+
+  <input
+    type="tel"
+    id="customerMobile"
+    placeholder="10 अंकों का मोबाइल नंबर"
+    maxlength="10"
+    style="width:100%;padding:12px;margin:8px 0;"
+  >
+
+  <input
+    type="password"
+    id="customerPassword"
+    placeholder="अपना Password बनाएं"
+    style="width:100%;padding:12px;margin:8px 0;"
+  >
+
+  <button onclick="signupCustomer()">
+    नया अकाउंट बनाएं
+  </button>
+<div id="otpBox" style="display:none; margin:10px 0;">
+
+  <input
+    type="text"
+    id="customerOTP"
+    placeholder="मोबाइल पर आया 6 अंकों का OTP डालें"
+    maxlength="6"
+    style="width:100%; padding:12px; margin:8px 0;"
+  >
+
+  <button onclick="verifyCustomerOTP()">
     OTP Verify करें
   </button>
 
@@ -534,12 +354,27 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffbd
 
 </section>
 <!-- CUSTOMER SIGNUP AND LOGIN END -->
-
-
+    
+    
 
 <!-- CUSTOMER SIGNUP AND LOGIN END -->
+    
+<!-- ADMIN LOGIN -->
+<section id="adminLogin" style="padding:20px; display:none;">
+  <h2>Admin Login</h2>
 
+  <input type="email" id="adminEmail"
+    placeholder="Admin Email">
 
+  <input type="password" id="adminPassword"
+    placeholder="Admin Password">
+
+  <button onclick="adminLogin()">
+    Login
+  </button>
+
+  <p id="adminMessage"></p>
+</section>
 
 
 <p>📞 Calling: <a href="tel:+917417492110">7417492110</a></p>
@@ -563,13 +398,6 @@ style="display:none;">
 <div id="topSellingProducts">लोड हो रहा है...</div>
     </div>
 <div id="adminOrders"></div>
-
-<div id="adminSupportInbox">
-  <h3>💬 Customer Support – Live Chat</h3>
-  <p>ग्राहकों के संदेश यहाँ दिखाई देंगे। जवाब भेजने के लिए नीचे लिखें।</p>
-  <div id="adminSupportMessages">Admin login के बाद चैट संदेश लोड होंगे।</div>
-</div>
-
     <h3>🛒 सामान का रेट बदलें</h3>
 
 <select id="priceProduct" style="padding:10px;width:90%;max-width:350px;">
@@ -649,7 +477,7 @@ style="display:none;">
 </button>
 
 <p id="newProductMessage"></p>
-<!-- STOCK MANAGEMENT -->
+    <!-- STOCK MANAGEMENT -->
 <div id="stockManagement" class="stock-panel">
 
     <h2>📦 स्टॉक मैनेजमेंट</h2>
@@ -676,18 +504,22 @@ style="display:none;">
 </div>
 <!-- END STOCK MANAGEMENT -->
 </section>
-
+    
 <!-- FOOTER -->
 <!-- ORDER TRACKING -->
 <section class="section" id="orderTracking">
     <h2>📦 अपना ऑर्डर ट्रैक करें</h2>
 
     <p>अपना Order ID डालकर ऑर्डर की स्थिति देखें।</p>
-        <input
+
+    <input
         type="text"
         id="trackOrderId"
         placeholder="अपना Order ID डालें"
+        style="padding:12px;width:90%;max-width:350px;"
     >
+
+    <br><br>
 
     <button onclick="trackOrder()">
         Track Order
@@ -696,1149 +528,1779 @@ style="display:none;">
     <div id="trackingResult"></div>
 </section>
 
-<!-- CUSTOMER LIVE CHAT -->
-<div id="customerChatBox" class="chat-box">
-    <div class="chat-header">
-        <h3>💬 Customer Support</h3>
-        <button onclick="toggleChat()">✖</button>
-    </div>
-
-    <div id="customerChatMessages" class="chat-messages">
-        नमस्ते! Agrawal Nikhil Shop में आपका स्वागत है।
-    </div>
-
-    <div class="chat-input-area">
-        <input
-            type="text"
-            id="customerChatInput"
-            placeholder="अपना संदेश लिखें..."
-        >
-        <button onclick="sendCustomerMessage()">भेजें</button>
-    </div>
-</div>
-
-<button
-    id="floatingChatButton"
-    onclick="toggleChat()"
-    title="Customer Chat"
->
-    💬
+<!-- CUSTOMER SUPPORT CHAT -->
+<button class="chat-launcher" type="button" onclick="openShopChat()" aria-label="Customer Support Chat">
+  <span>▣</span>चैट करें
 </button>
-
-<!-- ADMIN CHAT REPLY -->
-<div id="adminChatReplyBox">
-    <input
-        type="text"
-        id="adminChatInput"
-        placeholder="ग्राहक को जवाब लिखें..."
-    >
-    <button onclick="sendAdminReply()">जवाब भेजें</button>
+<div class="chat-panel" id="liveChatPanel" aria-label="Customer Support Chat">
+  <div class="chat-head">
+    <div class="chat-avatar">🏪</div>
+    <div class="chat-head-main"><strong>Agrawal Nikhil Shop</strong><span class="chat-online">🟢 Customer Support</span></div>
+    <button class="chat-close" onclick="closeShopChat()" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-messages" id="shopChatMessages">
+    <div class="chat-bubble bot">नमस्ते! 👋<br>Agrawal Nikhil Shop में आपका स्वागत है।<br>मैं आपकी कैसे सहायता कर सकता हूँ?</div>
+  </div>
+  <div class="chat-quick">
+    <button onclick="useChatQuestion('ऑर्डर से जुड़ी समस्या')">🛒 ऑर्डर की समस्या</button>
+    <button onclick="useChatQuestion('भुगतान की जानकारी')">💳 भुगतान</button>
+    <button onclick="useChatQuestion('डिलीवरी की जानकारी')">📦 डिलीवरी</button>
+    <button onclick="useChatQuestion('सामान / स्टॉक की जानकारी')">🏷️ सामान / स्टॉक</button>
+    <button onclick="useChatQuestion('अन्य सहायता चाहिए')">⚙️ अन्य सहायता</button>
+  </div>
+  <form class="chat-compose" onsubmit="sendShopChat(event)">
+    <input id="shopChatInput" type="text" maxlength="1000" placeholder="अपना प्रश्न यहाँ लिखें..." autocomplete="off">
+    <button type="submit" aria-label="Send message">➤</button>
+  </form>
 </div>
 
-<!-- WEBSITE FOOTER -->
-<footer id="websiteFooter">
-    <h2>Agrawal Nikhil Shop</h2>
-    <p>आपकी अपनी ऑनलाइन किराना दुकान</p>
 
-    <p>📞 Call:
-        <a href="tel:+917417492110">7417492110</a>
-    </p>
+  </main>
+  <aside class="admin-side-column" aria-label="Admin Login">
+    <section id="adminLogin" class="admin-login-card" style="display:none;">
+      <button class="admin-close" type="button" aria-label="Admin login panel बंद करें" onclick="closeAdminLogin()">×</button>
+      <div class="admin-store-logo">🏪</div>
+      <h2>Agrawal Nikhil Store</h2>
+      <h3>Nikhil Login</h3>
+      <p class="admin-subtitle">(स्टोर मैनेजमेंट पैनल)</p>
+      <label for="adminEmail">Admin Username / Email</label>
+      <input type="email" id="adminEmail" placeholder="Admin Email" autocomplete="username">
+      <label for="adminPassword">Password</label>
+      <div class="admin-password-wrap">
+        <input type="password" id="adminPassword" placeholder="Admin Password" autocomplete="current-password">
+        <button type="button" id="toggleAdminPassword" aria-label="पासवर्ड दिखाएँ">👁</button>
+      </div>
+      <div class="admin-login-options">
+        <label><input type="checkbox" id="adminRemember"> मुझे याद रखें</label>
+        <a href="#adminLogin" onclick="alert('पासवर्ड रीसेट के लिए Admin से संपर्क करें।');return false;">पासवर्ड भूल गए?</a>
+      </div>
+      <button class="admin-submit" type="button" onclick="adminLogin()">🔐 Login to Admin</button>
+      <p id="adminMessage" class="admin-message"></p>
+      <h3 class="admin-tools-heading">एडमिन सुविधाएँ</h3>
+      <div class="admin-tools-grid">
+        <a href="#adminPanel" onclick="document.getElementById('adminEmail').focus()">🛒<b>ऑर्डर मैनेज</b><small>नए / पुराने ऑर्डर</small></a>
+        <a href="#adminPanel" onclick="document.getElementById('adminEmail').focus()">📦<b>प्रोडक्ट मैनेज</b><small>सामान जोड़ें / बदलें</small></a>
+        <a href="#adminPanel" onclick="document.getElementById('adminEmail').focus()">🗃️<b>स्टॉक मैनेज</b><small>स्टॉक और उपलब्धता</small></a>
+        <a href="#adminPanel" onclick="document.getElementById('adminEmail').focus()">📊<b>रिपोर्ट</b><small>बिक्री और कमाई</small></a>
+        <a href="#adminPanel" onclick="document.getElementById('adminEmail').focus()">₹<b>पेमेंट मैनेज</b><small>भुगतान जाँच</small></a>
+        <a href="#adminSupportInbox" onclick="document.getElementById('adminEmail').focus()">💬<b>ग्राहक चैट</b><small>ग्राहकों को जवाब</small></a>
+      </div>
+      <p class="admin-secure-note">🔒 केवल अधिकृत Admin ही लॉगिन कर सकता है।</p>
+    </section>
+  </aside>
+</div>
 
-    <p>📍 Najibabad, Uttar Pradesh</p>
+<footer id="contact">
+    <h3>Agrawal Nikhil Shop</h3>
+    <p>Najibabad, Uttar Pradesh</p>
+    <p>आपकी अपनी ऑनलाइन शॉप</p>
+    <p>📞 Calling:
+<a href="tel:+917417492110">7417492110</a>
+</p>
 
-    <p>
-        © 2026 Agrawal Nikhil Shop. All Rights Reserved.
-    </p>
+<p>🟢 WhatsApp:
+<a href="https://wa.me/917017492110" target="_blank">
+7017492110
+</a>
+</p>
+    <button onclick="document.getElementById('adminLogin').style.display='block'">
+  Admin Login
+    </button>
 </footer>
 
-<!-- JAVASCRIPT START -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+ <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
-    // ===============================
-// SHOP WEBSITE JAVASCRIPT
-// ===============================
+const firebaseConfig = {
+  apiKey: "AIzaSyAzvzxZx7ku5XDWbGcPe9GxQJ1DtUw8M5s",
+  authDomain: "agrawal-nikhil-shop.firebaseapp.com",
+  projectId: "agrawal-nikhil-shop",
+  storageBucket: "agrawal-nikhil-shop.firebasestorage.app",
+  messagingSenderId: "489876367625",
+  appId: "1:489876367625:web:9f5fc760cce44254a08bd8",
+  measurementId: "G-K5EMZ54K0R"
+};
 
-let cartItems = [];
-let walletBalance = 0;
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+ const auth = firebase.auth();
+</script>
+    
+<script>
+
+/* PRODUCT DATA */
+
+const products = {
+
+    "किराना": {
+        "आटा": {
+            "आशीर्वाद": [
+                ["आशीर्वाद आटा 1kg",60,"🌾"],
+                ["आशीर्वाद आटा 5kg",290,"🌾"],
+                ["आशीर्वाद आटा 10kg",580,"🌾"]
+            ],
+            "अन्य आटा": [
+                ["गेहूं आटा 1kg",40,"🌾"],
+                ["गेहूं आटा 5kg",190,"🌾"]
+            ]
+        },
+
+        "चावल": [
+            ["बासमती चावल 1kg",100,"🍚"],
+            ["साधारण चावल 1kg",50,"🍚"],
+            ["चावल 5kg",240,"🍚"]
+        ],
+
+        "दाल": [
+            ["अरहर दाल 1kg",130,"🫘"],
+            ["मूंग दाल 1kg",110,"🫘"],
+            ["मसूर दाल 1kg",90,"🫘"]
+        ],
+
+        "चीनी": [
+            ["चीनी 1kg",65,"🍚"],
+            ["चीनी 5kg",215,"🍚"]
+        ],
+
+        "नमक": [
+            ["टाटा नमक 1kg",30,"🧂"],
+            ["साधारण नमक 1kg",10,"🧂"]
+        ],
+
+        "तेल": [
+            ["रिफाइंड तेल 1L",170,"🛢️"],
+            ["सरसों तेल 1L",180,"🛢️"]
+        ],
+
+        "चाय पत्ती": [
+            ["चाय पत्ती 250g",130,"🍵"],
+            ["चाय पत्ती 500g",600,"🍵"]
+        ],
+
+        "मसाले": [
+            ["हल्दी पाउडर",35,"🌶️"],
+            ["लाल मिर्च",40,"🌶️"],
+            ["धनिया पाउडर",35,"🌶️"]
+        ]
+    },
+
+    "नमकीन": [
+        ["आलू भुजिया",50,"🍿"],
+        ["मिक्स नमकीन",50,"🍿"],
+        ["मूंग दाल नमकीन",45,"🍿"],
+        ["सेव नमकीन",40,"🍿"]
+    ],
+
+    "कोल्ड ड्रिंक": [
+        ["कोका कोला",40,"🥤"],
+        ["पेप्सी",40,"🥤"],
+        ["थम्स अप",40,"🥤"],
+        ["स्प्राइट",40,"🥤"]
+    ],
+
+    "मिठाई": [
+        ["रसगुल्ला",120,"🍬"],
+        ["गुलाब जामुन",120,"🍮"],
+        ["लड्डू",180,"🍡"]
+    ],
+
+    "पर्सनल केयर": [
+        ["साबुन",35,"🧼"],
+        ["शैम्पू",90,"🧴"],
+        ["टूथपेस्ट",60,"🪥"],
+        ["हेयर ऑयल",80,"🧴"]
+    ],
+
+    "घर का सामान": [
+        ["बाल्टी",120,"🪣"],
+        ["मग",30,"🥛"],
+        ["झाड़ू",60,"🧹"],
+        ["प्लेट",40,"🍽️"]
+    ],
+
+    "फर्नीचर": [
+        ["कुर्सी",450,"🪑"],
+        ["टेबल",900,"🪑"],
+        ["स्टूल",250,"🪑"]
+    ],  
+    
+    "Keypad Mobile": {
+        "Jio Phone": [
+            ["Jio Bharat Phone",1499,"📱"]
+        ],
+        "Nokia": [
+            ["Nokia Keypad Mobile",1599,"📱"]
+        ],
+        "Samsung": [
+            ["Samsung Keypad Mobile",1899,"📱"]
+        ],
+        "Itel": [
+            ["Itel Keypad Mobile",999,"📱"]
+        ]
+    },
+
+    "Mobile Accessories": [
+        ["Mobile Charger",199,"🔌"],
+        ["Mobile Battery",299,"🔋"],
+        ["Earphones",149,"🎧"],
+        ["USB Cable",99,"🔌"],
+        ["Mobile Cover",99,"📱"],
+        ["Tempered Glass",79,"📱"]
+    ]
+};
+/* CART DATA */
+    let cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+let wallet = 0;
+
+function saveCart() {
+    localStorage.setItem("cartItems", JSON.stringify(cartItems));
+}
+
 let currentCategory = "";
+let currentSubCategory = "";
+let selectedBranch = "";
 
-// ===============================
-// CATEGORY SYSTEM
-// ===============================
+function selectBranch(branch) {
+    selectedBranch = branch;
 
-function showCategory(category) {
-    currentCategory = category;
+    document.getElementById("selectedBranch").innerText =
+        "आपकी चुनी हुई दुकान: " + branch;
 
-    const categoryProducts = document.getElementById("categoryProducts");
+    document.getElementById("branchSelection").style.display = "none";
+}
+/* PRODUCT CARD */
+let productPriceOverrides = {};
+function productCard(item) {
+    let name = item[0];
+    let price = productPriceOverrides[name] ?? item[1];
+    let icon = item[2] || "🛒";
 
-    if (!categoryProducts) return;
+    return `
+        <div class="product" style="
+            background:white;
+            border:1px solid #e5e5e5;
+            border-radius:15px;
+            padding:15px;
+            text-align:center;
+            box-shadow:0 3px 10px rgba(0,0,0,0.08);
+            margin:5px;
+        ">
+            <div style="
+                font-size:55px;
+                background:#f5f8ff;
+                border-radius:12px;
+                padding:15px;
+                margin-bottom:10px;
+            ">${icon}</div>
 
-    categoryProducts.style.display = "block";
-    categoryProducts.innerHTML = `
-        <h3>${category} के सामान</h3>
-        <div class="product-grid" id="categoryProductList"></div>
+            <h3 style="font-size:16px;margin:8px 0;">
+                ${name}
+            </h3>
+
+            <div style="
+                color:#087b36;
+                font-size:20px;
+                font-weight:bold;
+                margin:10px;
+            ">₹${price}</div>
+
+            <button class="add-btn"
+                style="width:100%;padding:10px;border-radius:8px;"
+                onclick="addCart('${name.replace(/'/g,"\\'")}',${price})">
+                🛒 Add to Cart
+            </button>
+        </div>
     `;
+}
+    /* SHOW ALL PRODUCTS */
 
-    const productList = document.getElementById("categoryProductList");
+function loadAllProducts() {
 
-    const products = document.querySelectorAll("#products .product");
+    let html = "";
 
-    products.forEach(product => {
-        const productCategory = product.dataset.category;
+    Object.values(products).forEach(category => {
 
-        if (productCategory === category) {
-            productList.appendChild(product.cloneNode(true));
+        if (Array.isArray(category)) {
+            category.forEach(item => {
+                html += productCard(item);
+            });
+        } else {
+            Object.values(category).forEach(subCategory => {
+
+                if (Array.isArray(subCategory)) {
+                    subCategory.forEach(item => {
+                        html += productCard(item);
+                    });
+                } else {
+                    Object.values(subCategory).forEach(brand => {
+                        brand.forEach(item => {
+                            html += productCard(item);
+                        });
+                    });
+                }
+
+            });
         }
-    });
 
-    categoryProducts.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
     });
+    document.getElementById("allProducts").innerHTML = html;
 }
 
-// ===============================
-// PRODUCT SEARCH
-// ===============================
+/* SHOW CATEGORY */
 
-function searchProducts() {
-    const searchInput = document.getElementById("searchInput");
+function showCategory(category, button) {
 
-    if (!searchInput) return;
+    currentCategory = category;
+    currentSubCategory = "";
+let data = products[category];
+    document.getElementById("categoryProducts").style.display = "block";
+    document.getElementById("categoryProducts").scrollIntoView();
 
-    const searchText = searchInput.value.toLowerCase();
-
-    document.querySelectorAll("#products .product").forEach(product => {
-        const productText = product.innerText.toLowerCase();
-
-        product.style.display =
-            productText.includes(searchText) ? "" : "none";
+    document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.classList.remove("active");
     });
-}
 
-// ===============================
-// ADD TO CART
-// ===============================
-
-function addCart(name, price) {
-    const quantity = Number(prompt(
-        name + " की कितनी मात्रा चाहिए?",
-        "1"
-    ));
-
-    if (!Number.isFinite(quantity) || quantity <= 0) {
-        alert("सही मात्रा डालें।");
-        return;
+    if (button) {
+        button.classList.add("active");
     }
 
-    const existingItem = cartItems.find(
-        item => item.name === name
-    );
+    document.getElementById("categoryTitle").innerText = category;
 
-    if (existingItem) {
-        existingItem.quantity += quantity;
+    console.log("Category Data:", data);
+    let html = "";
+
+    if (!data) {
+        html = "<p>इस कैटेगरी में अभी सामान उपलब्ध नहीं है।</p>";
+    }
+    else if (Array.isArray(data)) {
+        data.forEach(item => {
+            html += productCard(item);
+        });
+    }
+    else {
+        Object.keys(data).forEach(sub => {
+
+            html += `
+                <button class="category-btn"
+                style="margin:5px"
+                onclick="showSubCategory('${sub.replace(/'/g,"\\'")}')">
+                    ${sub}
+                </button>
+            `;
+
+        });
+    }
+
+    document.getElementById("categoryProductGrid").innerHTML = html;
+}
+
+/* SHOW SUB CATEGORY */
+
+function showSubCategory(subCategory) {
+
+    currentSubCategory = subCategory;
+
+    let data = products[currentCategory][subCategory];
+
+    document.getElementById("categoryTitle").innerText =
+        currentCategory + " → " + subCategory;
+
+    let html = "";
+
+    if (Array.isArray(data)) {
+
+        data.forEach(item => {
+            html += productCard(item);
+        });
+
+    } else {
+
+        Object.keys(data).forEach(brand => {
+
+            html += `
+                <button class="category-btn"
+                style="margin:5px"
+                onclick="showBrand('${brand.replace(/'/g,"\\'")}')">
+                    ${brand}
+                </button>
+            `;
+
+        });
+
+    }
+
+    document.getElementById("categoryProductGrid").innerHTML = html;
+}
+
+/* SHOW BRAND */
+
+function showBrand(brand) {
+
+    let data = products[currentCategory][currentSubCategory][brand];
+
+    document.getElementById("categoryTitle").innerText =
+        currentCategory + " → " + currentSubCategory + " → " + brand;
+
+    let html = "";
+
+    data.forEach(item => {
+        html += productCard(item);
+    });
+
+    document.getElementById("categoryProductGrid").innerHTML = html;
+}
+
+/* BACK CATEGORY */
+
+function backCategory() {
+
+    if (currentSubCategory) {
+        currentSubCategory = "";
+
+        document.getElementById("categoryTitle").innerText = currentCategory;
+
+        let data = products[currentCategory];
+        let html = "";
+
+        Object.keys(data).forEach(sub => {
+            html += `
+                <button class="category-btn"
+                style="margin:5px"
+                onclick="showSubCategory('${sub.replace(/'/g,"\\'")}')">
+                    ${sub}
+                </button>
+            `;
+        });
+
+        document.getElementById("categoryProductGrid").innerHTML = html;
+
+    } else {
+
+        document.getElementById("categoryProducts").style.display = "none";
+
+        document.querySelectorAll(".category-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        document.getElementById("categories").scrollIntoView();
+    }
+}
+
+/* ADD TO CART */
+
+function addCart(name, price) {
+
+    let existing = cartItems.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty++;
     } else {
         cartItems.push({
             name: name,
-            price: Number(price),
-            quantity: quantity
+            price: price,
+            qty: 1
         });
     }
-
+   saveCart();
     updateCartCount();
-    showCart();
 
-    alert(name + " कार्ट में जुड़ गया।");
+    alert(name + " Cart में Add हो गया।");
 }
 
-// ===============================
-// CART COUNT
-// ===============================
+/* CART COUNT */
 
 function updateCartCount() {
-    const cartCount = document.getElementById("cartCount");
 
-    if (!cartCount) return;
+    let count = cartItems.reduce((total, item) => {
+        return total + item.qty;
+    }, 0);
 
-    const totalQuantity = cartItems.reduce(
-        (total, item) => total + item.quantity,
-        0
-    );
-
-    cartCount.innerText = totalQuantity;
+    document.getElementById("cartCount").innerText = count;
 }
-
-// ===============================
-// SHOW CART
-// ===============================
+/* SHOW CART */
 
 function showCart() {
-    const cartBox = document.getElementById("cartBox");
 
-    if (!cartBox) return;
+    document.getElementById("cartDisplay").style.display = "block";
 
-    cartBox.style.display = "block";
-
-    let total = 0;
-
-    let html = "<h2>🛒 आपका कार्ट</h2>";
+    let html = "";
 
     if (cartItems.length === 0) {
-        html += "<p>आपका कार्ट खाली है।</p>";
+
+        html = "<p>आपका Cart खाली है।</p>";
+
+    } else {
+
+        cartItems.forEach((item, index) => {
+
+            html += `
+                <div class="cart-item">
+
+                    <strong>${item.name}</strong>
+
+                    <p>₹${item.price} × ${item.qty}
+                    = ₹${item.price * item.qty}</p>
+
+                    <div class="cart-controls">
+
+                        <button class="qty-btn"
+                        onclick="changeQty(${index},-1)">−</button>
+
+                        <span>${item.qty}</span>
+
+                        <button class="qty-btn"
+                        onclick="changeQty(${index},1)">+</button>
+
+                        <button class="remove-btn"
+                        onclick="removeCartItem(${index})">
+                            Remove
+                        </button>
+
+                    </div>
+                </div>
+            `;
+
+        });
+
     }
+document.getElementById("cartItems").innerHTML = html;
 
-    cartItems.forEach((item, index) => {
-        const itemTotal = item.price * item.quantity;
+    let total = cartItems.reduce((sum,item) => {
+        return sum + item.price * item.qty;
+    }, 0);
 
-        total += itemTotal;
-
-        html += `
-            <div class="cart-item">
-                <p>
-                    <strong>${item.name}</strong><br>
-                    कीमत: ₹${item.price}<br>
-                    मात्रा: ${item.quantity}<br>
-                    कुल: ₹${itemTotal}
-                </p>
-
-                <button onclick="removeCartItem(${index})">
-                    Remove
-                </button>
-            </div>
-        `;
-    });
-
-    html += `
-        <h3>कुल राशि: ₹${total}</h3>
-        <button onclick="checkoutCart()">
-            Checkout करें
-        </button>
-    `;
-
-    cartBox.innerHTML = html;
+    document.getElementById("cartTotal").innerText = total;
 }
 
-// ===============================
-// REMOVE CART ITEM
-// ===============================
+/* CHANGE QUANTITY */
+
+    
+function changeQty(index, change) {
+
+    if (!cartItems[index]) return;
+
+    cartItems[index].qty += change;
+
+    if (cartItems[index].qty <= 0) {
+        cartItems.splice(index, 1);
+    }
+       saveCart();
+     updateCartCount();
+       showCart();
+}
+
+/* REMOVE CART ITEM */
 
 function removeCartItem(index) {
+
     if (index < 0 || index >= cartItems.length) return;
 
     cartItems.splice(index, 1);
-
+    
+    saveCart();
     updateCartCount();
     showCart();
 }
-    // ===============================
-// CHECKOUT SYSTEM
-// ===============================
 
-function checkoutCart() {
-    if (cartItems.length === 0) {
-        alert("आपका कार्ट खाली है।");
+/* CLOSE CART */
+
+function closeCart() {
+    document.getElementById("cartDisplay").style.display = "none";
+}
+
+/* CHECKOUT */
+
+
+ async function checkoutCart() {
+
+  if (cartItems.length === 0) {
+    alert("पहले Cart में सामान Add करें");
+    return;
+  }
+
+  let customerName = prompt("Customer का नाम डालें:");
+  if (!customerName || !customerName.trim()) return;
+
+  let mobile = prompt("10 अंकों का Mobile Number डालें:");
+
+  if (!/^[0-9]{10}$/.test(mobile || "")) {
+    alert("सही Mobile Number डालें");
+    return;
+  }
+    
+  let address = prompt("Delivery Address डालें। Pickup के लिए खाली छोड़ें:");
+  if (address === null) return;
+
+  let subtotal = cartItems.reduce((sum, item) => {
+    return sum + item.price * item.qty;
+  }, 0);
+
+  let deliveryCharge = address.trim() ? 10 : 0;
+  let finalTotal = subtotal + deliveryCharge;
+
+  let orderItems = cartItems.map(item => ({
+    name: item.name,
+    price: Number(item.price),
+    qty: Number(item.qty)
+  }));
+
+  let orderData = {
+    branch: selectedBranch,
+    paymentStatus: "pending",
+    customerName: customerName.trim(),
+    customerUid: auth.currentUser ? auth.currentUser.uid : "guest",
+    mobile: mobile,
+    address: address.trim(),
+    items: orderItems,
+    subtotal: subtotal,
+    deliveryCharge: deliveryCharge,
+    total: finalTotal,
+    status: "new",
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+};
+
+  try {
+    const orderRef = await db.collection("orders").add(orderData);
+localStorage.setItem("lastOrderId", orderRef.id);
+await db.collection("orderTracking").doc(orderRef.id).set({
+    status: "new"
+});
+    document.getElementById("payAmount").value = finalTotal;
+
+    let message =
+      "Agrawal Nikhil Shop Order\n" +
+      "Name: " + customerName + "\n" +
+      "Mobile: " + mobile + "\n" +
+      "Address: " + (address.trim() || "Store Pickup") + "\n" +
+      "Total: ₹" + finalTotal;
+
+    localStorage.setItem("lastOrder", message);
+
+    closeCart();
+
+const orderId = orderRef.id;
+
+// Tracking बॉक्स में Order ID अपने-आप भरें
+document.getElementById("trackOrderId").value = orderId;
+
+// Order ID कॉपी करें
+try {
+    await navigator.clipboard.writeText(orderId);
+
+    alert(
+        "आपका Order सफलतापूर्वक सेव हो गया!\n" +
+        "Order ID कॉपी हो गई है:\n" +
+        orderId +
+        "\nकुल रकम ₹" + finalTotal
+    );
+
+} catch (error) {
+    alert(
+        "Order बन गया है, लेकिन Order ID कॉपी नहीं हुई।\n" +
+        "Order ID: " + orderId
+    );
+}
+
+document.getElementById("payment").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+});
+  } catch (error) {
+    console.error("Order Error:", error);
+    alert("Firebase Error: " + error.code + " - " + error.message);
+  }
+        }
+    /* UPI PAYMENT */
+
+async function payUPI() {
+    const amount = Number(
+        document.getElementById("payAmount").value
+    );
+
+    const result = document.getElementById("paymentResult");
+
+    if (!amount || amount <= 0) {
+        alert("कृपया सही भुगतान राशि भरें।");
         return;
     }
 
-    const customerName = prompt("अपना नाम लिखें:");
-    if (!customerName || !customerName.trim()) return;
+    result.textContent = "भुगतान की तैयारी हो रही है...";
 
-    const mobile = prompt("अपना 10 अंकों का मोबाइल नंबर लिखें:");
+    try {
+        // Razorpay Checkout script load
+        if (!window.Razorpay) {
+            await new Promise((resolve, reject) => {
+                const script = document.createElement("script");
+                script.src = "https://checkout.razorpay.com/v1/checkout.js";
+                script.onload = resolve;
+                script.onerror = () => reject(
+                    new Error("Razorpay Checkout लोड नहीं हुआ।")
+                );
+                document.body.appendChild(script);
+            });
+        }
 
-    if (!/^[6-9]\d{9}$/.test(mobile || "")) {
-        alert("सही मोबाइल नंबर लिखें।");
-        return;
-    }
+        // Backend से नया order बनाना
+        const orderResponse = await fetch(
+            "https://agrawal-nikhil-shop-2.onrender.com/create-order",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    amount: Math.round(amount * 100)
+                })
+            }
+        );
+const orderData = await orderResponse.json();
 
-    const address = prompt(
-        "डिलीवरी का पता लिखें। दुकान से लेना हो तो खाली छोड़ दें:"
-    );
+        if (!orderResponse.ok) {
+            throw new Error(orderData.error || "Order नहीं बना।");
+        }
 
-    const subtotal = cartItems.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
-    );
+        // Razorpay payment window
+        const options = {
+            key: orderData.key_id,
+            amount: orderData.amount,
+            currency: orderData.currency,
+            name: "Agrawal Nikhil Shop",
+            description: "Shopping Payment",
+            order_id: orderData.id,
 
-    const deliveryCharge = address && address.trim() ? 10 : 0;
-    const grandTotal = subtotal + deliveryCharge;
+            handler: async function (response) {
+                result.textContent = "भुगतान सत्यापित हो रहा है...";
 
-    const orderId = "ANS" + Date.now();
+                try {
+                    const verifyResponse = await fetch(
+                        "https://agrawal-nikhil-shop-2.onrender.com/verify-payment",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                razorpay_order_id:
+                                    response.razorpay_order_id,
+                                razorpay_payment_id:
+                                    response.razorpay_payment_id,
+                                razorpay_signature:
+                                    response.razorpay_signature
+                            })
+                        }
+                    );
+const verifyData = await verifyResponse.json();
 
-    const orderDetails = {
-        orderId,
-        customerName: customerName.trim(),
-        mobile,
-        address: address ? address.trim() : "दुकान से Pickup",
-        items: [...cartItems],
-        subtotal,
-        deliveryCharge,
-        total: grandTotal,
-        status: "Pending",
-        createdAt: new Date().toLocaleString()
-    };
+                    if (!verifyResponse.ok || !verifyData.verified) {
+                        throw new Error(
+                            verifyData.error || "भुगतान सत्यापित नहीं हुआ।"
+                        );
+                    }
+                  
+// Payment verify hone ke baad Firestore order update
+const savedOrderId = localStorage.getItem("lastOrderId");
 
-    localStorage.setItem(
-        "lastShopOrder",
-        JSON.stringify(orderDetails)
-    );
+if (savedOrderId) {
+    await db.collection("orders").doc(savedOrderId).update({
+        paymentStatus: "paid"
+    });
+}
+                    
+                    result.textContent =
+                        "भुगतान सफल और सत्यापित हो गया है।";
 
-    const paymentAmount = document.getElementById("paymentAmount");
+                    alert("भुगतान सफल हो गया!");
 
-    if (paymentAmount) {
-        paymentAmount.value = grandTotal;
-    }
+                } catch (error) {
+                    result.textContent =
+                        "भुगतान का सत्यापन नहीं हो सका: " + error.message;
+                }
+            },
 
-    const paymentSection = document.getElementById("paymentSection");
+            modal: {
+                ondismiss: function () {
+                    result.textContent = "भुगतान विंडो बंद कर दी गई।";
+                }
+            },
 
-    if (paymentSection) {
-        paymentSection.style.display = "block";
-        paymentSection.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
+            theme: {
+                color: "#003366"
+            }
+        };
+
+        const razorpay = new Razorpay(options);
+
+        razorpay.on("payment.failed", function (response) {
+            result.textContent =
+                "भुगतान असफल: " +
+                response.error.description;
         });
-    }
 
-    alert(
-        "Order ID: " + orderId +
-        "\nकुल राशि: ₹" + grandTotal +
-        "\nअब भुगतान करें।"
-    );
+        razorpay.open();
+
+    } catch (error) {
+        result.textContent = "त्रुटि: " + error.message;
+    }
 }
 
-// ===============================
-// PAYMENT SYSTEM - UPI
-// ===============================
+/* QR CODE DEMO */
 
-function payUPI() {
-    const paymentAmount = document.getElementById("paymentAmount");
+function showPaymentQR() {
 
-    if (!paymentAmount) return;
+    let amount = Number(document.getElementById("payAmount").value);
 
-    const amount = Number(paymentAmount.value);
-
-    if (!Number.isFinite(amount) || amount <= 0) {
-        alert("सही भुगतान राशि डालें।");
+    if (!amount || amount <= 0) {
+        alert("पहले Checkout करें।");
         return;
-    }
-
-    const upiId = "YOUR_UPI_ID";
-    const shopName = "Agrawal Nikhil Shop";
-
-    const upiURL =
-        "upi://pay?pa=" + encodeURIComponent(upiId) +
-        "&pn=" + encodeURIComponent(shopName) +
-        "&am=" + amount.toFixed(2) +
-        "&cu=INR";
-
-    window.location.href = upiURL;
+                }
+    document.getElementById("paymentResult").innerHTML = `
+        <h3>भुगतान राशि ₹${amount}</h3>
+        <p>नीचे दुकान का QR कोड स्कैन करें।</p>
+        <img src="bharatpe-qr.jpg"
+        alt="BharatPe QR Code"
+        style="width:220px;max-width:100%;display:block;margin:15px auto;">
+        <p>QR स्कैन करने के बाद ₹${amount} दर्ज करके भुगतान करें।</p>
+        <p style="color:red;">यह स्थिर QR है। इसमें राशि अपने आप नहीं भरेगी और भुगतान की पुष्टि अपने आप नहीं होगी।</p>
+    `;
 }
 
-// ===============================
-// PAYMENT NOTE
-// ===============================
+/* ORDER TRACKING */
 
-function confirmPaymentDemo() {
-    alert(
-        "यह केवल Demo Payment है। " +
-        "वास्तविक भुगतान की पुष्टि बैंक या Payment Gateway से करनी होगी।"
-    );
-}
-    // ===============================
-// WALLET SYSTEM
-// ===============================
-
-function addMoney() {
-    const amount = Number(prompt("Wallet में कितने रुपये जोड़ने हैं?"));
-
-    if (!Number.isFinite(amount) || amount <= 0) {
-        alert("सही राशि डालें।");
-        return;
-    }
-
-    walletBalance += amount;
-
-    updateWallet();
-
-    alert("Demo Wallet में ₹" + amount + " जोड़ दिए गए।");
-}
-
-function updateWallet() {
-    const walletAmount = document.getElementById("walletBalance");
-
-    if (walletAmount) {
-        walletAmount.innerText = walletBalance;
-    }
-}
-
-function demoUPI(amount) {
-    amount = Number(amount);
-
-    if (!Number.isFinite(amount) || amount <= 0) {
-        alert("सही राशि डालें।");
-        return;
-    }
-
-    alert(
-        "Demo UPI Payment\n" +
-        "राशि: ₹" + amount +
-        "\nयह वास्तविक भुगतान नहीं है।"
-    );
-}
-
-// ===============================
-// ORDER TRACKING
-// ===============================
-
-function trackOrder() {
-    const input = document.getElementById("trackOrderId");
+async function trackOrder() {
+    const orderId = document.getElementById("trackOrderId").value.trim();
     const result = document.getElementById("trackingResult");
-
-    if (!input || !result) return;
-
-    const orderId = input.value.trim();
 
     if (!orderId) {
         result.innerText = "कृपया Order ID डालें।";
         return;
     }
 
-    const savedOrder = JSON.parse(
-        localStorage.getItem("lastShopOrder") || "null"
-    );
+    result.innerText = "Order की स्थिति देखी जा रही है...";
 
-    if (savedOrder && savedOrder.orderId === orderId) {
-        result.innerHTML = `
-            <h3>ऑर्डर मिल गया</h3>
-            <p>Order ID: ${savedOrder.orderId}</p>
-            <p>नाम: ${savedOrder.customerName}</p>
-            <p>कुल राशि: ₹${savedOrder.total}</p>
-            <p>स्थिति: ${savedOrder.status}</p>
-        `;
-    } else {
-        result.innerText = "यह Order ID इस ब्राउज़र में नहीं मिली।";
-    }
-}
+    try {
+        const doc = await db.collection("orderTracking").doc(orderId).get();
 
-// ===============================
-// CUSTOMER CHAT
-// ===============================
-
-function toggleChat() {
-    const chatBox = document.getElementById("customerChatBox");
-
-    if (!chatBox) return;
-
-    chatBox.style.display =
-        chatBox.style.display === "block" ? "none" : "block";
-}
-
-function sendCustomerMessage() {
-    const input = document.getElementById("customerChatInput");
-    const messages = document.getElementById("customerChatMessages");
-
-    if (!input || !messages) return;
-
-    const message = input.value.trim();
-
-    if (!message) {
-        alert("पहले संदेश लिखें।");
-        return;
-    }
-
-    const messageElement = document.createElement("p");
-    messageElement.innerText = "आप: " + message;
-
-    messages.appendChild(messageElement);
-
-    input.value = "";
-
-    messages.scrollTop = messages.scrollHeight;
-}
-
-function sendAdminReply() {
-    const input = document.getElementById("adminChatInput");
-
-    if (!input || !input.value.trim()) return;
-
-    alert("Demo Reply: " + input.value.trim());
-
-    input.value = "";
-}
-    // ===============================
-// CUSTOMER LOGIN / SIGNUP
-// ===============================
-
-function loginCustomer() {
-    const mobile = document.getElementById("customerMobile");
-    const password = document.getElementById("customerPassword");
-    const message = document.getElementById("customerAuthMessage");
-
-    if (!mobile || !password || !message) return;
-
-    if (!/^[6-9]\d{9}$/.test(mobile.value.trim())) {
-        message.innerText = "सही मोबाइल नंबर डालें।";
-        return;
-    }
-
-    if (password.value.trim().length < 4) {
-        message.innerText = "पासवर्ड कम से कम 4 अक्षर का होना चाहिए।";
-        return;
-    }
-
-    const customers = JSON.parse(
-        localStorage.getItem("shopCustomers") || "{}"
-    );
-
-    const customer = customers[mobile.value.trim()];
-
-    if (!customer || customer.password !== password.value) {
-        message.innerText = "मोबाइल नंबर या पासवर्ड गलत है।";
-        return;
-    }
-
-    localStorage.setItem(
-        "loggedInCustomer",
-        JSON.stringify(customer)
-    );
-
-    message.innerText = "Login सफल हुआ। स्वागत है " + customer.name;
-}
-
-function signupCustomer() {
-    const name = document.getElementById("customerName");
-    const mobile = document.getElementById("customerMobile");
-    const password = document.getElementById("customerPassword");
-    const message = document.getElementById("customerAuthMessage");
-
-    if (!name || !mobile || !password || !message) return;
-
-    const customerName = name.value.trim();
-    const customerMobile = mobile.value.trim();
-    const customerPassword = password.value.trim();
-
-    if (!customerName) {
-        message.innerText = "अपना नाम डालें।";
-        return;
-    }
-
-    if (!/^[6-9]\d{9}$/.test(customerMobile)) {
-        message.innerText = "सही मोबाइल नंबर डालें।";
-        return;
-    }
-
-    if (customerPassword.length < 4) {
-        message.innerText = "पासवर्ड कम से कम 4 अक्षर का होना चाहिए।";
-        return;
-    }
-
-    const customers = JSON.parse(
-        localStorage.getItem("shopCustomers") || "{}"
-    );
-
-    if (customers[customerMobile]) {
-        message.innerText = "यह मोबाइल नंबर पहले से रजिस्टर है।";
-        return;
-    }
-
-    const customer = {
-        name: customerName,
-        mobile: customerMobile,
-        password: customerPassword
-    };
-
-    customers[customerMobile] = customer;
-
-    localStorage.setItem(
-        "shopCustomers",
-        JSON.stringify(customers)
-    );
-
-    localStorage.setItem(
-        "loggedInCustomer",
-        JSON.stringify(customer)
-    );
-
-    message.innerText = "Signup सफल हुआ।";
-}
-
-// ===============================
-// CUSTOMER LOGOUT
-// ===============================
-
-function logoutCustomer() {
-    localStorage.removeItem("loggedInCustomer");
-
-    const message = document.getElementById("customerAuthMessage");
-
-    if (message) {
-        message.innerText = "आप Logout हो गए हैं।";
-    }
-}
-
-// ===============================
-// FORGOT PASSWORD
-// ===============================
-
-function forgotCustomerPassword() {
-    alert(
-        "पासवर्ड रीसेट करने के लिए दुकान के Admin से संपर्क करें।"
-    );
-}
-    // ===============================
-// ADMIN LOGIN SYSTEM
-// ===============================
-
-const ADMIN_EMAIL = "admin@agrawalshop.com";
-const ADMIN_PASSWORD = "123456";
-
-function loginAdmin() {
-    const email = document.getElementById("adminEmail");
-    const password = document.getElementById("adminPassword");
-    const message = document.getElementById("adminMessage");
-
-    if (!email || !password || !message) return;
-
-    if (
-        email.value.trim() === ADMIN_EMAIL &&
-        password.value === ADMIN_PASSWORD
-    ) {
-        localStorage.setItem("adminLoggedIn", "true");
-
-        message.innerText = "Admin Login सफल हुआ।";
-
-        const adminPanel = document.getElementById("adminPanel");
-
-        if (adminPanel) {
-            adminPanel.style.display = "block";
-            adminPanel.scrollIntoView({
-                behavior: "smooth"
-            });
+        if (!doc.exists) {
+            result.innerText = "Order ID नहीं मिली। कृपया सही ID डालें।";
+            return;
         }
 
-        loadAdminDashboard();
-    } else {
-        message.innerText = "Email या Password गलत है।";
+        const status = doc.data().status;
+
+        const statusLabels = {
+            new: "ऑर्डर सफल हुआ",
+            packing: "पैकिंग में है",
+            out_for_delivery: "आपका सामान दुकान से निकल चुका है और जल्द ही आपके पास पहुँच जाएगा",
+            delivered: "सामान पहुँच गया",
+            cancelled: "ऑर्डर रद्द हो गया"
+        };
+
+        result.innerHTML =
+            "<h3>आपके ऑर्डर की स्थिति</h3>" +
+            "<p>" + (statusLabels[status] || "स्थिति: " + status) + "</p>";
+
+    } catch (error) {
+        console.error("Tracking Error:", error);
+        result.innerText = "Tracking Error: " + error.message;
     }
 }
+    
+/* WALLET DEMO */
 
-// ===============================
-// ADMIN LOGOUT
-// ===============================
+function addMoney() {
 
-function logoutAdmin() {
-    localStorage.removeItem("adminLoggedIn");
+    let amount = Number(document.getElementById("walletAmount").value);
 
-    const adminPanel = document.getElementById("adminPanel");
-
-    if (adminPanel) {
-        adminPanel.style.display = "none";
-    }
-
-    const message = document.getElementById("adminMessage");
-
-    if (message) {
-        message.innerText = "Admin Logout हो गया।";
-    }
-}
-
-// ===============================
-// ADMIN DASHBOARD
-// ===============================
-
-function loadAdminDashboard() {
-    if (localStorage.getItem("adminLoggedIn") !== "true") {
+    if (!amount || amount <= 0) {
+        alert("सही राशि डालें।");
         return;
     }
 
-    const adminPanel = document.getElementById("adminPanel");
+    wallet += amount;
 
-    if (adminPanel) {
-        adminPanel.style.display = "block";
+    document.getElementById("walletBalance").innerText = wallet;
+    document.getElementById("walletAmount").value = "";
+
+    alert("Demo Wallet में पैसे जोड़ दिए गए।");
+}
+
+/* MOBILE RECHARGE DEMO */
+
+function demoRecharge() {
+
+    let mobile = document.getElementById("rechargeMobile").value;
+    let amount = Number(document.getElementById("rechargeAmount").value);
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        alert("सही 10 अंकों का Mobile Number डालें।");
+        return;
     }
 
+    if (!amount || amount <= 0) {
+        alert("सही Recharge Amount डालें।");
+        return;
+    }
+
+    document.getElementById("rechargeResult").innerText =
+        "Demo Recharge: अभी वास्तविक रिचार्ज नहीं हुआ है।";
+}
+    
+/* ELECTRICITY BILL DEMO */
+
+function demoElectricityBill() {
+
+    let consumer = document.getElementById("consumerNumber").value;
+    let amount = Number(document.getElementById("electricityAmount").value);
+
+    if (!consumer.trim()) {
+        alert("Consumer Number डालें।");
+        return;
+    }
+
+    if (!amount || amount <= 0) {
+        alert("सही बिजली बिल राशि डालें।");
+        return;
+    }
+document.getElementById("electricityResult").innerText =
+        "Demo: Consumer Number " + consumer +
+        " का बिजली बिल ₹" + amount +
+        " है। वास्तविक भुगतान नहीं हुआ।";
+}
+    
+
+/* ELECTRICITY BILL DEMO */
+
+/* ADMIN LOGIN */
+
+function closeAdminLogin() {
+  const panel = document.getElementById("adminLogin");
+  if (panel) panel.style.display = "none";
+}
+
+async function adminLogin() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("adminMessage");
+
+  try {
+    const result = await auth.signInWithEmailAndPassword(email, password);
+
+    if (result.user.uid !== "rB13qkVQ8sfTqUmRCcTuxx2STBE2") {
+      await auth.signOut();
+      message.innerText = "आप Admin नहीं हैं!";
+      return;
+    }
+
+   
+    document.getElementById("adminLogin").style.display = "none";
+    document.getElementById("adminPanel").style.display = "block";
+
+    message.innerText = "Login Successful!";
     loadAdminOrders();
-    updateSalesSummary();
-    loadPriceProducts();
-    loadStockProducts();
+    loadAdminSupportChat();
+
+  } catch (error) {
+   message.innerText = error.code + ": " + error.message;
 }
+   }
+    
 
-// ===============================
-// ADMIN ORDERS
-// ===============================
 
+function playOrderSound() {
+    const audio = new Audio(
+        "https://actions.google.com/sounds/v1/alarms/beep_short.ogg"
+    );
+    audio.play().catch(() => {});
+}
+/* LOAD ADMIN ORDERS */
+let adminOrdersUnsubscribe = null;
+    let firstOrdersSnapshot = true;
+let knownOrderIds = new Set();
 function loadAdminOrders() {
-    const adminOrders = document.getElementById("adminOrders");
+    const box = document.getElementById("adminOrders");
 
-    if (!adminOrders) return;
-
-    const order = JSON.parse(
-        localStorage.getItem("lastShopOrder") || "null"
-    );
-
-    if (!order) {
-        adminOrders.innerHTML = "<p>अभी कोई ऑर्डर नहीं है।</p>";
-        return;
+    if (adminOrdersUnsubscribe) {
+        adminOrdersUnsubscribe();
     }
 
-    adminOrders.innerHTML = `
-        <h3>📦 नया ऑर्डर</h3>
-        <p>Order ID: ${order.orderId}</p>
-        <p>ग्राहक: ${order.customerName}</p>
-        <p>मोबाइल: ${order.mobile}</p>
-        <p>कुल राशि: ₹${order.total}</p>
-        <p>स्थिति: ${order.status}</p>
-    `;
-}
+    box.innerHTML = "Orders Loading...";
 
-// ===============================
-// ADMIN DASHBOARD END
-// ===============================
-    // ===============================
-// SALES SUMMARY
-// ===============================
+    adminOrdersUnsubscribe = db.collection("orders")
+        .orderBy("createdAt", "desc")
+        .onSnapshot(snapshot => {
+            const allOrders = snapshot.docs.map(doc => doc.data());
+const today = new Date().toDateString();
 
-function updateSalesSummary() {
-    const order = JSON.parse(
-        localStorage.getItem("lastShopOrder") || "null"
-    );
+const todayOrdersList = allOrders.filter(order => {
+    if (!order.createdAt) return false;
 
-    const totalOrders = document.getElementById("totalOrders");
-    const totalSales = document.getElementById("totalSales");
-    const pendingOrders = document.getElementById("pendingOrders");
-    const todayOrders = document.getElementById("todayOrders");
-    const todaySales = document.getElementById("todaySales");
+    const orderDate = order.createdAt.toDate
+        ? order.createdAt.toDate()
+        : new Date(order.createdAt);
 
-    if (totalOrders) totalOrders.innerText = order ? 1 : 0;
-    if (totalSales) totalSales.innerText = order ? order.total : 0;
-    if (pendingOrders) {
-        pendingOrders.innerText =
-            order && order.status === "Pending" ? 1 : 0;
-    }
+    return orderDate.toDateString() === today;
+});
+const productSales = {};
 
-    const isToday = order &&
-        new Date(order.createdAt).toDateString() ===
-        new Date().toDateString();
+allOrders
+    .filter(order => order.paymentStatus === "paid" && order.status !== "cancelled")
+    .forEach(order => {
+        (order.items || []).forEach(item => {
+            const name = item.name || "Unknown Item";
+            const qty = Number(item.qty || 1);
 
-    if (todayOrders) todayOrders.innerText = isToday ? 1 : 0;
-    if (todaySales) todaySales.innerText =
-        isToday ? order.total : 0;
-
-    const topSelling = document.getElementById("topSellingProducts");
-
-    if (topSelling) {
-        topSelling.innerText = order
-            ? order.items.map(item => item.name).join(", ")
-            : "अभी बिक्री का डेटा नहीं है।";
-    }
-}
-
-// ===============================
-// PRODUCT PRICE UPDATE
-// ===============================
-
-function loadPriceProducts() {
-    const select = document.getElementById("priceProduct");
-
-    if (!select) return;
-
-    select.innerHTML = '<option value="">सामान चुनें</option>';
-
-    document.querySelectorAll("#products .product").forEach(
-        (product, index) => {
-            const name = product.querySelector("h3");
-
-            if (!name) return;
-
-            const option = document.createElement("option");
-            option.value = index;
-            option.textContent = name.innerText;
-
-            select.appendChild(option);
-        }
-    );
-}
-
-function updateProductPrice() {
-    const select = document.getElementById("priceProduct");
-    const amount = document.getElementById("priceAmount");
-    const message = document.getElementById("priceUpdateMessage");
-
-    if (!select || !amount || !message) return;
-
-    const index = Number(select.value);
-    const newPrice = Number(amount.value);
-
-    if (select.value === "" || !Number.isFinite(newPrice) || newPrice <= 0) {
-        message.innerText = "सामान चुनें और सही कीमत डालें।";
-        return;
-    }
-
-    const products = document.querySelectorAll("#products .product");
-    const product = products[index];
-
-    if (!product) {
-        message.innerText = "सामान नहीं मिला।";
-        return;
-    }
-
-    const priceElement = product.querySelector(".price");
-
-    if (!priceElement) {
-        message.innerText = "इस सामान की कीमत नहीं मिली।";
-        return;
-    }
-
-    priceElement.innerText = "₹" + newPrice;
-
-    product.dataset.price = newPrice;
-
-    message.innerText = "कीमत अपडेट हो गई।";
-}
-
-// ===============================
-// PRODUCT PRICE UPDATE END
-// ===============================
-    // ===============================
-// ADD NEW PRODUCT
-// ===============================
-
-function addNewProduct() {
-    const nameInput = document.getElementById("newProductName");
-    const categoryInput = document.getElementById("newProductCategory");
-    const priceInput = document.getElementById("newProductPrice");
-    const iconInput = document.getElementById("newProductIcon");
-    const message = document.getElementById("newProductMessage");
-
-    if (!nameInput || !categoryInput || !priceInput || !message) return;
-
-    const name = nameInput.value.trim();
-    const category = categoryInput.value;
-    const price = Number(priceInput.value);
-    const icon = iconInput ? iconInput.value.trim() : "🛒";
-
-    if (!name || !category || !Number.isFinite(price) || price <= 0) {
-        message.innerText = "सभी जानकारी सही भरें।";
-        return;
-    }
-
-    const productGrid = document.querySelector("#products .product-grid");
-
-    if (!productGrid) {
-        message.innerText = "Product section नहीं मिला।";
-        return;
-    }
-
-    const product = document.createElement("div");
-
-    product.className = "product";
-    product.dataset.category = category;
-    product.dataset.price = price;
-
-    const title = document.createElement("h3");
-    title.innerText = icon + " " + name;
-
-    const priceText = document.createElement("p");
-    priceText.className = "price";
-    priceText.innerText = "₹" + price;
-
-    const addButton = document.createElement("button");
-    addButton.innerText = "Add to Cart";
-    addButton.onclick = function () {
-        addCart(name, price);
-    };
-
-    product.appendChild(title);
-    product.appendChild(priceText);
-    product.appendChild(addButton);
-
-    productGrid.appendChild(product);
-
-    nameInput.value = "";
-    categoryInput.value = "";
-    priceInput.value = "";
-    if (iconInput) iconInput.value = "";
-
-    message.innerText = "नया सामान जोड़ दिया गया।";
-
-    loadPriceProducts();
-    loadStockProducts();
-}
-
-// ===============================
-// STOCK MANAGEMENT
-// ===============================
-
-function loadStockProducts() {
-    const stockList = document.getElementById("stockProductList");
-
-    if (!stockList) return;
-
-    const products = document.querySelectorAll("#products .product");
-
-    stockList.innerHTML = "";
-
-    products.forEach((product, index) => {
-        const name = product.querySelector("h3");
-        const price = product.querySelector(".price");
-
-        const row = document.createElement("div");
-        row.className = "stock-item";
-
-        row.innerHTML = `
-            <strong>${name ? name.innerText : "Product"}</strong>
-            <p>${price ? price.innerText : ""}</p>
-            <input
-                type="number"
-                min="0"
-                value="${product.dataset.stock || 10}"
-                id="stock-${index}"
-            >
-            <button onclick="updateStock(${index})">
-                Update Stock
-            </button>
-        `;
-
-        stockList.appendChild(row);
+            productSales[name] = (productSales[name] || 0) + qty;
+        });
     });
 
-    updateStockSummary();
-}
+const topProducts = Object.entries(productSales)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
 
-// ===============================
-// UPDATE STOCK
-// ===============================
+document.getElementById("topSellingProducts").textContent =
+    topProducts.length
+        ? topProducts.map((item, index) =>
+            `${index + 1}. ${item[0]} — ${item[1]} बिके`
+          ).join("\n")
+        : "अभी कोई सफल बिक्री नहीं हुई है।";
+const todayOrders = todayOrdersList.length;
 
-function updateStock(index) {
-    const product = document.querySelectorAll("#products .product")[index];
-    const input = document.getElementById("stock-" + index);
+const todaySales = todayOrdersList
+    .filter(order => order.paymentStatus === "paid" && order.status !== "cancelled")
+    .reduce((sum, order) => sum + Number(order.total || 0), 0);
 
-    if (!product || !input) return;
+document.getElementById("todayOrders").innerText = todayOrders;
+document.getElementById("todaySales").innerText = todaySales;
+const totalOrders = allOrders.length;
 
-    const stock = Number(input.value);
+const totalSales = allOrders
+    .filter(order => order.paymentStatus === "paid" && order.status !== "cancelled")
+    .reduce((sum, order) => sum + Number(order.total || 0), 0);
 
-    if (!Number.isInteger(stock) || stock < 0) {
-        alert("सही स्टॉक संख्या डालें।");
-        return;
-    }
+const pendingOrders = allOrders.filter(order =>
+    ["new", "packing", "out_for_delivery"].includes(order.status)
+).length;
 
-    product.dataset.stock = stock;
+document.getElementById("totalOrders").innerText = totalOrders;
+document.getElementById("totalSales").innerText = totalSales;
+document.getElementById("pendingOrders").innerText = pendingOrders;
+            
+        if (firstOrdersSnapshot) {
+    snapshot.forEach(doc => knownOrderIds.add(doc.id));
+    firstOrdersSnapshot = false;
+} else {
+    snapshot.docChanges().forEach(change => {
+        if (change.type === "added" && !knownOrderIds.has(change.doc.id)) {
+            knownOrderIds.add(change.doc.id);
 
-    updateStockSummary();
-
-    alert("स्टॉक अपडेट हो गया।");
-}
-
-// ===============================
-// STOCK SUMMARY
-// ===============================
-
-function updateStockSummary() {
-    const products = document.querySelectorAll("#products .product");
-
-    let available = 0;
-    let low = 0;
-    let out = 0;
-
-    products.forEach(product => {
-        const stock = Number(product.dataset.stock || 10);
-
-        if (stock === 0) {
-            out++;
-        } else if (stock <= 5) {
-            low++;
-        } else {
-            available++;
+            playOrderSound();
+alert("🔔 नया ऑर्डर आया है!");
         }
     });
+        }
 
-    const total = document.getElementById("totalStockProducts");
-    const availableElement = document.getElementById("availableStock");
-    const lowElement = document.getElementById("lowStock");
-    const outElement = document.getElementById("outOfStock");
+            if (snapshot.empty) {
+                box.innerHTML = "अभी कोई Order नहीं आया है।";
+                return;
+            }
 
-    if (total) total.innerText = products.length;
-    if (availableElement) availableElement.innerText = available;
-    if (lowElement) lowElement.innerText = low;
-    if (outElement) outElement.innerText = out;
+            box.innerHTML = "";
+
+            snapshot.forEach(doc => {
+                const order = doc.data();
+
+                const items = (order.items || []).map(item =>
+                    String(item.name || "Item") + " x " +
+                    String(item.qty || 1)
+                ).join(", ");
+
+                const card = document.createElement("div");
+                card.style.cssText =
+                    "border:1px solid #ccc;padding:15px;margin:10px;border-radius:10px;";
+
+                const heading = document.createElement("h3");
+                heading.textContent = order.customerName || "Customer";
+
+                const details = document.createElement("p");
+                const orderDate = order.createdAt?.toDate
+    ? order.createdAt.toDate().toLocaleString("en-IN")
+    : "उपलब्ध नहीं";
+
+details.textContent =
+    "Order ID: " + doc.id +
+    " | Date: " + orderDate +
+    " | Mobile: " + order.mobile +
+    " | Branch: " + order.branch +
+    " | Address: " + order.address;
+
+                const paymentDetails = document.createElement("p");
+                paymentDetails.textContent =
+                    "Payment Status: " + (order.paymentStatus || "Pending") +
+                    " | Subtotal: ₹" + (order.subtotal || 0) +
+                    " | Delivery Charge: ₹" + (order.deliveryCharge || 0);
+
+                const productList = document.createElement("p");
+                productList.textContent = items;
+                const total = document.createElement("h3");
+                total.textContent = "Total: ₹" + order.total;
+                total.style.cssText = "font-size:20px;font-weight:bold;color:#15803d;margin:12px 0;";
+                const statusLabel = {
+                    new: "ऑर्डर सफल हुआ",
+                    packing: "पैकिंग में है",
+                    out_for_delivery: "डिलीवरी के लिए निकल गया",
+                    delivered: "सामान पहुँच गया",
+                    cancelled: "ऑर्डर रद्द हुआ"
+                };
+
+                const status = document.createElement("p");
+                status.textContent =
+                    "Status: " + (statusLabel[order.status] || order.status);
+
+                const statusSelect = document.createElement("select");
+
+                [
+                    ["new", "ऑर्डर सफल हुआ"],
+                    ["packing", "पैकिंग में है"],
+                    ["out_for_delivery", "डिलीवरी के लिए निकल गया"],
+                    ["delivered", "सामान पहुँच गया"],
+                    ["cancelled", "ऑर्डर रद्द हुआ"]
+                ].forEach(([value, label]) => {
+                    const option = document.createElement("option");
+                    option.value = value;
+                    option.textContent = label;
+
+                    if (order.status === value) {
+                        option.selected = true;
+                    }
+statusSelect.appendChild(option);
+                });
+
+                const updateButton = document.createElement("button");
+                updateButton.textContent = "Update Status";
+
+                updateButton.onclick = async () => {
+                    try {
+                        await db.collection("orders").doc(doc.id).update({
+                            status: statusSelect.value
+                        });
+
+                        await db.collection("orderTracking").doc(doc.id).set({
+                            status: statusSelect.value
+                        }, { merge: true });
+
+                        alert("Order Status अपडेट हो गया!");
+                    } catch (error) {
+                        alert("Error: " + error.message);
+                    }
+                };
+card.append(
+                    heading,
+                    details,
+                    paymentDetails,
+                    productList,
+                    total,
+                    status,
+                    statusSelect,
+                    updateButton
+                );
+
+                box.appendChild(card);
+            });
+
+        }, error => {
+            box.textContent = "Orders Load Error: " + error.message;
+        });
+                                                      }
+    
+   /* CUSTOMER SIGNUP AND LOGIN */
+
+function showCustomerLogin() {
+    document.getElementById("signupBox").style.display = "none";
+    document.getElementById("customerLoginBox").style.display = "block";
 }
-    // ===============================
-// STOCK SEARCH
-// ===============================
 
-function searchStock() {
-    const searchInput = document.getElementById("stockSearch");
-    const stockList = document.getElementById("stockProductList");
+/* CUSTOMER MOBILE OTP LOGIN */
 
-    if (!searchInput || !stockList) return;
+let confirmationResult = null;
+let recaptchaVerifier = null;
 
-    const searchText = searchInput.value.toLowerCase();
+async function sendCustomerOTP() {
+    const name = document.getElementById("customerName").value.trim();
+    const mobile = document.getElementById("customerMobile").value.trim();
+    const message = document.getElementById("customerAuthMessage");
 
-    stockList.querySelectorAll(".stock-item").forEach(item => {
-        item.style.display =
-            item.innerText.toLowerCase().includes(searchText)
-                ? ""
-                : "none";
-    });
-}
-
-// ===============================
-// ADMIN PANEL OPEN / CLOSE
-// ===============================
-
-function toggleAdminPanel() {
-    const panel = document.getElementById("adminPanel");
-
-    if (!panel) return;
-
-    if (localStorage.getItem("adminLoggedIn") !== "true") {
-        alert("पहले Admin Login करें।");
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        message.innerText = "सही 10 अंकों का मोबाइल नंबर डालें";
         return;
     }
 
-    panel.style.display =
-        panel.style.display === "block" ? "none" : "block";
+    try {
+        if (!recaptchaVerifier) {
+            recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
+                "recaptcha-container",
+                { size: "normal" }
+            );
+            await recaptchaVerifier.render();
+        }
 
-    if (panel.style.display === "block") {
-        loadAdminDashboard();
+        confirmationResult = await auth.signInWithPhoneNumber(
+            "+91" + mobile,
+            recaptchaVerifier);
+        document.getElementById("otpBox").style.display = "block";
+message.innerText = "आपके मोबाइल पर OTP भेज दिया गया है।";
+} catch (error) {
+        message.innerText = "OTP Error: " + error.message;
+
+        if (recaptchaVerifier) {
+            recaptchaVerifier.clear();
+            recaptchaVerifier = null;
+        }
     }
 }
 
-// ===============================
-// CATEGORY BUTTON ACTIVE STYLE
-// ===============================
+async function verifyCustomerOTP() {
+    const code = document.getElementById("customerOTP").value.trim();
+    const name = document.getElementById("customerName").value.trim();
+    const mobile = document.getElementById("customerMobile").value.trim();
+    const message = document.getElementById("customerAuthMessage");
+    const password = document.getElementById("customerPassword").value;
+    if (!confirmationResult || !/^[0-9]{6}$/.test(code)) {
+        message.innerText = "6 अंकों का सही OTP डालें";
+        return;
+    }
 
-document.querySelectorAll(".category-btn").forEach(button => {
-    button.addEventListener("click", function () {
-        document.querySelectorAll(".category-btn").forEach(btn => {
-            btn.classList.remove("active");
+    try {
+        const result = await confirmationResult.confirm(code);
+        const user = result.user;
+       const email = customerLoginEmail(mobile);
+const credential = firebase.auth.EmailAuthProvider.credential(
+  email,
+  password
+);
+await user.linkWithCredential(credential);
+        const customerRef = db.collection("customers").doc(user.uid);
+        const customerDoc = await customerRef.get();
+
+        if (!customerDoc.exists && !name) {
+            message.innerText = "पहली बार अकाउंट बनाने के लिए अपना नाम डालें।";
+            await auth.signOut();
+            return;
+        }
+
+        await customerRef.set({
+            name: customerDoc.exists ? customerDoc.data().name : name,
+            mobile: mobile,
+            phoneNumber: user.phoneNumber
+        }, { merge: true });
+
+        message.innerText = "मोबाइल OTP Verify सफल!";
+
+        document.getElementById("customerAuth").style.display = "none";
+        document.getElementById("otpBox").style.display = "none";
+
+    } catch (error) {
+        message.innerText = "OTP गलत है या समय समाप्त हो गया: " + error.message;
+    }
+}
+
+/* CUSTOMER MOBILE OTP LOGIN END */
+    
+
+/* CUSTOMER SIGNUP AND LOGIN END */ 
+    
+/* CUSTOMER MOBILE PASSWORD SIGNUP */
+
+function customerLoginEmail(mobile) {
+  return mobile + "@agrawalnikhilshop.com";
+}
+
+
+
+async function signupCustomer() {
+    const name = document.getElementById("customerName").value.trim();
+    const mobile = document.getElementById("customerMobile").value.trim();
+    const password = document.getElementById("customerPassword").value;
+    const message = document.getElementById("customerAuthMessage");
+
+    if (!name || !/^[0-9]{10}$/.test(mobile) || password.length < 6) {
+        message.innerText = "नाम, सही 10 अंकों का मोबाइल नंबर और कम से कम 6 अक्षर का Password डालें।";
+        return;
+    }
+
+    try {
+        const email = customerLoginEmail(mobile);
+
+        const result = await auth.createUserWithEmailAndPassword(email, password);
+
+        await db.collection("customers").doc(result.user.uid).set({
+            name: name,
+            mobile: mobile,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
 
-        this.classList.add("active");
-    });
-});
+        localStorage.setItem("customerName", name);
+        localStorage.setItem("customerMobile", mobile);
 
-// ===============================
-// CART OPEN / CLOSE
-// ===============================
-
-function toggleCart() {
-    const cartBox = document.getElementById("cartBox");
-
-    if (!cartBox) return;
-
-    cartBox.style.display =
-        cartBox.style.display === "block" ? "none" : "block";
-
-    if (cartBox.style.display === "block") {
-        showCart();
+        message.innerText = "Customer Account सफलतापूर्वक बन गया!";
+    } catch (error) {
+        message.innerText = "Signup Error: " + error.message;
     }
 }
+    
 
-// ===============================
-// SCROLL TO TOP
-// ===============================
 
-function scrollToTop() {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-}
+/* CUSTOMER MOBILE PASSWORD LOGIN */
 
-// ===============================
-// INITIAL WEBSITE SETUP
-// ===============================
+async function loginCustomer() {
+  const mobile = document.getElementById("customerMobile").value.trim();
+  const password = document.getElementById("customerPassword").value;
+  const message = document.getElementById("customerAuthMessage");
 
-document.addEventListener("DOMContentLoaded", function () {
-    updateCartCount();
-    updateWallet();
+  if (!/^[0-9]{10}$/.test(mobile) || !password) {
+    message.innerText = "सही मोबाइल नंबर और Password भरें।";
+    return;
+  }
 
-    if (localStorage.getItem("adminLoggedIn") === "true") {
-        loadAdminDashboard();
+  try {
+    const email = customerLoginEmail(mobile);
+    const result = await auth.signInWithEmailAndPassword(email, password);
+
+    const customerDoc = await db.collection("customers")
+      .doc(result.user.uid).get();
+
+    if (!customerDoc.exists ||
+        customerDoc.data().mobile !== mobile) {
+      await auth.signOut();
+      message.innerText = "Customer Account नहीं मिला।";
+      return;
     }
 
-    loadPriceProducts();
-    loadStockProducts();
-});
-    // ===============================
-// WEBSITE BUTTONS AND EVENTS
-// ===============================
+    localStorage.setItem("customerName", customerDoc.data().name);
+    localStorage.setItem("customerMobile", mobile);
 
-// Enter key से Customer Chat संदेश भेजें
-const customerChatInput = document.getElementById("customerChatInput");
+    message.innerText = "Login सफल हुआ!";
+    document.getElementById("customerAuth").style.display = "none";
 
-if (customerChatInput) {
-    customerChatInput.addEventListener("keydown", function (event) {
-        if (event.key === "Enter") {
-            sendCustomerMessage();
+  } catch (error) {
+    message.innerText = "Login Error: " + error.message;
+  }
+}
+    
+/* SEARCH */
+
+function searchProducts() {
+
+    let search = document.getElementById("searchInput").value.toLowerCase();
+
+    document.querySelectorAll("#allProducts .product").forEach(card => {
+
+        card.style.display =
+            card.innerText.toLowerCase().includes(search) ? "" : "none";
+
+    });
+
+    document.getElementById("products").scrollIntoView();
+}
+
+/* LOAD PRODUCTS */
+// PRODUCT PRICE MANAGEMENT
+
+function getAllProductNames(data) {
+    let names = [];
+
+    function collect(obj) {
+        if (Array.isArray(obj)) {
+            if (
+                typeof obj[0] === "string" &&
+                typeof obj[1] === "number"
+            ) {
+                names.push(obj[0]);
+            } else {
+                obj.forEach(collect);
+            }
+        } else if (obj && typeof obj === "object") {
+            Object.values(obj).forEach(collect);
         }
+    }
+
+    collect(data);
+    return [...new Set(names)];
+}
+
+function fillPriceProductList() {
+    const select = document.getElementById("priceProduct");
+    select.innerHTML = '<option value="">सामान चुनें</option>';
+
+    getAllProductNames(products).forEach(name => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
     });
 }
 
-// Enter key से Admin Chat जवाब भेजें
-const adminChatInput = document.getElementById("adminChatInput");
+async function updateProductPrice() {
+    const name = document.getElementById("priceProduct").value;
+    const price = Number(document.getElementById("newProductPrice").value);
+    const message = document.getElementById("priceUpdateMessage");
 
-if (adminChatInput) {
-    adminChatInput.addEventListener("keydown", function (event) {
-        if (event.key === "Enter") {
-            sendAdminReply();
-        }
+    if (!name || !Number.isFinite(price) || price <= 0) {
+        message.innerText = "सामान और सही कीमत डालें।";
+        return;
+    }
+try {
+        await db.collection("productPrices")
+            .doc(encodeURIComponent(name))
+            .set({
+                name: name,
+                price: price,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+        productPriceOverrides[name] = price;
+        loadAllProducts();
+
+        message.innerText = "नई कीमत सफलतापूर्वक सेव हो गई!";
+    } catch (error) {
+        message.innerText = "Error: " + error.message;
+    }
+}
+
+async function loadProductPrices() {
+    try {
+        const snapshot = await db.collection("productPrices").get();
+
+        snapshot.forEach(doc => {
+            const data = doc.data();
+            productPriceOverrides[data.name] = Number(data.price);
+        });
+        loadAllProducts();
+    } catch (error) {
+        console.error("Price loading error:", error);
+    }
+
+    
+     fillPriceProductList();
+
+}
+    loadProductPrices();
+loadAllProducts();
+    
+updateCartCount();
+    /* ADD NEW PRODUCT */
+async function addNewProduct() {
+    const name = document.getElementById("newProductName").value.trim();
+    const category = document.getElementById("newProductCategory").value;
+    const price = Number(document.getElementById("newProductPrice").value);
+    const icon = document.getElementById("newProductIcon").value.trim() || "🛒";
+    const message = document.getElementById("newProductMessage");
+
+    if (!name || !category || !Number.isFinite(price) || price <= 0) {
+        message.innerText = "कृपया नाम, श्रेणी और सही कीमत भरें।";
+        return;
+    }
+
+    let target;
+
+    if (products["किराना"] && products["किराना"][category]) {
+        target = products["किराना"][category];
+    } else if (Array.isArray(products[category])) {
+        target = products[category];
+    } else {
+        message.innerText = "कृपया सही सामान श्रेणी चुनें।";
+        return;
+    }
+    let target;
+
+    if (products["किराना"] && products["किराना"][category]) {
+        target = products["किराना"][category];
+    } else if (Array.isArray(products[category])) {
+        target = products[category];
+    } else {
+        message.innerText = "कृपया सही सामान श्रेणी चुनें।";
+        return;
+    }
+
+    try {
+        await db.collection("products").doc(encodeURIComponent(name)).set({
+            name: name,
+            category: category,
+            price: price,
+            icon: icon,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        loadNewProductsFromFirestore();
+
+        message.innerText = "नया सामान सफलतापूर्वक जुड़ गया!";
+        document.getElementById("newProductName").value = "";
+        document.getElementById("newProductPrice").value = "";
+        document.getElementById("newProductIcon").value = "";
+    } catch (error) {
+        message.innerText = "Error: " + error.message;
+    }
+}
+
+/* LOAD NEW PRODUCTS */
+async function loadNewProductsFromFirestore() {
+    try {
+        const snapshot = await db.collection("products").get();
+
+        snapshot.forEach(doc => {
+            const item = doc.data();
+            let target;
+
+            if (products["किराना"] && products["किराना"][item.category]) {
+                target = products["किराना"][item.category];
+            } else if (Array.isArray(products[item.category])) {
+                target = products[item.category];
+            }
+
+            if (target && !target.some(p => p[0] === item.name)) {
+                target.push([item.name, Number(item.price), item.icon || "🛒"]);
+            }
+        });
+
+        loadAllProducts();
+    } catch (error) {
+        console.error("New product loading error:", error);
+    }
+}
+
+loadNewProductsFromFirestore();
+    
+
+    
+/* STOCK MANAGEMENT SYSTEM */
+
+async function loadStock() {
+    const list = document.getElementById("stockProductList");
+    if (!list) return;
+
+    try {
+        const stockSnap = await db.collection("stock").get();
+        const stockData = {};
+
+        stockSnap.forEach(doc => {
+            stockData[doc.id] = doc.data();
+        });
+
+        const names = getAllProductNames(products);
+
+        const newProducts = await db.collection("products").get();
+        newProducts.forEach(doc => {
+            const item = doc.data();
+            if (item.name && !names.includes(item.name)) {
+                names.push(item.name);
+            }
+        });
+
+        let html = "";
+
+        names.forEach(name => {
+            const id = encodeURIComponent(name);
+            const item = stockData[id] || {};
+            const quantity = Number(item.quantity || 0);
+            const unit = item.unit || "पैकेट";
+
+            html += `
+                <div style="padding:12px;margin:10px 0;background:#fff;border:1px solid #ddd;border-radius:10px">
+                    <b>${name}</b>
+                    <p>मौजूदा स्टॉक: ${quantity} ${unit}</p>
+                    <input type="number" min="0" id="qty_${id}"
+                        value="${quantity}" placeholder="मात्रा"
+                        style="width:90px;padding:8px">
+                    <input type="text" id="unit_${id}"
+                        value="${unit}" placeholder="इकाई"
+                        style="width:90px;padding:8px">
+                    <button onclick="saveStock('${id}')">
+                        स्टॉक सेव करें
+                    </button>
+                </div>
+            `;
+        });
+
+        list.innerHTML = html || "अभी कोई सामान नहीं मिला।";
+
+        document.getElementById("totalStockProducts").innerText = names.length;
+        document.getElementById("availableStock").innerText =
+            Object.values(stockData).filter(x => Number(x.quantity) > 0).length;
+        document.getElementById("lowStock").innerText =
+            Object.values(stockData).filter(x => Number(x.quantity) > 0 && Number(x.quantity) <= 5).length;
+        document.getElementById("outOfStock").innerText =
+            Object.values(stockData).filter(x => Number(x.quantity) <= 0).length;
+
+    } catch (error) {
+        console.error("Stock loading error:", error);
+        list.innerText = "स्टॉक लोड नहीं हुआ: " + error.message;
+    }
+}
+
+async function saveStock(id) {
+    const quantity = Number(document.getElementById("qty_" + id).value);
+    const unit = document.getElementById("unit_" + id).value.trim();
+
+    if (!Number.isFinite(quantity) || quantity < 0 || !unit) {
+        alert("सही मात्रा और इकाई भरें।");
+        return;
+    }
+
+    try {
+        await db.collection("stock").doc(id).set({
+            quantity: quantity,
+            unit: unit,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        alert("स्टॉक सफलतापूर्वक सेव हो गया!");
+        loadStock();
+    } catch (error) {
+        alert("स्टॉक सेव नहीं हुआ: " + error.message);
+    }
+}
+
+function searchStock() {
+    const search = document.getElementById("stockSearch").value.toLowerCase();
+
+    document.querySelectorAll("#stockProductList > div").forEach(item => {
+        item.style.display =
+            item.innerText.toLowerCase().includes(search) ? "" : "none";
     });
 }
 
-// ===============================
-// RESTORE CUSTOMER LOGIN
-// ===============================
-
-function restoreCustomerLogin() {
-    const customer = JSON.parse(
-        localStorage.getItem("loggedInCustomer") || "null"
-    );
-
-    const message = document.getElementById("customerAuthMessage");
-
-    if (customer && message) {
-        message.innerText = "स्वागत है " + customer.name;
-    }
+loadStock();
+    /* FIRESTORE CUSTOMER SUPPORT CHAT
+   Messages are stored in supportMessages. Configure Firestore rules before production use. */
+let shopChatUnsubscribe = null;
+let adminChatUnsubscribe = null;
+let shopChatId = localStorage.getItem("agrawalShopChatId");
+if (!shopChatId) {
+  shopChatId = "chat_" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + "_" + Math.random().toString(36).slice(2));
+  localStorage.setItem("agrawalShopChatId", shopChatId);
+}
+function openShopChat() {
+  const panel = document.getElementById("liveChatPanel");
+  if (!panel) return;
+  panel.classList.add("open");
+  loadShopChat();
+  setTimeout(() => document.getElementById("shopChatInput")?.focus(), 100);
+}
+function closeShopChat() {
+  document.getElementById("liveChatPanel")?.classList.remove("open");
+}
+function useChatQuestion(question) {
+  const input = document.getElementById("shopChatInput");
+  if (input) { input.value = question; input.focus(); }
+}
+function renderShopMessages(snapshot) {
+  const box = document.getElementById("shopChatMessages");
+  if (!box) return;
+  box.innerHTML = "";
+  snapshot.forEach(doc => {
+    const msg = doc.data();
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble " + (msg.sender === "customer" ? "user" : "bot");
+    bubble.textContent = msg.text || "";
+    box.appendChild(bubble);
+  });
+  if (!snapshot.size) {
+    const welcome = document.createElement("div");
+    welcome.className = "chat-bubble bot";
+    welcome.textContent = "नमस्ते! 👋 Agrawal Nikhil Shop में आपका स्वागत है। मैं आपकी कैसे सहायता कर सकता हूँ?";
+    box.appendChild(welcome);
+  }
+  box.scrollTop = box.scrollHeight;
+}
+function loadShopChat() {
+  if (shopChatUnsubscribe) shopChatUnsubscribe();
+  shopChatUnsubscribe = db.collection("supportMessages").where("chatId", "==", shopChatId)
+    .orderBy("createdAt", "asc").onSnapshot(renderShopMessages, error => {
+      console.error("Customer chat load error:", error);
+      const box = document.getElementById("shopChatMessages");
+      if (box) box.innerText = "चैट लोड नहीं हो पाई। कृपया बाद में प्रयास करें।";
+    });
+}
+async function sendShopChat(event) {
+  event.preventDefault();
+  const input = document.getElementById("shopChatInput");
+  const text = input.value.trim();
+  if (!text) return;
+  input.disabled = true;
+  try {
+    await db.collection("supportMessages").add({
+      chatId: shopChatId, sender: "customer", text,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    input.value = "";
+  } catch (error) {
+    alert("मैसेज नहीं भेजा जा सका। Firestore Rules जाँचें।");
+    console.error(error);
+  } finally { input.disabled = false; input.focus(); }
+}
+function loadAdminSupportChat() {
+  const box = document.getElementById("adminSupportMessages");
+  if (!box) return;
+  if (adminChatUnsubscribe) adminChatUnsubscribe();
+  box.innerHTML = "चैट संदेश लोड हो रहे हैं...";
+  adminChatUnsubscribe = db.collection("supportMessages").orderBy("createdAt", "desc").limit(100)
+    .onSnapshot(snapshot => {
+      const grouped = {};
+      snapshot.forEach(doc => {
+        const m = doc.data();
+        if (!grouped[m.chatId]) grouped[m.chatId] = [];
+        grouped[m.chatId].push({id:doc.id, ...m});
+      });
+      box.innerHTML = "";
+      const ids = Object.keys(grouped);
+      if (!ids.length) { box.textContent = "अभी कोई ग्राहक संदेश नहीं है।"; return; }
+      ids.forEach(id => {
+        const messages = grouped[id].reverse();
+        const row = document.createElement("div");
+        row.className = "admin-chat-row";
+        const title = document.createElement("strong");
+        title.textContent = "ग्राहक चैट: " + id.slice(-12);
+        row.appendChild(title);
+        messages.forEach(m => {
+          const p = document.createElement("p");
+          p.textContent = (m.sender === "customer" ? "ग्राहक: " : "आप: ") + m.text;
+          row.appendChild(p);
+        });
+        const input = document.createElement("input");
+        input.type = "text"; input.maxLength = 1000; input.placeholder = "ग्राहक को जवाब लिखें...";
+        const button = document.createElement("button");
+        button.type = "button"; button.textContent = "जवाब भेजें";
+        button.onclick = async () => {
+          const answer = input.value.trim();
+          if (!answer) return;
+          button.disabled = true;
+          try {
+            await db.collection("supportMessages").add({
+              chatId:id, sender:"admin", text:answer,
+              createdAt:firebase.firestore.FieldValue.serverTimestamp()
+            });
+            input.value = "";
+          } catch (error) { alert("जवाब नहीं भेजा गया। Firestore Rules जाँचें।"); console.error(error); }
+          finally { button.disabled = false; }
+        };
+        row.appendChild(input); row.appendChild(button);
+        box.appendChild(row);
+      });
+    }, error => {
+      box.textContent = "Admin चैट लोड नहीं हुई: " + error.message;
+    });
 }
 
-// ===============================
-// ADMIN LOGIN STATUS
-// ===============================
 
-function checkAdminLogin() {
-    const isLoggedIn =
-        localStorage.getItem("adminLoggedIn") === "true";
-
-    const panel = document.getElementById("adminPanel");
-
-    if (panel) {
-        panel.style.display = isLoggedIn ? "block" : "none";
-    }
-
-    if (isLoggedIn) {
-        loadAdminDashboard();
-    }
+const adminEyeButton = document.getElementById("toggleAdminPassword");
+if (adminEyeButton) {
+  adminEyeButton.addEventListener("click", function () {
+    const field = document.getElementById("adminPassword");
+    if (!field) return;
+    field.type = field.type === "password" ? "text" : "password";
+  });
 }
-
-// ===============================
-// WEBSITE INITIALIZATION
-// ===============================
-
-document.addEventListener("DOMContentLoaded", function () {
-    restoreCustomerLogin();
-    checkAdminLogin();
-});
-
-// ===============================
-// WEBSITE EVENTS END
-// ===============================
-    // ===============================
-// FINAL WEBSITE CLOSE
-// ===============================
-
-console.log("Agrawal Nikhil Shop Website Loaded Successfully.");
 
 </script>
-
 </body>
 </html>
