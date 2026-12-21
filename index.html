@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -478,8 +479,7 @@ style="display:none;">
 
 <p id="newProductMessage"></p>
 <!-- STOCK MANAGEMENT -->
-
-    <div id="stockManagement" class="stock-panel">
+<div id="stockManagement" class="stock-panel">
 
     <h2>📦 स्टॉक मैनेजमेंट</h2>
     <p>यहाँ दुकान के सभी सामान का स्टॉक देखें और अपडेट करें।</p>
@@ -528,6 +528,69 @@ style="display:none;">
 
     <div id="trackingResult"></div>
 </section>
+
+<!-- CUSTOMER SUPPORT CHAT -->
+<button class="chat-launcher" type="button" onclick="openShopChat()" aria-label="Customer Support Chat">
+  <span>▣</span>चैट करें
+</button>
+<div class="chat-panel" id="liveChatPanel" aria-label="Customer Support Chat">
+  <div class="chat-head">
+    <div class="chat-avatar">🏪</div>
+    <div class="chat-head-main"><strong>Agrawal Nikhil Shop</strong><span class="chat-online">🟢 Customer Support</span></div>
+    <button class="chat-close" onclick="closeShopChat()" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-messages" id="shopChatMessages">
+    <div class="chat-bubble bot">नमस्ते! 👋<br>Agrawal Nikhil Shop में आपका स्वागत है।<br>मैं आपकी कैसे सहायता कर सकता हूँ?</div>
+  </div>
+  <div class="chat-quick">
+    <button onclick="useChatQuestion('ऑर्डर से जुड़ी समस्या')">🛒 ऑर्डर की समस्या</button>
+    <button onclick="useChatQuestion('भुगतान की जानकारी')">💳 भुगतान</button>
+    <button onclick="useChatQuestion('डिलीवरी की जानकारी')">📦 डिलीवरी</button>
+    <button onclick="useChatQuestion('सामान / स्टॉक की जानकारी')">🏷️ सामान / स्टॉक</button>
+    <button onclick="useChatQuestion('अन्य सहायता चाहिए')">⚙️ अन्य सहायता</button>
+  </div>
+  <form class="chat-compose" onsubmit="sendShopChat(event)">
+    <input id="shopChatInput" type="text" maxlength="1000" placeholder="अपना प्रश्न यहाँ लिखें..." autocomplete="off">
+    <button type="submit" aria-label="Send message">➤</button>
+  </form>
+</div>
+
+
+  </main>
+  <aside class="admin-side-column" aria-label="Admin Login">
+    <section id="adminLogin" class="admin-login-card">
+      <button class="admin-close" type="button" aria-label="Admin login panel">⚙</button>
+      <div class="admin-store-logo">🏪</div>
+      <h2>Agrawal Nikhil Store</h2>
+      <h3>Nikhil Login</h3>
+      <p class="admin-subtitle">(स्टोर मैनेजमेंट पैनल)</p>
+      <label for="adminEmail">Admin Username / Email</label>
+      <input type="email" id="adminEmail" placeholder="Admin Email" autocomplete="username">
+      <label for="adminPassword">Password</label>
+      <div class="admin-password-wrap">
+        <input type="password" id="adminPassword" placeholder="Admin Password" autocomplete="current-password">
+        <button type="button" id="toggleAdminPassword" aria-label="पासवर्ड दिखाएँ">👁</button>
+      </div>
+      <div class="admin-login-options">
+        <label><input type="checkbox" id="adminRemember"> मुझे याद रखें</label>
+        <a href="#adminLogin" onclick="alert('पासवर्ड रीसेट के लिए Admin से संपर्क करें।');return false;">पासवर्ड भूल गए?</a>
+      </div>
+      <button class="admin-submit" type="button" onclick="adminLogin()">🔐 Login to Admin</button>
+      <p id="adminMessage" class="admin-message"></p>
+      <h3 class="admin-tools-heading">एडमिन सुविधाएँ</h3>
+      <div class="admin-tools-grid">
+        <a href="#adminPanel" onclick="document.getElementById('adminEmail').focus()">🛒<b>ऑर्डर मैनेज</b><small>नए / पुराने ऑर्डर</small></a>
+        <a href="#adminPanel" onclick="document.getElementById('adminEmail').focus()">📦<b>प्रोडक्ट मैनेज</b><small>सामान जोड़ें / बदलें</small></a>
+        <a href="#adminPanel" onclick="document.getElementById('adminEmail').focus()">🗃️<b>स्टॉक मैनेज</b><small>स्टॉक और उपलब्धता</small></a>
+        <a href="#adminPanel" onclick="document.getElementById('adminEmail').focus()">📊<b>रिपोर्ट</b><small>बिक्री और कमाई</small></a>
+        <a href="#adminPanel" onclick="document.getElementById('adminEmail').focus()">₹<b>पेमेंट मैनेज</b><small>भुगतान जाँच</small></a>
+        <a href="#adminSupportInbox" onclick="document.getElementById('adminEmail').focus()">💬<b>ग्राहक चैट</b><small>ग्राहकों को जवाब</small></a>
+      </div>
+      <p class="admin-secure-note">🔒 केवल अधिकृत Admin ही लॉगिन कर सकता है।</p>
+    </section>
+  </aside>
+</div>
+
 <footer id="contact">
     <h3>Agrawal Nikhil Shop</h3>
     <p>Najibabad, Uttar Pradesh</p>
@@ -688,8 +751,7 @@ const products = {
     ]
 };
 /* CART DATA */
-
-let cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+    let cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
 let wallet = 0;
 
 function saveCart() {
@@ -783,7 +845,8 @@ function loadAllProducts() {
         }
 
     });
-document.getElementById("allProducts").innerHTML = html;
+
+    document.getElementById("allProducts").innerHTML = html;
 }
 
 /* SHOW CATEGORY */
@@ -1194,8 +1257,7 @@ async function payUPI() {
                 })
             }
         );
-
-        const orderData = await orderResponse.json();
+const orderData = await orderResponse.json();
 
         if (!orderResponse.ok) {
             throw new Error(orderData.error || "Order नहीं बना।");
@@ -1231,6 +1293,7 @@ async function payUPI() {
                             })
                         }
                     );
+
                     const verifyData = await verifyResponse.json();
 
                     if (!verifyResponse.ok || !verifyData.verified) {
@@ -1403,8 +1466,7 @@ function demoElectricityBill() {
         alert("सही बिजली बिल राशि डालें।");
         return;
     }
-
-    document.getElementById("electricityResult").innerText =
+document.getElementById("electricityResult").innerText =
         "Demo: Consumer Number " + consumer +
         " का बिजली बिल ₹" + amount +
         " है। वास्तविक भुगतान नहीं हुआ।";
@@ -1434,6 +1496,7 @@ async function adminLogin() {
 
     message.innerText = "Login Successful!";
     loadAdminOrders();
+    loadAdminSupportChat();
 
   } catch (error) {
    message.innerText = error.code + ": " + error.message;
@@ -1533,7 +1596,8 @@ document.getElementById("pendingOrders").innerText = pendingOrders;
 alert("🔔 नया ऑर्डर आया है!");
         }
     });
-    }
+        }
+
             if (snapshot.empty) {
                 box.innerHTML = "अभी कोई Order नहीं आया है।";
                 return;
@@ -1607,8 +1671,7 @@ details.textContent =
                     if (order.status === value) {
                         option.selected = true;
                     }
-
-                    statusSelect.appendChild(option);
+statusSelect.appendChild(option);
                 });
 
                 const updateButton = document.createElement("button");
@@ -1825,7 +1888,8 @@ async function loginCustomer() {
     message.innerText = "Login Error: " + error.message;
   }
 }
-    /* SEARCH */
+    
+/* SEARCH */
 
 function searchProducts() {
 
@@ -1887,8 +1951,7 @@ async function updateProductPrice() {
         message.innerText = "सामान और सही कीमत डालें।";
         return;
     }
-
-    try {
+try {
         await db.collection("productPrices")
             .doc(encodeURIComponent(name))
             .set({
@@ -2049,6 +2112,7 @@ async function loadStock() {
                 </div>
             `;
         });
+
         list.innerHTML = html || "अभी कोई सामान नहीं मिला।";
 
         document.getElementById("totalStockProducts").innerText = names.length;
@@ -2099,6 +2163,138 @@ function searchStock() {
 
 loadStock();
     
+
+/* FIRESTORE CUSTOMER SUPPORT CHAT
+   Messages are stored in supportMessages. Configure Firestore rules before production use. */
+let shopChatUnsubscribe = null;
+let adminChatUnsubscribe = null;
+let shopChatId = localStorage.getItem("agrawalShopChatId");
+if (!shopChatId) {
+  shopChatId = "chat_" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + "_" + Math.random().toString(36).slice(2));
+  localStorage.setItem("agrawalShopChatId", shopChatId);
+}
+function openShopChat() {
+  const panel = document.getElementById("liveChatPanel");
+  if (!panel) return;
+  panel.classList.add("open");
+  loadShopChat();
+  setTimeout(() => document.getElementById("shopChatInput")?.focus(), 100);
+}
+function closeShopChat() {
+  document.getElementById("liveChatPanel")?.classList.remove("open");
+}
+function useChatQuestion(question) {
+  const input = document.getElementById("shopChatInput");
+  if (input) { input.value = question; input.focus(); }
+}
+function renderShopMessages(snapshot) {
+  const box = document.getElementById("shopChatMessages");
+  if (!box) return;
+  box.innerHTML = "";
+  snapshot.forEach(doc => {
+    const msg = doc.data();
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble " + (msg.sender === "customer" ? "user" : "bot");
+    bubble.textContent = msg.text || "";
+    box.appendChild(bubble);
+  });
+  if (!snapshot.size) {
+    const welcome = document.createElement("div");
+    welcome.className = "chat-bubble bot";
+    welcome.textContent = "नमस्ते! 👋 Agrawal Nikhil Shop में आपका स्वागत है। मैं आपकी कैसे सहायता कर सकता हूँ?";
+    box.appendChild(welcome);
+  }
+  box.scrollTop = box.scrollHeight;
+}
+function loadShopChat() {
+  if (shopChatUnsubscribe) shopChatUnsubscribe();
+  shopChatUnsubscribe = db.collection("supportMessages").where("chatId", "==", shopChatId)
+    .orderBy("createdAt", "asc").onSnapshot(renderShopMessages, error => {
+      console.error("Customer chat load error:", error);
+      const box = document.getElementById("shopChatMessages");
+      if (box) box.innerText = "चैट लोड नहीं हो पाई। कृपया बाद में प्रयास करें।";
+    });
+}
+async function sendShopChat(event) {
+  event.preventDefault();
+  const input = document.getElementById("shopChatInput");
+  const text = input.value.trim();
+  if (!text) return;
+  input.disabled = true;
+  try {
+    await db.collection("supportMessages").add({
+      chatId: shopChatId, sender: "customer", text,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    input.value = "";
+  } catch (error) {
+    alert("मैसेज नहीं भेजा जा सका। Firestore Rules जाँचें।");
+    console.error(error);
+  } finally { input.disabled = false; input.focus(); }
+}
+function loadAdminSupportChat() {
+  const box = document.getElementById("adminSupportMessages");
+  if (!box) return;
+  if (adminChatUnsubscribe) adminChatUnsubscribe();
+  box.innerHTML = "चैट संदेश लोड हो रहे हैं...";
+  adminChatUnsubscribe = db.collection("supportMessages").orderBy("createdAt", "desc").limit(100)
+    .onSnapshot(snapshot => {
+      const grouped = {};
+      snapshot.forEach(doc => {
+        const m = doc.data();
+        if (!grouped[m.chatId]) grouped[m.chatId] = [];
+        grouped[m.chatId].push({id:doc.id, ...m});
+      });
+      box.innerHTML = "";
+      const ids = Object.keys(grouped);
+      if (!ids.length) { box.textContent = "अभी कोई ग्राहक संदेश नहीं है।"; return; }
+      ids.forEach(id => {
+        const messages = grouped[id].reverse();
+        const row = document.createElement("div");
+        row.className = "admin-chat-row";
+        const title = document.createElement("strong");
+        title.textContent = "ग्राहक चैट: " + id.slice(-12);
+        row.appendChild(title);
+        messages.forEach(m => {
+          const p = document.createElement("p");
+          p.textContent = (m.sender === "customer" ? "ग्राहक: " : "आप: ") + m.text;
+          row.appendChild(p);
+        });
+        const input = document.createElement("input");
+        input.type = "text"; input.maxLength = 1000; input.placeholder = "ग्राहक को जवाब लिखें...";
+        const button = document.createElement("button");
+        button.type = "button"; button.textContent = "जवाब भेजें";
+        button.onclick = async () => {
+          const answer = input.value.trim();
+          if (!answer) return;
+          button.disabled = true;
+          try {
+            await db.collection("supportMessages").add({
+              chatId:id, sender:"admin", text:answer,
+              createdAt:firebase.firestore.FieldValue.serverTimestamp()
+            });
+            input.value = "";
+          } catch (error) { alert("जवाब नहीं भेजा गया। Firestore Rules जाँचें।"); console.error(error); }
+          finally { button.disabled = false; }
+        };
+        row.appendChild(input); row.appendChild(button);
+        box.appendChild(row);
+      });
+    }, error => {
+      box.textContent = "Admin चैट लोड नहीं हुई: " + error.message;
+    });
+}
+
+
+const adminEyeButton = document.getElementById("toggleAdminPassword");
+if (adminEyeButton) {
+  adminEyeButton.addEventListener("click", function () {
+    const field = document.getElementById("adminPassword");
+    if (!field) return;
+    field.type = field.type === "password" ? "text" : "password";
+  });
+}
+
 </script>
 </body>
 </html>
