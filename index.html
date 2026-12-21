@@ -2001,16 +2001,7 @@ async function addNewProduct() {
         return;
     }
 
-    let target;
 
-    if (products["किराना"] && products["किराना"][category]) {
-        target = products["किराना"][category];
-    } else if (Array.isArray(products[category])) {
-        target = products[category];
-    } else {
-        message.innerText = "कृपया सही सामान श्रेणी चुनें।";
-        return;
-    }
     let target;
 
     if (products["किराना"] && products["किराना"][category]) {
