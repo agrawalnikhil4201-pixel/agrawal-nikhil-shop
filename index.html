@@ -469,6 +469,15 @@ style="display:none;">
 <input
     type="text"
     id="newProductIcon"
+   placeholder="सामान की कीमत"
+    style="padding:10px;width:90%;max-width:350px;"
+>
+
+<br><br>
+
+<input
+    type="text"
+    id="newProductIcon"
     placeholder="सामान का आइकन (जैसे 🛒)"
     style="padding:10px;width:90%;max-width:350px;"
 >
@@ -610,6 +619,15 @@ style="display:none;">
   Admin Login
     </button>
 </footer>
+
+<section id="shopAI" class="section" aria-label="AI दुकान सहायक">
+  <div class="ai-panel-head"><h2>🤖 AI दुकान सहायक</h2><button type="button" class="ai-close" onclick="toggleShopAI(false)" aria-label="बंद करें">×</button></div>
+  <p>सामान खोजें या दुकान, ऑर्डर और डिलीवरी से जुड़ा सवाल पूछें।</p>
+  <div id="aiMessages" class="ai-messages" aria-live="polite"><p><b>दुकान सहायक:</b> नमस्ते! मैं सामान खोजने और सामान्य जानकारी देने में मदद कर सकता हूँ।</p></div>
+  <div class="ai-input-row"><input id="aiQuestion" type="text" maxlength="300" placeholder="जैसे: चावल दिखाओ, ऑर्डर कैसे करें?" onkeydown="if(event.key==='Enter') askShopAI()"><button type="button" onclick="askShopAI()">पूछें</button></div>
+  <small>नोट: यह शुरुआती नियम-आधारित सहायक है, क्लाउड AI API अभी कनेक्ट नहीं है।</small>
+</section>
+
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -774,6 +792,27 @@ function selectBranch(branch) {
 }
 /* PRODUCT CARD */
 let productPriceOverrides = {};
+function productImageFor(name, icon) {
+  const n=String(name).toLowerCase();
+  const photos = [
+    {keys:['चावल','rice'],id:'photo-1586201375761-83865001e31c'},
+    {keys:['आटा','गेहूं','flour'],id:'photo-1574323347407-f5e1ad6d020b'},
+    {keys:['दाल','चना','राजमा','मूंग'],id:'photo-1515543904379-3d7575f8f3b1'},
+    {keys:['तेल','oil','रिफाइंड'],id:'photo-1474979266404-7eaacbcd87c5'},
+    {keys:['चीनी','sugar','नमक','salt'],id:'photo-1581441363689-1f3c3c4141c8'},
+    {keys:['चाय','tea','कॉफी'],id:'photo-1544787219-7f47a6e1c6a0'},
+    {keys:['नमकीन','चिप्स','बिस्कुट','snack'],id:'photo-1621939514649-280e2aa9f2e4'},
+    {keys:['कोल्ड','drink','जूस','पेय','कोका','पेप्सी','स्प्राइट'],id:'photo-1513558161293-cd275959baed'},
+  ];
+  const match=photos.find(x=>x.keys.some(k=>n.includes(k)));
+  let id=match ? match.id : 'photo-1542838132-92c53300491e';
+  if(n.includes('मिठाई') || n.includes('रसगुल्ला') || n.includes('गुलाब जामुन') || n.includes('लड्डू')) id='photo-1606313564200-e75d5e30476c';
+  if(n.includes('साबुन') || n.includes('शैम्पू') || n.includes('टूथ')) id='photo-1608248543803-ba4f8c70ae0b';
+  if(n.includes('कुर्सी') || n.includes('टेबल') || n.includes('स्टूल')) id='photo-1503602642458-232111445657';
+  if(n.includes('बाल्टी') || n.includes('मग') || n.includes('झाड़ू')) id='photo-1584622650111-993a426fbf0a';
+  if(n.includes('मोबाइल') || n.includes('charger') || n.includes('earphone') || n.includes('usb')) id='photo-1511707171634-5f897ff02aa9';
+  return 'https://images.unsplash.com/'+id+'?w=500&auto=format&fit=crop';
+}
 function productCard(item) {
     let name = item[0];
     let price = productPriceOverrides[name] ?? item[1];
@@ -789,13 +828,9 @@ function productCard(item) {
             box-shadow:0 3px 10px rgba(0,0,0,0.08);
             margin:5px;
         ">
-            <div style="
-                font-size:55px;
-                background:#f5f8ff;
-                border-radius:12px;
-                padding:15px;
-                margin-bottom:10px;
-            ">${icon}</div>
+           <div class="product-photo-wrap" style="background:#f5f8ff;border-radius:12px;overflow:hidden;margin-bottom:10px;height:145px;display:grid;place-items:center">
+              <img loading="lazy" src="${productImageFor(name,icon)}" alt="${name}" style="width:100%;height:145px;object-fit:cover" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=&quot;font-size:52px&quot;>${icon}</span>'">
+            </div>
 
             <h3 style="font-size:16px;margin:8px 0;">
                 ${name}
@@ -1116,104 +1151,111 @@ function closeCart() {
 
 
  async function checkoutCart() {
-
-  if (cartItems.length === 0) {
+  if (!Array.isArray(cartItems) || cartItems.length === 0) {
     alert("पहले Cart में सामान Add करें");
     return;
   }
 
-  let customerName = prompt("Customer का नाम डालें:");
+  const customerName = prompt("Customer का नाम डालें:");
   if (!customerName || !customerName.trim()) return;
-
-  let mobile = prompt("10 अंकों का Mobile Number डालें:");
-
-  if (!/^[0-9]{10}$/.test(mobile || "")) {
-    alert("सही Mobile Number डालें");
+  const mobile = (prompt("10 अंकों का Mobile Number डालें:") || "").trim();
+  if (!/^[0-9]{10}$/.test(mobile)) {
+    alert("सही 10 अंकों का Mobile Number डालें");
     return;
   }
-    
-  let address = prompt("Delivery Address डालें। Pickup के लिए खाली छोड़ें:");
-  if (address === null) return;
+  const addressInput = prompt("Delivery Address डालें। Pickup के लिए खाली छोड़ें:");
+  if (addressInput === null) return;
+  const address = addressInput.trim();
 
-  let subtotal = cartItems.reduce((sum, item) => {
-    return sum + item.price * item.qty;
-  }, 0);
-
-  let deliveryCharge = address.trim() ? 10 : 0;
-  let finalTotal = subtotal + deliveryCharge;
-
-  let orderItems = cartItems.map(item => ({
-    name: item.name,
-    price: Number(item.price),
-    qty: Number(item.qty)
+  const subtotal = cartItems.reduce((sum, item) =>
+    sum + (Number(item.price) * Number(item.qty)), 0);
+  const deliveryCharge = address ? 10 : 0;
+  const finalTotal = subtotal + deliveryCharge;
+  const orderItems = cartItems.map(item => ({
+    name: String(item.name), price: Number(item.price), qty: Number(item.qty)
   }));
 
-  let orderData = {
-    branch: selectedBranch,
+  // WhatsApp tab user click के दौरान खोलें, ताकि popup block न हो।
+  const whatsappWindow = window.open("about:blank", "_blank");
+  const orderData = {
+    branch: (selectedBranch || "Najibabad"),
     paymentStatus: "pending",
     customerName: customerName.trim(),
-    customerUid: auth.currentUser ? auth.currentUser.uid : "guest",
-    mobile: mobile,
-    address: address.trim(),
+    customerUid: (auth && auth.currentUser) ? auth.currentUser.uid : "guest",
+    mobile,
+    address,
+    deliveryType: address ? "delivery" : "pickup",
     items: orderItems,
-    subtotal: subtotal,
-    deliveryCharge: deliveryCharge,
+    subtotal,
+    deliveryCharge,
     total: finalTotal,
     status: "new",
+    source: "Agrawal Nikhil Shop Website",
     createdAt: firebase.firestore.FieldValue.serverTimestamp()
-};
+  };
 
   try {
     const orderRef = await db.collection("orders").add(orderData);
-localStorage.setItem("lastOrderId", orderRef.id);
-await db.collection("orderTracking").doc(orderRef.id).set({
-    status: "new"
-});
-    document.getElementById("payAmount").value = finalTotal;
+    const orderId = orderRef.id;
+    localStorage.setItem("lastOrderId", orderId);
+    // Tracking is a secondary record. If its write is blocked, the main order remains saved.
+    try {
+      await db.collection("orderTracking").doc(orderId).set({
+        status: "new", orderId, updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    } catch (trackingError) {
+      console.warn("Order saved; tracking mirror could not be created:", trackingError);
+    }
+    const localOrder = { orderId, ...orderData, createdAt: new Date().toISOString() };
+    localStorage.setItem("lastOrder", JSON.stringify(localOrder));
 
-    let message =
-      "Agrawal Nikhil Shop Order\n" +
-      "Name: " + customerName + "\n" +
-      "Mobile: " + mobile + "\n" +
-      "Address: " + (address.trim() || "Store Pickup") + "\n" +
-      "Total: ₹" + finalTotal;
+    const itemLines = orderItems.map((item, i) =>
+      `${i + 1}. ${item.name} — ${item.qty} × ₹${item.price} = ₹${item.qty * item.price}`
+    ).join("\n");
+    const message = [
+      "🙏 *AGRAWAL NIKHIL SHOP — नया ऑर्डर*",
+      "ऑर्डर नंबर: " + orderId,
+      "शाखा: " + (orderData.branch || "दुकान"),
+      "ग्राहक: " + customerName.trim(),
+      "मोबाइल: " + mobile,
+      "पता: " + (address || "दुकान से Pickup"),
+      "-------------------------",
+      "*सामान:*",
+      itemLines,
+      "-------------------------",
+      "सामान का कुल: ₹" + subtotal,
+      "डिलीवरी: ₹" + deliveryCharge,
+      "*कुल राशि: ₹" + finalTotal + "*",
+      "भुगतान स्थिति: Pending",
+      "कृपया ऑर्डर की पुष्टि करें।"
+    ].join("\n");
+    const whatsappURL = "https://wa.me/917017492110?text=" + encodeURIComponent(message);
+    if (whatsappWindow && !whatsappWindow.closed) {
+      whatsappWindow.location.href = whatsappURL;
+    } else {
+      window.location.href = whatsappURL;
+    }
 
-    localStorage.setItem("lastOrder", message);
-
-    closeCart();
-
-const orderId = orderRef.id;
-
-// Tracking बॉक्स में Order ID अपने-आप भरें
-document.getElementById("trackOrderId").value = orderId;
-
-// Order ID कॉपी करें
-try {
-    await navigator.clipboard.writeText(orderId);
-
-    alert(
-        "आपका Order सफलतापूर्वक सेव हो गया!\n" +
-        "Order ID कॉपी हो गई है:\n" +
-        orderId +
-        "\nकुल रकम ₹" + finalTotal
-    );
-
-} catch (error) {
-    alert(
-        "Order बन गया है, लेकिन Order ID कॉपी नहीं हुई।\n" +
-        "Order ID: " + orderId
-    );
+    const amountField = document.getElementById("payAmount");
+    if (amountField) amountField.value = finalTotal;
+    if (typeof closeCart === "function") closeCart();
+    const trackingField = document.getElementById("trackOrderId");
+    if (trackingField) trackingField.value = orderId;
+    try { await navigator.clipboard.writeText(orderId); } catch (_) {}
+    alert("ऑर्डर वेबसाइट के Admin Panel में सेव हो गया है।\nऑर्डर नंबर: " + orderId + "\nकुल राशि: ₹" + finalTotal + "\nWhatsApp में संदेश खुल रहा है। वहाँ Send दबाएँ।");
+    const paymentSection = document.getElementById("payment");
+    if (paymentSection) paymentSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    cartItems = [];
+    if (typeof saveCart === "function") saveCart();
+    if (typeof updateCartCount === "function") updateCartCount();
+    if (typeof showCart === "function") showCart();
+  } catch (error) {
+    if (whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
+    console.error("Order Error:", error);
+    alert("ऑर्डर सेव नहीं हुआ। इंटरनेट/Firebase सेटिंग जाँचें।\n" + (error.message || error));
+  }
 }
 
-document.getElementById("payment").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-});
-  } catch (error) {
-    console.error("Order Error:", error);
-    alert("Firebase Error: " + error.code + " - " + error.message);
-  }
-        }
     /* UPI PAYMENT */
 
 async function payUPI() {
@@ -1309,8 +1351,7 @@ if (savedOrderId) {
         paymentStatus: "paid"
     });
 }
-                    
-                    result.textContent =
+          result.textContent =
                         "भुगतान सफल और सत्यापित हो गया है।";
 
                     alert("भुगतान सफल हो गया!");
@@ -1850,10 +1891,7 @@ async function signupCustomer() {
         message.innerText = "Signup Error: " + error.message;
     }
 }
-    
-
-
-/* CUSTOMER MOBILE PASSWORD LOGIN */
+    /* CUSTOMER MOBILE PASSWORD LOGIN */
 
 async function loginCustomer() {
   const mobile = document.getElementById("customerMobile").value.trim();
@@ -2293,7 +2331,47 @@ if (adminEyeButton) {
     if (!field) return;
     field.type = field.type === "password" ? "text" : "password";
   });
+              }
+    
+// तारीख/समय अपने आप अपडेट होगा
+function updateShopDate(){
+  const el=document.getElementById('liveDate');
+  if(el) el.textContent=new Date().toLocaleDateString('hi-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+' · '+new Date().toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit'});
 }
+setInterval(updateShopDate,60000); updateShopDate();
+
+// AI चैट को सर्च बॉक्स के पास वाले बटन से खोलें/बंद करें।
+function toggleShopAI(force){
+  const panel=document.getElementById('shopAI'); if(!panel) return;
+  const open=typeof force==='boolean'?force:!panel.classList.contains('ai-open');
+  panel.classList.toggle('ai-open',open);
+  if(open){ const input=document.getElementById('aiQuestion'); if(input) setTimeout(()=>input.focus(),80); }
+}
+// शुरुआती इन-ब्राउज़र सहायक: AI API key को कभी भी HTML में न रखें।
+function addAIMessage(who,text){
+  const box=document.getElementById('aiMessages'); if(!box) return;
+  const p=document.createElement('p'); const b=document.createElement('b'); b.textContent=who+': ';
+  p.appendChild(b); p.appendChild(document.createTextNode(text)); box.appendChild(p); box.scrollTop=box.scrollHeight;
+}
+function askShopAI(){
+  const input=document.getElementById('aiQuestion'); if(!input) return;
+  const q=input.value.trim(); if(!q) return; input.value=''; addAIMessage('आप',q);
+  const lower=q.toLowerCase(); let answer='मैं अभी सामान खोजने, कार्ट, ऑर्डर और दुकान की सामान्य जानकारी में मदद कर सकता हूँ। कृपया अपना सवाल थोड़ा अलग तरीके से पूछें।';
+  const allNames=[];
+  function collect(v){ if(Array.isArray(v)){ if(v.length && Array.isArray(v[0])) v.forEach(x=>allNames.push(String(x[0]))); else v.forEach(collect); } else if(v && typeof v==='object') Object.values(v).forEach(collect); }
+  collect(products);
+  const found=allNames.filter(n=>n.toLowerCase().includes(lower) || lower.includes(n.toLowerCase()));
+  if(found.length){ answer='ये सामान मिल सकता है: '+found.slice(0,12).join(', ')+'. ऊपर सर्च बॉक्स में नाम डालकर भी खोज सकते हैं।'; }
+  else if(/ऑर्डर|बुक|खरीद/.test(q)){ answer='सामान को Add to Cart करें, Cart खोलें, Checkout दबाएँ, नाम और 10 अंकों का मोबाइल नंबर भरें। डिलीवरी पता देने पर ₹10 चार्ज लगेगा; पता खाली छोड़ने पर दुकान से Pickup रहेगा।'; }
+  else if(/डिलीवरी|पता|चार्ज/.test(q)){ answer='डिलीवरी के लिए पूरा पता दें; डिलीवरी चार्ज ₹10 है। पता न देने पर दुकान से Pickup चुन सकते हैं।'; }
+  else if(/पेमेंट|भुगतान|upi/.test(lower)){ answer='ऑर्डर बुक होने के बाद Payment Section में उपलब्ध विकल्प देखें। भुगतान की पुष्टि के बिना भुगतान सफल न मानें।'; }
+  else if(/समय|तारीख|आज/.test(q)){ answer='आज की तारीख वेबसाइट के बैनर के नीचे दिखाई दे रही है।'; }
+  else if(/नमस्ते|हेलो|hello/.test(lower)){ answer='नमस्ते! Agrawal Nikhil Shop में आपका स्वागत है। कौन-सा सामान चाहिए?'; }
+  addAIMessage('दुकान सहायक',answer);
+}
+
+// पेज खुलने पर पहले से सेव कार्ट का काउंटर दिखाएँ
+try { updateCartCount(); } catch(e) { console.warn('Cart restore:',e); }
 
 </script>
 </body>
