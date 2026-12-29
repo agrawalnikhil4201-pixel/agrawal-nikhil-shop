@@ -579,6 +579,7 @@ header .header-buttons button:hover,header .header-buttons a:hover{background:#f
 #stockManagement .stock-summary h2{margin:4px 0;color:#0756ad}
 #adminOrders{margin:14px 0}
 #adminSupportMessages{padding:12px;background:#f6f9fe;border-radius:12px;overflow-wrap:anywhere}
+.branch-photo-editor{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:8px 0 12px}.branch-photo-editor small{display:block;margin-bottom:6px;color:#526477;font-weight:700}.branch-photo-editor button{padding:9px 13px;border-radius:9px;border:0;cursor:pointer}
 @media(max-width:620px){#adminPanel{padding:13px!important}#adminPanel>h2{margin:-13px -13px 14px!important;padding:19px 16px!important;font-size:21px}.branch-admin-form{grid-template-columns:1fr;padding:13px}.branch-admin-form h3,.branch-admin-form .branch-admin-actions,#branchProductMessage{grid-column:1}.branch-admin-wrap{padding:14px!important}#salesSummary p{padding:11px}}
 /* ===== END ADMIN DASHBOARD VISUAL REFRESH ===== */
 
@@ -954,8 +955,8 @@ onclick="showCategory('Mobile Accessories',this)"
               <label>कीमत (₹)</label><input id="branchProductPrice" class="branch-admin-control" type="number" min="0" step="0.01" placeholder="कीमत">
               <label>स्टॉक की मात्रा</label><input id="branchProductStock" class="branch-admin-control" type="number" min="0" step="1" placeholder="स्टॉक">
               <label>इकाई</label><input id="branchProductUnit" class="branch-admin-control" type="text" value="पैकेट" placeholder="किलो / पैकेट / पीस">
-              <label>प्रोडक्ट फोटो</label><input id="branchProductPhoto" class="branch-admin-control" type="file" accept="image/*" onchange="previewBranchPhoto(event)">
-              <img id="branchPhotoPreview" alt="प्रोडक्ट फोटो प्रीव्यू" style="display:none;width:120px;height:100px;object-fit:contain;border:1px solid #d8e0ec;border-radius:9px;background:white;padding:4px">
+              <label>प्रोडक्ट फोटो (पुरानी फोटो देखें / नई फोटो लगाएँ)</label><input id="branchProductPhoto" class="branch-admin-control" type="file" accept="image/*" onchange="previewBranchPhoto(event)">
+              <div class="branch-photo-editor"><div><small>फिलहाल सेव फोटो / चुनी हुई नई फोटो</small><img id="branchPhotoPreview" alt="प्रोडक्ट फोटो प्रीव्यू" style="display:none;width:140px;height:120px;object-fit:contain;border:1px solid #d8e0ec;border-radius:9px;background:white;padding:4px"></div><button type="button" class="branch-cancel" onclick="removeBranchPhoto()">पुरानी फोटो हटाएँ</button></div>
               <div class="branch-admin-actions">
                 <button type="button" onclick="saveBranchProduct()">💾 सेव करें</button>
                 <button type="button" class="branch-cancel" onclick="resetBranchProductForm()">नया / साफ करें</button>
@@ -2880,6 +2881,7 @@ if (adminEyeButton) {
 /* Branch-specific product records: Firestore collection branchProducts. */
 let branchAdminProductsCache = [];
 let branchPhotoData = '';
+let branchPhotoRemoved = false;
 function branchProductsCollection(){ return db.collection('branchProducts'); }
 function branchAdminMessage(message, isError=false){
  const el=document.getElementById('branchProductMessage'); if(el){el.textContent=message;el.style.color=isError?'#b42318':'#16843b';}
@@ -2894,6 +2896,7 @@ function previewBranchPhoto(event){
    const canvas=document.createElement('canvas'); canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
    branchPhotoData=canvas.toDataURL('image/jpeg',0.68);
+   branchPhotoRemoved=false;
    const preview=document.getElementById('branchPhotoPreview');preview.src=branchPhotoData;preview.style.display='block';
    branchAdminMessage('फोटो तैयार है। सेव करें।');
   }; img.src=reader.result;
@@ -2930,7 +2933,7 @@ async function saveBranchProduct(){
  const id=document.getElementById('branchProductId').value;
  if(!name||!Number.isFinite(price)||price<0||!Number.isFinite(stock)||stock<0){branchAdminMessage('नाम, सही कीमत और स्टॉक भरें।',true);return;}
  const existing=branchAdminProductsCache.find(p=>p.id===id);
- const data={branch,name,category,price,stock,unit,photo:branchPhotoData||(existing&&existing.photo)||'',updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+ const data={branch,name,category,price,stock,unit,photo:branchPhotoRemoved?'':(branchPhotoData||(existing&&existing.photo)||''),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
  try{
   if(id) await branchProductsCollection().doc(id).set(data,{merge:true});
   else await branchProductsCollection().add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
@@ -2942,15 +2945,21 @@ function editBranchProduct(id){
  document.getElementById('branchProductId').value=p.id;document.getElementById('branchProductName').value=p.name||'';
  document.getElementById('branchProductCategory').value=p.category||'';document.getElementById('branchProductPrice').value=p.price??'';
  document.getElementById('branchProductStock').value=p.stock??0;document.getElementById('branchProductUnit').value=p.unit||'पीस';
- branchPhotoData=p.photo||'';const preview=document.getElementById('branchPhotoPreview');
+ branchPhotoData=p.photo||'';branchPhotoRemoved=false;const preview=document.getElementById('branchPhotoPreview');
  if(branchPhotoData){preview.src=branchPhotoData;preview.style.display='block';}else{preview.removeAttribute('src');preview.style.display='none';}
- document.getElementById('branchFormHeading').textContent='✏️ प्रोडक्ट एडिट करें';document.getElementById('branchProductAdmin').scrollIntoView({behavior:'smooth'});
+ document.getElementById('branchProductPhoto').value='';document.getElementById('branchFormHeading').textContent='✏️ प्रोडक्ट एडिट करें';document.getElementById('branchProductAdmin').scrollIntoView({behavior:'smooth'});
 }
 function resetBranchProductForm(){
  ['branchProductId','branchProductName','branchProductCategory','branchProductPrice','branchProductStock'].forEach(id=>document.getElementById(id).value='');
  document.getElementById('branchProductUnit').value='पैकेट';document.getElementById('branchProductPhoto').value='';
  const preview=document.getElementById('branchPhotoPreview');preview.removeAttribute('src');preview.style.display='none';branchPhotoData='';
- document.getElementById('branchFormHeading').textContent='➕ नया सामान जोड़ें';
+ document.getElementById('branchFormHeading').textContent='➕ नया सामान जोड़ें';branchPhotoRemoved=false;
+}
+function removeBranchPhoto(){
+ branchPhotoData='';branchPhotoRemoved=true;
+ const input=document.getElementById('branchProductPhoto');if(input)input.value='';
+ const preview=document.getElementById('branchPhotoPreview');if(preview){preview.removeAttribute('src');preview.style.display='none';}
+ branchAdminMessage('पुरानी फोटो हटाने के लिए अब नई फोटो चुनें या सेव करें।');
 }
 async function deleteBranchProduct(id){
  const p=branchAdminProductsCache.find(x=>x.id===id);if(!p)return;
