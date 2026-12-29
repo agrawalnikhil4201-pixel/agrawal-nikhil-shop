@@ -34,8 +34,20 @@ header{background:linear-gradient(105deg,#06132d,#102653);color:#fff;padding:10p
 nav{background:#102653;color:#fff;padding:10px 3%;display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,36px);flex-wrap:wrap;box-shadow:0 3px 8px #0002}
 nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:4px 0}
 nav a:hover{color:var(--gold)}
-.radha-banner{margin:12px auto!important;padding:0!important;width:min(98%,1500px);height:clamp(150px,24vw,330px);overflow:hidden;border-radius:16px;background:linear-gradient(110deg,#341044,#071735);box-shadow:0 5px 16px #10265325}
-.radha-banner img{display:block;width:100%;height:100%;object-fit:cover}
+.radha-banner {
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.radha-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
 .shop-brand{
     display:block;
     text-align:center;
@@ -126,8 +138,8 @@ footer button{margin-top:12px;padding:10px 18px;border:1px solid var(--gold);bor
 
 /* REFERENCE-STYLE HOMEPAGE + LIVE CHAT */
 .radha-banner{position:relative!important;height:clamp(170px,19vw,285px)!important;width:min(98%,1500px)!important;margin:10px auto!important;border-radius:15px!important}
-.radha-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 35%,rgba(4,12,43,.12) 48%,rgba(4,12,43,.78) 100%);pointer-events:none}
-.radha-banner img{object-fit:cover!important;object-position:center 48%!important}
+
+
 .hero-brand{position:absolute;z-index:2;right:4%;top:50%;transform:translateY(-50%);width:43%;text-align:center;color:#fff;text-shadow:0 2px 5px #000}
 .hero-brand strong{font-family:Georgia,serif;font-style:italic;font-size:clamp(22px,4vw,54px);line-height:.95;color:#fff}
 .hero-brand strong span{color:#ffe13a}
@@ -2593,8 +2605,7 @@ function searchStock() {
 loadStock();
     
 
-/* FIRESTORE CUSTOMER SUPPORT CHAT
-   Messages are stored in supportMessages. Configure Firestore rules before production use. */
+/* FIRESTORE CUSTOMER SUPPORT CHAT — FIXED */
 let shopChatUnsubscribe = null;
 let adminChatUnsubscribe = null;
 let shopChatId = localStorage.getItem("agrawalShopChatId");
@@ -2602,6 +2613,13 @@ if (!shopChatId) {
   shopChatId = "chat_" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + "_" + Math.random().toString(36).slice(2));
   localStorage.setItem("agrawalShopChatId", shopChatId);
 }
+
+async function ensureShopCustomerAuth() {
+  if (!auth.currentUser) await auth.signInAnonymously();
+  if (!auth.currentUser) throw new Error("Firebase customer login नहीं हुआ।");
+  return auth.currentUser.uid;
+}
+
 function openShopChat() {
   const panel = document.getElementById("liveChatPanel");
   if (!panel) return;
@@ -2616,69 +2634,112 @@ function useChatQuestion(question) {
   const input = document.getElementById("shopChatInput");
   if (input) { input.value = question; input.focus(); }
 }
+
 function renderShopMessages(snapshot) {
   const box = document.getElementById("shopChatMessages");
   if (!box) return;
   box.innerHTML = "";
-  snapshot.forEach(doc => {
+  const docs = [];
+  snapshot.forEach(doc => docs.push(doc));
+  docs.sort((a, b) => {
+    const at = a.data().createdAt?.toMillis?.() || 0;
+    const bt = b.data().createdAt?.toMillis?.() || 0;
+    return at - bt;
+  });
+  if (!docs.length) {
+    const welcome = document.createElement("div");
+    welcome.className = "chat-bubble bot";
+    welcome.textContent = "नमस्ते! 👋 Agrawal Nikhil Shop में आपका स्वागत है। मैं आपकी कैसे सहायता कर सकता हूँ?";
+    box.appendChild(welcome);
+  }
+  docs.forEach(doc => {
     const msg = doc.data();
     const bubble = document.createElement("div");
     bubble.className = "chat-bubble " + (msg.sender === "customer" ? "user" : "bot");
     bubble.textContent = msg.text || "";
     box.appendChild(bubble);
   });
-  if (!snapshot.size) {
-    const welcome = document.createElement("div");
-    welcome.className = "chat-bubble bot";
-    welcome.textContent = "नमस्ते! 👋 Agrawal Nikhil Shop में आपका स्वागत है। मैं आपकी कैसे सहायता कर सकता हूँ?";
-    box.appendChild(welcome);
-  }
   box.scrollTop = box.scrollHeight;
 }
-function loadShopChat() {
-  if (shopChatUnsubscribe) shopChatUnsubscribe();
-  shopChatUnsubscribe = db.collection("supportMessages").where("chatId", "==", shopChatId)
-    .orderBy("createdAt", "asc").onSnapshot(renderShopMessages, error => {
-      console.error("Customer chat load error:", error);
-      const box = document.getElementById("shopChatMessages");
-      if (box) box.innerText = "चैट लोड नहीं हो पाई। कृपया बाद में प्रयास करें।";
-    });
+
+async function loadShopChat() {
+  const box = document.getElementById("shopChatMessages");
+  if (box) box.textContent = "चैट लोड हो रही है...";
+  try {
+    const customerUid = await ensureShopCustomerAuth();
+    if (shopChatUnsubscribe) shopChatUnsubscribe();
+    // जानबूझकर orderBy नहीं लगाया है, ताकि composite index की जरूरत न पड़े।
+    shopChatUnsubscribe = db.collection("supportMessages")
+      .where("chatId", "==", shopChatId)
+      .where("customerUid", "==", customerUid)
+      .onSnapshot(renderShopMessages, error => {
+        console.error("Customer chat load error:", error);
+        if (box) box.textContent = "चैट लोड नहीं हुई: " + error.message;
+      });
+  } catch (error) {
+    console.error("Customer chat login error:", error);
+    if (box) box.textContent = "चैट शुरू नहीं हुई: " + error.message;
+  }
 }
+
 async function sendShopChat(event) {
   event.preventDefault();
   const input = document.getElementById("shopChatInput");
-  const text = input.value.trim();
-  if (!text) return;
+  if (!input) return;
+  const messageText = input.value.trim();
+  if (!messageText) return;
   input.disabled = true;
   try {
+    const customerUid = await ensureShopCustomerAuth();
     await db.collection("supportMessages").add({
-      chatId: shopChatId, sender: "customer", text,
+      chatId: shopChatId,
+      customerUid,
+      sender: "customer",
+      text: messageText,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
     input.value = "";
   } catch (error) {
-    alert("मैसेज नहीं भेजा जा सका। Firestore Rules जाँचें।");
-    console.error(error);
-  } finally { input.disabled = false; input.focus(); }
+    console.error("Customer chat send error:", error);
+    alert("मैसेज नहीं भेजा गया: " + error.message);
+  } finally {
+    input.disabled = false;
+    input.focus();
+  }
 }
+
 function loadAdminSupportChat() {
   const box = document.getElementById("adminSupportMessages");
   if (!box) return;
+  if (!auth.currentUser || auth.currentUser.uid !== "rB13qkVQ8sfTqUmRCcTuxx2STBE2") {
+    box.textContent = "केवल अधिकृत Admin चैट देख सकता है।";
+    return;
+  }
   if (adminChatUnsubscribe) adminChatUnsubscribe();
-  box.innerHTML = "चैट संदेश लोड हो रहे हैं...";
-  adminChatUnsubscribe = db.collection("supportMessages").orderBy("createdAt", "desc").limit(100)
+  box.textContent = "ग्राहक संदेश लोड हो रहे हैं...";
+  // सभी हाल के संदेश पढ़ें; sorting ब्राउज़र में होगी।
+  adminChatUnsubscribe = db.collection("supportMessages")
+    .limit(300)
     .onSnapshot(snapshot => {
       const grouped = {};
       snapshot.forEach(doc => {
         const m = doc.data();
-        if (!grouped[m.chatId]) grouped[m.chatId] = [];
-        grouped[m.chatId].push({id:doc.id, ...m});
+        if (!m.chatId) return;
+        (grouped[m.chatId] ||= []).push({ id: doc.id, ...m });
       });
       box.innerHTML = "";
       const ids = Object.keys(grouped);
-      if (!ids.length) { box.textContent = "अभी कोई ग्राहक संदेश नहीं है।"; return; }
+      if (!ids.length) {
+        box.textContent = "अभी कोई ग्राहक संदेश नहीं है।";
+        return;
+      }
       ids.forEach(id => {
-        const messages = grouped[id].reverse();
+        const messages = grouped[id].sort((a, b) => {
+          const at = a.createdAt?.toMillis?.() || 0;
+          const bt = b.createdAt?.toMillis?.() || 0;
+          return at - bt;
+        });
+        const customerUid = messages.find(m => m.customerUid)?.customerUid;
         const row = document.createElement("div");
         row.className = "admin-chat-row";
         const title = document.createElement("strong");
@@ -2686,43 +2747,48 @@ function loadAdminSupportChat() {
         row.appendChild(title);
         messages.forEach(m => {
           const p = document.createElement("p");
-          p.textContent = (m.sender === "customer" ? "ग्राहक: " : "आप: ") + m.text;
+          p.textContent = (m.sender === "customer" ? "ग्राहक: " : "आप: ") + (m.text || "");
           row.appendChild(p);
         });
         const input = document.createElement("input");
-        input.type = "text"; input.maxLength = 1000; input.placeholder = "ग्राहक को जवाब लिखें...";
+        input.type = "text";
+        input.maxLength = 1000;
+        input.placeholder = "ग्राहक को जवाब लिखें...";
         const button = document.createElement("button");
-        button.type = "button"; button.textContent = "जवाब भेजें";
+        button.type = "button";
+        button.textContent = "जवाब भेजें";
         button.onclick = async () => {
           const answer = input.value.trim();
-          if (!answer) return;
+          if (!answer) { alert("पहले जवाब लिखें।"); return; }
+          if (!customerUid) { alert("इस चैट की Customer UID नहीं मिली।"); return; }
           button.disabled = true;
           try {
             await db.collection("supportMessages").add({
-              chatId:id, sender:"admin", text:answer,
-              createdAt:firebase.firestore.FieldValue.serverTimestamp()
+              chatId: id,
+              customerUid,
+              sender: "admin",
+              text: answer,
+              createdAt: firebase.firestore.FieldValue.serverTimestamp()
             });
             input.value = "";
-          } catch (error) { alert("जवाब नहीं भेजा गया। Firestore Rules जाँचें।"); console.error(error); }
-          finally { button.disabled = false; }
+          } catch (error) {
+            console.error("Admin reply error:", error);
+            alert("जवाब नहीं भेजा गया: " + error.message);
+          } finally {
+            button.disabled = false;
+          }
         };
-        row.appendChild(input); row.appendChild(button);
+        input.addEventListener("keydown", e => { if (e.key === "Enter") button.click(); });
+        row.appendChild(input);
+        row.appendChild(button);
         box.appendChild(row);
       });
     }, error => {
+      console.error("Admin chat load error:", error);
       box.textContent = "Admin चैट लोड नहीं हुई: " + error.message;
     });
 }
 
-
-const adminEyeButton = document.getElementById("toggleAdminPassword");
-if (adminEyeButton) {
-  adminEyeButton.addEventListener("click", function () {
-    const field = document.getElementById("adminPassword");
-    if (!field) return;
-    field.type = field.type === "password" ? "text" : "password";
-  });
-}
 
 </script>
 
@@ -2763,5 +2829,80 @@ if (adminEyeButton) {
 })();
 </script>
 
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
 </body>
-</html>
