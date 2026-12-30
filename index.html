@@ -757,7 +757,11 @@ onclick="showCategory('Mobile Accessories',this)"
     <input type="number" id="payAmount" readonly> 
  
     <button onclick="payUPI()">Pay with UPI</button> 
-    <button onclick="showPaymentQR()">Scan QR Code</button> 
+    <button onclick="showPaymentQR()">Scan QR Code</button>
+    <button onclick="placeCashOnDelivery()"
+        style="background:#16843b;color:white;padding:12px 18px;border:0;border-radius:8px;font-weight:bold;margin-top:8px;">
+        💵 Cash on Delivery (डिलीवरी पर नकद)
+    </button> 
  
     <div id="paymentResult"></div> 
 </section> 
@@ -1631,7 +1635,35 @@ function closeCart() {
   } 
      
   let address = prompt("Delivery Address डालें। Pickup के लिए खाली छोड़ें:"); 
-  if (address === null) return; 
+  if (address === null) return;
+
+  // ग्राहक की साफ अनुमति मिलने पर ही ब्राउज़र से लोकेशन माँगें।
+  let customerLocation = null;
+  if (address.trim()) {
+    const shareLocation = confirm(
+      "क्या आप अपनी डिलीवरी लोकेशन शेयर करना चाहते हैं?\n\n" +
+      "केवल आपकी अनुमति मिलने पर लोकेशन ली जाएगी।\n" +
+      "नहीं चुनने पर भी आप लिखे हुए पते से ऑर्डर कर सकते हैं।"
+    );
+    if (shareLocation && navigator.geolocation) {
+      try {
+        customerLocation = await new Promise((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(
+            position => resolve({ latitude: position.coords.latitude, longitude: position.coords.longitude, accuracy: position.coords.accuracy }),
+            error => reject(error),
+            { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+          );
+        });
+      } catch (locationError) {
+        alert("लोकेशन नहीं मिल सकी। आपका लिखा हुआ पता इस्तेमाल होगा।");
+      }
+    } else if (shareLocation) {
+      alert("इस ब्राउज़र में लोकेशन सुविधा उपलब्ध नहीं है। आपका लिखा पता इस्तेमाल होगा।");
+    }
+  }
+  const locationUrl = customerLocation
+    ? "https://www.google.com/maps?q=" + customerLocation.latitude + "," + customerLocation.longitude
+    : ""; 
  
   let subtotal = cartItems.reduce((sum, item) => { 
     return sum + item.price * item.qty; 
@@ -1648,11 +1680,17 @@ function closeCart() {
  
   let orderData = { 
     branch: selectedBranch, 
-    paymentStatus: "pending", 
+    paymentStatus: "pending",
+    paymentMethod: "not_selected", 
     customerName: customerName.trim(), 
     customerUid: auth.currentUser ? auth.currentUser.uid : "guest", 
     mobile: mobile, 
-    address: address.trim(), 
+    address: address.trim(),
+    locationShared: Boolean(customerLocation),
+    locationLatitude: customerLocation ? customerLocation.latitude : null,
+    locationLongitude: customerLocation ? customerLocation.longitude : null,
+    locationAccuracy: customerLocation ? customerLocation.accuracy : null,
+    locationUrl: locationUrl,
     items: orderItems, 
     subtotal: subtotal, 
     deliveryCharge: deliveryCharge, 
@@ -1673,7 +1711,8 @@ await db.collection("orderTracking").doc(orderRef.id).set({
       "Agrawal Nikhil Shop Order\n" + 
       "Name: " + customerName + "\n" + 
       "Mobile: " + mobile + "\n" + 
-      "Address: " + (address.trim() || "Store Pickup") + "\n" + 
+      "Address: " + (address.trim() || "Store Pickup") + "\n" +
+      (locationUrl ? "Customer Location: " + locationUrl + "\n" : "") +
       "Total: ₹" + finalTotal; 
  
     localStorage.setItem("lastOrder", message); 
@@ -1869,6 +1908,45 @@ function showPaymentQR() {
     `; 
 } 
  
+
+/* CASH ON DELIVERY */
+async function placeCashOnDelivery() {
+    const orderId = localStorage.getItem("lastOrderId");
+    const result = document.getElementById("paymentResult");
+    const amount = Number(document.getElementById("payAmount").value);
+
+    if (!orderId || !amount || amount <= 0) {
+        alert("पहले Cart से Checkout करें।");
+        return;
+    }
+
+    const confirmed = confirm(
+        "क्या आप Cash on Delivery चुनना चाहते हैं?\nकुल भुगतान: ₹" + amount
+    );
+    if (!confirmed) return;
+
+    result.textContent = "Cash on Delivery ऑर्डर सेव हो रहा है...";
+
+    try {
+        await db.collection("orders").doc(orderId).update({
+            paymentMethod: "cash_on_delivery",
+            paymentStatus: "pending"
+        });
+
+        result.innerHTML = `
+            <h3 style="color:#16843b;">✅ Cash on Delivery चुना गया!</h3>
+            <p>डिलीवरी के समय नकद भुगतान करें।</p>
+            <p><strong>Order ID:</strong> ${orderId}</p>
+            <p><strong>कुल राशि:</strong> ₹${amount}</p>
+        `;
+
+        alert("Cash on Delivery सफलतापूर्वक चुना गया।");
+    } catch (error) {
+        console.error("COD Error:", error);
+        result.textContent = "COD सेव नहीं हुआ: " + error.message;
+    }
+}
+
 /* ORDER TRACKING */ 
  
 async function trackOrder() { 
@@ -2150,12 +2228,31 @@ details.textContent =
     " | Date: " + orderDate + 
     " | Mobile: " + order.mobile + 
     " | Branch: " + order.branch + 
-    " | Address: " + order.address; 
- 
-                const paymentDetails = document.createElement("p"); 
-                paymentDetails.textContent = 
-                    "Payment Status: " + (order.paymentStatus || "Pending") + 
-                    " | Subtotal: ₹" + (order.subtotal || 0) + 
+    " | Address: " + order.address;
+                if (order.locationShared && order.locationUrl) {
+                    const mapLink = document.createElement("a");
+                    mapLink.href = order.locationUrl;
+                    mapLink.target = "_blank";
+                    mapLink.rel = "noopener noreferrer";
+                    mapLink.textContent = "📍 ग्राहक की शेयर की हुई लोकेशन मैप पर खोलें";
+                    mapLink.style.cssText = "display:inline-block;margin:6px 0;padding:8px 11px;background:#e8f2ff;color:#064aa0;border-radius:7px;font-weight:700;text-decoration:none;";
+                    card.appendChild(mapLink);
+                }
+                const paymentDetails = document.createElement("p");
+                const paymentMethodLabels = {
+                    cash_on_delivery: "Cash on Delivery (नकद)",
+                    upi: "UPI",
+                    qr: "QR Code",
+                    not_selected: "अभी भुगतान का तरीका नहीं चुना"
+                };
+                const paymentMethodText =
+                    paymentMethodLabels[order.paymentMethod] ||
+                    (order.paymentMethod || "पुराना ऑर्डर / उपलब्ध नहीं");
+
+                paymentDetails.textContent =
+                    "Payment Method: " + paymentMethodText +
+                    " | Payment Status: " + (order.paymentStatus || "Pending") +
+                    " | Subtotal: ₹" + (order.subtotal || 0) +
                     " | Delivery Charge: ₹" + (order.deliveryCharge || 0); 
  
                 const productList = document.createElement("p"); 
@@ -2986,4 +3083,80 @@ function showAdminView(view, button){
 
 </script>
 
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
 </body>
