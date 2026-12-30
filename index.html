@@ -1790,9 +1790,10 @@ async function payUPI() {
                 headers: { 
                     "Content-Type": "application/json" 
                 }, 
-                body: JSON.stringify({ 
-                    amount: Math.round(amount * 100) 
-                }) 
+             body: JSON.stringify({
+    amount: Math.round(amount * 100),
+    shop_order_id: localStorage.getItem("lastOrderId")
+}) 
             } 
         ); 
  
@@ -1822,14 +1823,12 @@ async function payUPI() {
                             headers: { 
                                 "Content-Type": "application/json" 
                             }, 
-                            body: JSON.stringify({ 
-                                razorpay_order_id: 
-                                    response.razorpay_order_id, 
-                                razorpay_payment_id: 
-                                    response.razorpay_payment_id, 
-                                razorpay_signature: 
-                                    response.razorpay_signature 
-                            }) 
+                          body: JSON.stringify({
+    razorpay_order_id: response.razorpay_order_id,
+    razorpay_payment_id: response.razorpay_payment_id,
+    razorpay_signature: response.razorpay_signature,
+    shop_order_id: localStorage.getItem("lastOrderId")
+})
                         } 
                     ); 
  
@@ -1839,17 +1838,21 @@ async function payUPI() {
                         throw new Error( 
                             verifyData.error || "भुगतान सत्यापित नहीं हुआ।" 
                         ); 
-                    } 
-                   
-// Payment verify hone ke baad Firestore order update 
-const savedOrderId = localStorage.getItem("lastOrderId"); 
- 
-if (savedOrderId) { 
-    await db.collection("orders").doc(savedOrderId).update({ 
-        paymentStatus: "paid" 
-    }); 
-} 
-                     
+                    }                 
+// Payment verify hone ke baad Firestore order update
+const savedOrderId = localStorage.getItem("lastOrderId");
+
+if (!savedOrderId) {
+    throw new Error("Order ID नहीं मिली।");
+}
+
+await db.collection("orders").doc(savedOrderId).update({
+    paymentStatus: "paid",
+    paymentMethod: "UPI",
+    razorpayOrderId: response.razorpay_order_id,
+    razorpayPaymentId: response.razorpay_payment_id,
+    paidAt: firebase.firestore.FieldValue.serverTimestamp()
+});           
                     result.textContent = 
                         "भुगतान सफल और सत्यापित हो गया है।"; 
  
@@ -3083,44 +3086,6 @@ function showAdminView(view, button){
 
 </script>
 
-<!-- Code injected by live-server -->
-<script>
-	// <![CDATA[  <-- For SVG support
-	if ('WebSocket' in window) {
-		(function () {
-			function refreshCSS() {
-				var sheets = [].slice.call(document.getElementsByTagName("link"));
-				var head = document.getElementsByTagName("head")[0];
-				for (var i = 0; i < sheets.length; ++i) {
-					var elem = sheets[i];
-					var parent = elem.parentElement || head;
-					parent.removeChild(elem);
-					var rel = elem.rel;
-					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
-						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
-						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
-					}
-					parent.appendChild(elem);
-				}
-			}
-			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
-			var address = protocol + window.location.host + window.location.pathname + '/ws';
-			var socket = new WebSocket(address);
-			socket.onmessage = function (msg) {
-				if (msg.data == 'reload') window.location.reload();
-				else if (msg.data == 'refreshcss') refreshCSS();
-			};
-			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
-				console.log('Live reload enabled.');
-				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
-			}
-		})();
-	}
-	else {
-		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
-	}
-	// ]]>
-</script>
 <!-- Code injected by live-server -->
 <script>
 	// <![CDATA[  <-- For SVG support
