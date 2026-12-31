@@ -784,7 +784,7 @@ onclick="showCategory('Mobile Accessories',this)"
     <label>भुगतान की राशि:</label> 
     <input type="number" id="payAmount" readonly> 
  
-    <button onclick="payUPI()">Pay with UPI</button> 
+    <button onclick="payUPI()" style="background:#5f259f;">📱 PhonePe / BHIM UPI से Pay Now</button> 
     <button onclick="showPaymentQR()">Scan QR Code</button>
     <button onclick="placeCashOnDelivery()"
         style="background:#16843b;color:white;padding:12px 18px;border:0;border-radius:8px;font-weight:bold;margin-top:8px;">
@@ -1790,144 +1790,48 @@ document.getElementById("payment").scrollIntoView({
   } 
 } 
      
-/* UPI PAYMENT */ 
- 
-async function payUPI() { 
-    const amount = Number( 
-        document.getElementById("payAmount").value 
-    ); 
- 
-    const result = document.getElementById("paymentResult"); 
- 
-    if (!amount || amount <= 0) { 
-        alert("कृपया सही भुगतान राशि भरें।"); 
-        return; 
-    } 
- 
-    result.textContent = "भुगतान की तैयारी हो रही है..."; 
- 
-    try { 
-        // Razorpay Checkout script load 
-        if (!window.Razorpay) { 
-            await new Promise((resolve, reject) => { 
-                const script = document.createElement("script"); 
-                script.src = "https://checkout.razorpay.com/v1/checkout.js"; 
-                script.onload = resolve; 
-                script.onerror = () => reject( 
-                    new Error("Razorpay Checkout लोड नहीं हुआ।") 
-                ); 
-                document.body.appendChild(script); 
-            }); 
-        } 
- 
-        // Backend से नया order बनाना 
-        const orderResponse = await fetch( 
-            "https://agrawal-nikhil-shop-2.onrender.com/create-order", 
-            { 
-                method: "POST", 
-                headers: { 
-                    "Content-Type": "application/json" 
-                }, 
-             body: JSON.stringify({
-    amount: Math.round(amount * 100),
-    shop_order_id: localStorage.getItem("lastOrderId")
-}) 
-            } 
-        ); 
- 
-        const orderData = await orderResponse.json(); 
- 
-        if (!orderResponse.ok) { 
-            throw new Error(orderData.error || "Order नहीं बना।"); 
-        } 
- 
-        // Razorpay payment window 
-        const options = { 
-            key: orderData.key_id, 
-            amount: orderData.amount, 
-            currency: orderData.currency, 
-            name: "Agrawal Nikhil Shop", 
-            description: "Shopping Payment", 
-            order_id: orderData.id, 
- 
-            handler: async function (response) { 
-                result.textContent = "भुगतान सत्यापित हो रहा है..."; 
- 
-                try { 
-                    const verifyResponse = await fetch( 
-                        "https://agrawal-nikhil-shop-2.onrender.com/verify-payment", 
-                        { 
-                            method: "POST", 
-                            headers: { 
-                                "Content-Type": "application/json" 
-                            }, 
-                          body: JSON.stringify({
-    razorpay_order_id: response.razorpay_order_id,
-    razorpay_payment_id: response.razorpay_payment_id,
-    razorpay_signature: response.razorpay_signature,
-    shop_order_id: localStorage.getItem("lastOrderId")
-})
-                        } 
-                    ); 
- 
-                    const verifyData = await verifyResponse.json(); 
- 
-                    if (!verifyResponse.ok || !verifyData.verified) { 
-                        throw new Error( 
-                            verifyData.error || "भुगतान सत्यापित नहीं हुआ।" 
-                        ); 
-                    }                 
-// Payment verify hone ke baad Firestore order update
-const savedOrderId = localStorage.getItem("lastOrderId");
+/* UPI PAYMENT - BHIM UPI ID */
+const SHOP_UPI_ID = "7417492110@upi";
+const SHOP_UPI_NAME = "Agrawal Nikhil Shop";
 
-if (!savedOrderId) {
-    throw new Error("Order ID नहीं मिली।");
+function payUPI() {
+    const amount = Number(document.getElementById("payAmount").value);
+    const result = document.getElementById("paymentResult");
+    const orderId = localStorage.getItem("lastOrderId");
+
+    if (!orderId || !Number.isFinite(amount) || amount <= 0) {
+        alert("पहले Cart से Checkout करें।");
+        return;
+    }
+
+    const note = "Agrawal Nikhil Shop Order " + orderId;
+    const upiLink =
+        "upi://pay?pa=" + encodeURIComponent(SHOP_UPI_ID) +
+        "&pn=" + encodeURIComponent(SHOP_UPI_NAME) +
+        "&am=" + encodeURIComponent(amount.toFixed(2)) +
+        "&cu=INR" +
+        "&tn=" + encodeURIComponent(note);
+
+    result.innerHTML = `
+        <h3 style="color:#16843b;">BHIM UPI से भुगतान</h3>
+        <p><strong>राशि:</strong> ₹${amount.toFixed(2)}</p>
+        <p><strong>UPI ID:</strong> ${SHOP_UPI_ID}</p>
+        <p>नीचे बटन दबाएँ। आपके मोबाइल में उपलब्ध UPI ऐप खुलेगा। वहाँ नाम और रकम जाँचकर ही भुगतान करें।</p>
+        <a href="${upiLink}"
+           style="display:inline-block;background:#5f259f;color:#fff;text-decoration:none;
+                  padding:13px 20px;border-radius:10px;font-weight:800;margin:8px 0;">
+           📱 PhonePe / UPI में भुगतान करें
+        </a>
+        <p style="font-size:13px;color:#9a3412;margin-top:10px;">
+          जरूरी: UPI ऐप खुलना भुगतान की पुष्टि नहीं है। भुगतान करने के बाद दुकान बैंक/UPI रिकॉर्ड में जाँचकर ही ऑर्डर को Paid करेगी।
+        </p>
+        <p style="font-size:12px;color:#475569;">यदि मोबाइल में UPI ऐप नहीं खुलता, तो BHIM ऐप खोलकर इसी UPI ID पर सही राशि भेजें।</p>
+    `;
+
+    // UPI intent opens an installed UPI app. It does not verify or mark payment as paid.
+    window.location.href = upiLink;
 }
 
-await db.collection("orders").doc(savedOrderId).update({
-    paymentStatus: "paid",
-    paymentMethod: "UPI",
-    razorpayOrderId: response.razorpay_order_id,
-    razorpayPaymentId: response.razorpay_payment_id,
-    paidAt: firebase.firestore.FieldValue.serverTimestamp()
-});           
-                    result.textContent = 
-                        "भुगतान सफल और सत्यापित हो गया है।"; 
- 
-                    alert("भुगतान सफल हो गया!"); 
- 
-                } catch (error) { 
-                    result.textContent = 
-                        "भुगतान का सत्यापन नहीं हो सका: " + error.message; 
-                } 
-            }, 
- 
-            modal: { 
-                ondismiss: function () { 
-                    result.textContent = "भुगतान विंडो बंद कर दी गई।"; 
-                } 
-            }, 
- 
-            theme: { 
-                color: "#003366" 
-            } 
-        }; 
- 
-        const razorpay = new Razorpay(options); 
- 
-        razorpay.on("payment.failed", function (response) { 
-            result.textContent = 
-                "भुगतान असफल: " + 
-                response.error.description; 
-        }); 
- 
-        razorpay.open(); 
- 
-    } catch (error) { 
-        result.textContent = "त्रुटि: " + error.message; 
-    } 
-} 
- 
 /* QR CODE DEMO */ 
  
 function showPaymentQR() { 
