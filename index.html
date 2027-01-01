@@ -883,6 +883,8 @@ onclick="showCategory('Mobile Accessories',this)"
             <label for="checkoutCustomerAddress">पूरा डिलीवरी पता *</label>
             <textarea id="checkoutCustomerAddress" rows="3" autocomplete="street-address" placeholder="मकान नंबर, गली, मोहल्ला, क्षेत्र और शहर लिखें" required></textarea>
         </div>
+        <button type="button" id="shareCheckoutLocationBtn" onclick="shareCheckoutLocation()" style="width:100%;min-height:44px;margin:10px 0;border:0;border-radius:9px;background:#0754a6;color:#fff;font-weight:800;cursor:pointer;">📍 मेरी वर्तमान लोकेशन शेयर करें</button>
+        <p id="checkoutLocationStatus" class="checkout-form-note">लोकेशन शेयर करना वैकल्पिक है। बटन दबाकर अनुमति दें।</p>
         <p class="checkout-form-note">* जरूरी जानकारी है। मोबाइल नंबर ऑर्डर की पुष्टि के लिए इस्तेमाल होगा।</p>
         <button class="checkout-submit-btn" type="submit">ऑर्डर आगे बढ़ाएँ</button>
     </form>
@@ -1769,6 +1771,45 @@ function closeCart() {
     }
 }
 
+let checkoutLocationData = null;
+
+function shareCheckoutLocation() {
+    const status = document.getElementById("checkoutLocationStatus");
+    const button = document.getElementById("shareCheckoutLocationBtn");
+    if (!navigator.geolocation) {
+        status.textContent = "इस ब्राउज़र में लोकेशन सुविधा उपलब्ध नहीं है।";
+        return;
+    }
+    status.textContent = "आपकी लोकेशन ली जा रही है... कृपया अनुमति दें।";
+    button.disabled = true;
+    navigator.geolocation.getCurrentPosition(
+        (position) => {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+            checkoutLocationData = {
+                latitude: lat,
+                longitude: lng,
+                accuracy: position.coords.accuracy,
+                url: "https://www.google.com/maps?q=" + lat + "," + lng
+            };
+            status.textContent = "✅ लोकेशन मिल गई है और ऑर्डर के साथ शेयर होगी।";
+            button.textContent = "✅ लोकेशन शेयर हो गई";
+            button.disabled = false;
+        },
+        (error) => {
+            checkoutLocationData = null;
+            const messages = {
+                1: "लोकेशन अनुमति नहीं मिली। ब्राउज़र में Location Allow करें।",
+                2: "लोकेशन उपलब्ध नहीं है। GPS चालू करके फिर कोशिश करें।",
+                3: "लोकेशन लेने में समय लगा। फिर कोशिश करें।"
+            };
+            status.textContent = messages[error.code] || "लोकेशन नहीं मिल सकी।";
+            button.disabled = false;
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    );
+}
+
 function toggleCheckoutAddress() {
     const selected = document.querySelector('input[name="checkoutDeliveryType"]:checked');
     const isDelivery = !selected || selected.value === "delivery";
@@ -1828,11 +1869,11 @@ async function submitCustomerOrder(event) {
         customerUid: auth.currentUser ? auth.currentUser.uid : "guest",
         mobile,
         address,
-        locationShared: false,
-        locationLatitude: null,
-        locationLongitude: null,
-        locationAccuracy: null,
-        locationUrl: "",
+        locationShared: deliveryType === "delivery" && !!checkoutLocationData,
+        locationLatitude: deliveryType === "delivery" ? (checkoutLocationData?.latitude ?? null) : null,
+        locationLongitude: deliveryType === "delivery" ? (checkoutLocationData?.longitude ?? null) : null,
+        locationAccuracy: deliveryType === "delivery" ? (checkoutLocationData?.accuracy ?? null) : null,
+        locationUrl: deliveryType === "delivery" ? (checkoutLocationData?.url ?? "") : "",
         items: orderItems,
         subtotal,
         deliveryCharge,
@@ -1862,6 +1903,7 @@ async function submitCustomerOrder(event) {
         localStorage.setItem("lastOrder", message);
 
         closeCart();
+        checkoutLocationData = null;
         document.getElementById("trackOrderId").value = orderRef.id;
         alert("आपका ऑर्डर सेव हो गया!\nOrder ID: " + orderRef.id +
             "\nकुल रकम: ₹" + finalTotal + "\nअब नीचे भुगतान का तरीका चुनें।");
