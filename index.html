@@ -738,6 +738,14 @@ header .header-buttons button:hover,header .header-buttons a:hover{background:#f
 .branch-product-tabs button.branch-tab-active{background:#0755a0;color:#fff;border-color:#0755a0}
 #branchAddProductSection[hidden],#branchManageProductSection[hidden]{display:none!important}
 
+
+/* IMAGE FALLBACK: broken/missing product photos are hidden and replaced with a neat placeholder */
+.image-fallback{display:grid;place-items:center;min-height:105px;width:100%;border:1px dashed #b8c7d8;border-radius:10px;background:linear-gradient(135deg,#f5f8fc,#e9f0f8);color:#52708f;font-size:30px;text-align:center}
+.image-fallback small{display:block;font-size:11px;font-weight:700;color:#64748b;margin-top:4px}
+.radha-banner .image-fallback{height:100%;min-height:150px;border:0;border-radius:16px;background:linear-gradient(120deg,#073777,#0b56a7);color:#fff;font-size:38px}
+.cart-item-photo + .image-fallback{width:82px;min-width:82px;height:82px;min-height:82px;font-size:25px}
+.branch-photo-editor .image-fallback,.price-product-new-preview .image-fallback{width:120px;min-height:90px;font-size:24px}
+
 </style> 
 </head> 
  
@@ -2829,8 +2837,15 @@ async function loadProductPrices() {
         const snapshot = await db.collection("productPrices").get(); 
  
         snapshot.forEach(doc => { 
-            const data = doc.data(); 
-            productPriceOverrides[data.name] = Number(data.price); 
+            const data = doc.data() || {}; 
+            if (!data.name) return;
+            // Refresh के बाद भी Firestore में सेव फोटो और रेट ही लगें
+            if (data.price !== undefined && data.price !== null && Number.isFinite(Number(data.price))) {
+                productPriceOverrides[data.name] = Number(data.price);
+            }
+            if (typeof data.photo === "string" && data.photo.trim()) {
+                productPriceOverrides[data.name + "__photo"] = data.photo;
+            }
         }); 
         loadAllProducts(); 
     } catch (error) { 
@@ -3348,4 +3363,19 @@ function showAdminView(view, button){
 	}
 	// ]]>
 </script>
+
+<script>
+// Missing or unavailable image: hide the broken image and show a clean placeholder.
+document.addEventListener('error', function(event) {
+  const img = event.target;
+  if (!img || img.tagName !== 'IMG' || img.dataset.fallbackHandled === 'yes') return;
+  img.dataset.fallbackHandled = 'yes';
+  img.style.display = 'none';
+  const fallback = document.createElement('div');
+  fallback.className = 'image-fallback';
+  fallback.innerHTML = '<span>🛒</span><small>फोटो उपलब्ध नहीं है</small>';
+  img.insertAdjacentElement('afterend', fallback);
+}, true);
+</script>
+
 </body>
