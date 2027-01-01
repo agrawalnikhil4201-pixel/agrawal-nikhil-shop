@@ -637,6 +637,102 @@ header .header-buttons button:hover,header .header-buttons a:hover{background:#f
   .radha-banner{height:auto!important;aspect-ratio:3.08 / 1!important}
 }
 
+/* Customer-friendly D-Mart style cart: added without removing existing styles */
+.cart-box {
+  width: min(460px, calc(100vw - 20px)) !important;
+  max-width: 460px !important;
+  max-height: min(78vh, 720px) !important;
+  padding: 18px !important;
+  border: 1px solid #dce5ef !important;
+  border-radius: 18px !important;
+  background: #fff !important;
+  box-shadow: 0 14px 42px rgba(8, 35, 77, .24) !important;
+  overscroll-behavior: contain;
+}
+.cart-box h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px !important;
+  line-height: 1.35;
+}
+.cart-item-modern {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 2px !important;
+  border-bottom: 1px solid #e8edf4;
+}
+.cart-item-photo {
+  flex: 0 0 82px;
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  border: 1px solid #edf1f6;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+.cart-item-emoji {
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+}
+.cart-item-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.cart-item-name { color: #15233b; font-size: 15px; line-height: 1.35; }
+.cart-item-unit { color: #667085; font-size: 12px; }
+.cart-item-line-total { color: #08752f; font-size: 16px; }
+.cart-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 5px; }
+.cart-controls .qty-btn { min-width: 38px; min-height: 36px; border: 1px solid #cbd8e7; border-radius: 9px; background: #f2f7fc; color: #064aa0; font-size: 20px; font-weight: 800; }
+.cart-qty-value { min-width: 22px; text-align: center; font-weight: 800; color: #17233b; }
+.cart-controls .remove-btn { min-height: 34px; border: 0; border-radius: 8px; padding: 7px 10px; color: #b42318; background: #fff0ee !important; font-weight: 700; }
+.cart-empty { display: grid; justify-items: center; gap: 7px; padding: 28px 12px; color: #52627d; text-align: center; }
+.cart-empty span { font-size: 38px; }
+.cart-empty strong { color: #15233b; font-size: 16px; }
+.cart-empty small { font-size: 13px; }
+.cart-total { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 18px !important; font-weight: 900; }
+.cart-total::before { content: "सामान का कुल"; font-size: 14px; color: #344054; }
+.cart-box .close-btn { min-height: 38px; }
+@media (max-width: 600px) {
+  .cart-box { top: 92px !important; right: 8px !important; left: 8px !important; width: auto !important; max-width: none !important; max-height: 82vh !important; padding: 14px !important; }
+  .cart-box h2 { margin: -14px -14px 12px !important; padding: 13px 14px !important; }
+  .cart-item-photo { flex-basis: 70px; width: 70px; height: 70px; }
+  .cart-item-name { font-size: 14px; }
+}
+
+
+/* Customer-friendly inline checkout form */
+.customer-checkout-form {
+  margin-top: 16px; padding: 16px; border: 1px solid #dce7df;
+  border-radius: 14px; background: #f8fcf8;
+}
+.customer-checkout-form h3 { margin: 0 0 12px; color: #086b2b; font-size: 18px; }
+.customer-checkout-form > label,
+.customer-checkout-form #checkoutAddressWrap > label {
+  display: block; margin: 12px 0 6px; color: #263b2c; font-weight: 750;
+}
+.customer-checkout-form input[type="text"],
+.customer-checkout-form input[type="tel"],
+.customer-checkout-form textarea {
+  box-sizing: border-box; width: 100%; min-height: 46px; padding: 11px 12px;
+  border: 1px solid #cbd5ce; border-radius: 10px; background: #fff;
+  color: #17251b; font: inherit; font-size: 15px;
+}
+.customer-checkout-form textarea { min-height: 82px; resize: vertical; }
+.checkout-delivery-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.checkout-delivery-options label {
+  display: flex; align-items: center; gap: 7px; padding: 11px;
+  border: 1px solid #cbd8cd; border-radius: 10px; background: #fff;
+  font-size: 13px; font-weight: 700;
+}
+.checkout-delivery-options input { accent-color: #087a2d; width: 18px; height: 18px; }
+.checkout-form-note { color: #59675c; font-size: 12px; line-height: 1.5; }
+.checkout-submit-btn {
+  width: 100%; min-height: 48px; border: 0; border-radius: 10px;
+  background: #087a2d; color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
+}
+.checkout-submit-btn:disabled { opacity: .65; cursor: wait; }
+@media (max-width: 420px) { .checkout-delivery-options { grid-template-columns: 1fr; } }
+
 </style> 
 </head> 
  
@@ -769,9 +865,27 @@ onclick="showCategory('Mobile Accessories',this)"
         Total: ₹<span id="cartTotal">0</span> 
     </div> 
  
-    <button class="checkout-btn" onclick="checkoutCart()"> 
-        Checkout करें 
-    </button> 
+    <button class="checkout-btn" id="openCheckoutFormBtn" type="button" onclick="checkoutCart()">
+        आगे बढ़ें - ग्राहक की जानकारी भरें
+    </button>
+    <form id="customerCheckoutForm" class="customer-checkout-form" onsubmit="submitCustomerOrder(event)" style="display:none;">
+        <h3>🧾 अपनी जानकारी भरें</h3>
+        <label for="checkoutCustomerName">पूरा नाम *</label>
+        <input id="checkoutCustomerName" type="text" autocomplete="name" placeholder="अपना पूरा नाम लिखें" required>
+        <label for="checkoutCustomerMobile">मोबाइल नंबर *</label>
+        <input id="checkoutCustomerMobile" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" autocomplete="tel-national" placeholder="10 अंकों का मोबाइल नंबर" required>
+        <label>सामान कैसे मँगवाना है? *</label>
+        <div class="checkout-delivery-options">
+            <label><input type="radio" name="checkoutDeliveryType" value="delivery" checked onchange="toggleCheckoutAddress()"> 🏠 घर पर डिलीवरी (₹10)</label>
+            <label><input type="radio" name="checkoutDeliveryType" value="pickup" onchange="toggleCheckoutAddress()"> 🏪 दुकान से पिकअप (₹0)</label>
+        </div>
+        <div id="checkoutAddressWrap">
+            <label for="checkoutCustomerAddress">पूरा डिलीवरी पता *</label>
+            <textarea id="checkoutCustomerAddress" rows="3" autocomplete="street-address" placeholder="मकान नंबर, गली, मोहल्ला, क्षेत्र और शहर लिखें" required></textarea>
+        </div>
+        <p class="checkout-form-note">* जरूरी जानकारी है। मोबाइल नंबर ऑर्डर की पुष्टि के लिए इस्तेमाल होगा।</p>
+        <button class="checkout-submit-btn" type="submit">ऑर्डर आगे बढ़ाएँ</button>
+    </form>
 </div> 
  
 <!-- PAYMENT --> 
@@ -784,7 +898,7 @@ onclick="showCategory('Mobile Accessories',this)"
     <label>भुगतान की राशि:</label> 
     <input type="number" id="payAmount" readonly> 
  
-    <button onclick="payUPI()" style="background:#5f259f;">📱 PhonePe / BHIM UPI से Pay Now</button> 
+    <button onclick="payUPI()">Pay with UPI</button> 
     <button onclick="showPaymentQR()">Scan QR Code</button>
     <button onclick="placeCashOnDelivery()"
         style="background:#16843b;color:white;padding:12px 18px;border:0;border-radius:8px;font-weight:bold;margin-top:8px;">
@@ -1531,23 +1645,21 @@ function backCategory() {
  
 /* ADD TO CART */ 
  
-function addCart(name, price) { 
- 
-    let existing = cartItems.find(item => item.name === name); 
- 
-    if (existing) { 
-        existing.qty++; 
-    } else { 
-        cartItems.push({ 
-            name: name, 
-            price: price, 
-            qty: 1 
-        }); 
-    } 
-   saveCart(); 
-    updateCartCount(); 
- 
-    alert(name + " Cart में Add हो गया।"); 
+function addCart(name, price) {
+    const photo = productPhotoFor(name, "🛒") || "";
+    let existing = cartItems.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty = Number(existing.qty || 0) + 1;
+        if (!existing.photo && photo) existing.photo = photo;
+    } else {
+        cartItems.push({ name, price: Number(price), qty: 1, photo });
+    }
+
+    saveCart();
+    updateCartCount();
+    // ग्राहक को बार-बार alert दिखाने के बजाय कार्ट खोलकर नया सामान दिखाएँ।
+    showCart();
 } 
  
 /* CART COUNT */ 
@@ -1562,58 +1674,46 @@ function updateCartCount() {
 } 
 /* SHOW CART */ 
  
-function showCart() { 
- 
-    document.getElementById("cartDisplay").style.display = "block"; 
- 
-    let html = ""; 
- 
-    if (cartItems.length === 0) { 
- 
-        html = "<p>आपका Cart खाली है।</p>"; 
- 
-    } else { 
- 
-        cartItems.forEach((item, index) => { 
- 
-            html += ` 
-                <div class="cart-item"> 
- 
-                    <strong>${item.name}</strong> 
- 
-                    <p>₹${item.price} × ${item.qty} 
-                    \= ₹${item.price * item.qty}</p> 
- 
-                    <div class="cart-controls"> 
- 
-                        <button class="qty-btn" 
-                        onclick="changeQty(${index},-1)">−</button> 
- 
-                        <span>${item.qty}</span> 
- 
-                        <button class="qty-btn" 
-                        onclick="changeQty(${index},1)">+</button> 
- 
-                        <button class="remove-btn" 
-                        onclick="removeCartItem(${index})"> 
-                            Remove 
-                        </button> 
- 
-                    </div> 
-                </div> 
-            `; 
- 
-        }); 
- 
-    } 
- 
-    document.getElementById("cartItems").innerHTML = html; 
- 
-    let total = cartItems.reduce((sum,item) => { 
-        return sum + item.price * item.qty; 
-    }, 0); 
- 
-    document.getElementById("cartTotal").innerText = total; 
+function showCart() {
+    const cartBox = document.getElementById("cartDisplay");
+    const cartItemsBox = document.getElementById("cartItems");
+    if (!cartBox || !cartItemsBox) return;
+
+    cartBox.style.display = "block";
+    let html = "";
+
+    if (cartItems.length === 0) {
+        html = `<div class="cart-empty"><span>🛒</span><strong>आपका कार्ट खाली है</strong><small>पसंद का सामान चुनकर यहाँ जोड़ें।</small></div>`;
+    } else {
+        cartItems.forEach((item, index) => {
+            const price = Number(item.price) || 0;
+            const qty = Math.max(1, Number(item.qty) || 1);
+            const photo = item.photo || productPhotoFor(item.name, "🛒");
+            const photoHtml = photo
+                ? `<img class="cart-item-photo" src="${photo}" alt="${item.name}" loading="lazy">`
+                : `<div class="cart-item-photo cart-item-emoji" aria-label="${item.name}">🛒</div>`;
+
+            html += `
+                <article class="cart-item cart-item-modern">
+                    ${photoHtml}
+                    <div class="cart-item-info">
+                        <strong class="cart-item-name">${item.name}</strong>
+                        <span class="cart-item-unit">₹${price} प्रति पैक</span>
+                        <b class="cart-item-line-total">₹${price * qty}</b>
+                        <div class="cart-controls" aria-label="मात्रा बदलें">
+                            <button class="qty-btn" type="button" aria-label="मात्रा घटाएँ" onclick="changeQty(${index},-1)">−</button>
+                            <span class="cart-qty-value">${qty}</span>
+                            <button class="qty-btn" type="button" aria-label="मात्रा बढ़ाएँ" onclick="changeQty(${index},1)">+</button>
+                            <button class="remove-btn" type="button" onclick="removeCartItem(${index})">हटाएँ</button>
+                        </div>
+                    </div>
+                </article>`;
+        });
+    }
+
+    cartItemsBox.innerHTML = html;
+    const total = cartItems.reduce((sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 0), 0);
+    document.getElementById("cartTotal").innerText = total.toFixed(2).replace(/\.00$/, "");
 } 
  
 /* CHANGE QUANTITY */ 
@@ -1655,183 +1755,252 @@ function closeCart() {
 /* CHECKOUT */ 
  
  
- async function checkoutCart() { 
- 
-  if (cartItems.length === 0) { 
-    alert("पहले Cart में सामान Add करें"); 
-    return; 
-  } 
- 
-  let customerName = prompt("Customer का नाम डालें:"); 
-  if (!customerName || !customerName.trim()) return; 
- 
-  let mobile = prompt("10 अंकों का Mobile Number डालें:"); 
- 
-  if (!/^[0-9]{10}$/.test(mobile || "")) { 
-    alert("सही Mobile Number डालें"); 
-    return; 
-  } 
-     
-  let address = prompt("Delivery Address डालें। Pickup के लिए खाली छोड़ें:"); 
-  if (address === null) return;
-
-  // ग्राहक की साफ अनुमति मिलने पर ही ब्राउज़र से लोकेशन माँगें।
-  let customerLocation = null;
-  if (address.trim()) {
-    const shareLocation = confirm(
-      "क्या आप अपनी डिलीवरी लोकेशन शेयर करना चाहते हैं?\n\n" +
-      "केवल आपकी अनुमति मिलने पर लोकेशन ली जाएगी।\n" +
-      "नहीं चुनने पर भी आप लिखे हुए पते से ऑर्डर कर सकते हैं।"
-    );
-    if (shareLocation && navigator.geolocation) {
-      try {
-        customerLocation = await new Promise((resolve, reject) => {
-          navigator.geolocation.getCurrentPosition(
-            position => resolve({ latitude: position.coords.latitude, longitude: position.coords.longitude, accuracy: position.coords.accuracy }),
-            error => reject(error),
-            { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
-          );
-        });
-      } catch (locationError) {
-        alert("लोकेशन नहीं मिल सकी। आपका लिखा हुआ पता इस्तेमाल होगा।");
-      }
-    } else if (shareLocation) {
-      alert("इस ब्राउज़र में लोकेशन सुविधा उपलब्ध नहीं है। आपका लिखा पता इस्तेमाल होगा।");
+ function checkoutCart() {
+    if (!cartItems.length) {
+        alert("पहले कार्ट में सामान जोड़ें।");
+        return;
     }
-  }
-  const locationUrl = customerLocation
-    ? "https://www.google.com/maps?q=" + customerLocation.latitude + "," + customerLocation.longitude
-    : ""; 
- 
-  let subtotal = cartItems.reduce((sum, item) => { 
-    return sum + item.price * item.qty; 
-  }, 0); 
- 
-  let deliveryCharge = address.trim() ? 10 : 0; 
-  let finalTotal = subtotal + deliveryCharge; 
- 
-  let orderItems = cartItems.map(item => ({ 
-    name: item.name, 
-    price: Number(item.price), 
-    qty: Number(item.qty) 
-  })); 
- 
-  let orderData = { 
-    branch: selectedBranch, 
-    paymentStatus: "pending",
-    paymentMethod: "not_selected", 
-    customerName: customerName.trim(), 
-    customerUid: auth.currentUser ? auth.currentUser.uid : "guest", 
-    mobile: mobile, 
-    address: address.trim(),
-    locationShared: Boolean(customerLocation),
-    locationLatitude: customerLocation ? customerLocation.latitude : null,
-    locationLongitude: customerLocation ? customerLocation.longitude : null,
-    locationAccuracy: customerLocation ? customerLocation.accuracy : null,
-    locationUrl: locationUrl,
-    items: orderItems, 
-    subtotal: subtotal, 
-    deliveryCharge: deliveryCharge, 
-    total: finalTotal, 
-    status: "new", 
-    createdAt: firebase.firestore.FieldValue.serverTimestamp() 
-}; 
- 
-  try { 
-    const orderRef = await db.collection("orders").add(orderData); 
-localStorage.setItem("lastOrderId", orderRef.id); 
-await db.collection("orderTracking").doc(orderRef.id).set({ 
-    status: "new" 
-}); 
-    document.getElementById("payAmount").value = finalTotal; 
- 
-    let message = 
-      "Agrawal Nikhil Shop Order\n" + 
-      "Name: " + customerName + "\n" + 
-      "Mobile: " + mobile + "\n" + 
-      "Address: " + (address.trim() || "Store Pickup") + "\n" +
-      (locationUrl ? "Customer Location: " + locationUrl + "\n" : "") +
-      "Total: ₹" + finalTotal; 
- 
-    localStorage.setItem("lastOrder", message); 
- 
-    closeCart(); 
- 
-const orderId = orderRef.id; 
- 
-// Tracking बॉक्स में Order ID अपने-आप भरें 
-document.getElementById("trackOrderId").value = orderId; 
- 
-// Order ID कॉपी करें 
-try { 
-    await navigator.clipboard.writeText(orderId); 
- 
-    alert( 
-        "आपका Order सफलतापूर्वक सेव हो गया!\n" + 
-        "Order ID कॉपी हो गई है:\n" + 
-        orderId + 
-        "\nकुल रकम ₹" + finalTotal 
-    ); 
- 
-} catch (error) { 
-    alert( 
-        "Order बन गया है, लेकिन Order ID कॉपी नहीं हुई।\n" + 
-        "Order ID: " + orderId 
-    ); 
-} 
- 
-document.getElementById("payment").scrollIntoView({ 
-    behavior: "smooth", 
-    block: "start" 
-}); 
-  } catch (error) { 
-    console.error("Order Error:", error); 
-    alert("Firebase Error: " + error.code + " - " + error.message); 
-  } 
-} 
-     
-/* UPI PAYMENT - BHIM UPI ID */
-const SHOP_UPI_ID = "7417492110@upi";
-const SHOP_UPI_NAME = "Agrawal Nikhil Shop";
+    const form = document.getElementById("customerCheckoutForm");
+    if (form) {
+        form.style.display = "block";
+        document.getElementById("openCheckoutFormBtn").style.display = "none";
+        form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        document.getElementById("checkoutCustomerName").focus();
+    }
+}
 
-function payUPI() {
-    const amount = Number(document.getElementById("payAmount").value);
-    const result = document.getElementById("paymentResult");
-    const orderId = localStorage.getItem("lastOrderId");
+function toggleCheckoutAddress() {
+    const selected = document.querySelector('input[name="checkoutDeliveryType"]:checked');
+    const isDelivery = !selected || selected.value === "delivery";
+    const wrap = document.getElementById("checkoutAddressWrap");
+    const address = document.getElementById("checkoutCustomerAddress");
+    if (wrap) wrap.style.display = isDelivery ? "block" : "none";
+    if (address) {
+        address.required = isDelivery;
+        if (!isDelivery) address.value = "";
+    }
+}
 
-    if (!orderId || !Number.isFinite(amount) || amount <= 0) {
-        alert("पहले Cart से Checkout करें।");
+async function submitCustomerOrder(event) {
+    event.preventDefault();
+    if (!cartItems.length) {
+        alert("आपका कार्ट खाली है।");
         return;
     }
 
-    const note = "Agrawal Nikhil Shop Order " + orderId;
-    const upiLink =
-        "upi://pay?pa=" + encodeURIComponent(SHOP_UPI_ID) +
-        "&pn=" + encodeURIComponent(SHOP_UPI_NAME) +
-        "&am=" + encodeURIComponent(amount.toFixed(2)) +
-        "&cu=INR" +
-        "&tn=" + encodeURIComponent(note);
+    const customerName = document.getElementById("checkoutCustomerName").value.trim();
+    const mobile = document.getElementById("checkoutCustomerMobile").value.trim();
+    const deliveryType = document.querySelector('input[name="checkoutDeliveryType"]:checked')?.value || "delivery";
+    const address = deliveryType === "delivery"
+        ? document.getElementById("checkoutCustomerAddress").value.trim()
+        : "";
 
-    result.innerHTML = `
-        <h3 style="color:#16843b;">BHIM UPI से भुगतान</h3>
-        <p><strong>राशि:</strong> ₹${amount.toFixed(2)}</p>
-        <p><strong>UPI ID:</strong> ${SHOP_UPI_ID}</p>
-        <p>नीचे बटन दबाएँ। आपके मोबाइल में उपलब्ध UPI ऐप खुलेगा। वहाँ नाम और रकम जाँचकर ही भुगतान करें।</p>
-        <a href="${upiLink}"
-           style="display:inline-block;background:#5f259f;color:#fff;text-decoration:none;
-                  padding:13px 20px;border-radius:10px;font-weight:800;margin:8px 0;">
-           📱 PhonePe / UPI में भुगतान करें
-        </a>
-        <p style="font-size:13px;color:#9a3412;margin-top:10px;">
-          जरूरी: UPI ऐप खुलना भुगतान की पुष्टि नहीं है। भुगतान करने के बाद दुकान बैंक/UPI रिकॉर्ड में जाँचकर ही ऑर्डर को Paid करेगी।
-        </p>
-        <p style="font-size:12px;color:#475569;">यदि मोबाइल में UPI ऐप नहीं खुलता, तो BHIM ऐप खोलकर इसी UPI ID पर सही राशि भेजें।</p>
-    `;
+    if (!customerName) {
+        alert("कृपया अपना पूरा नाम लिखें।");
+        document.getElementById("checkoutCustomerName").focus();
+        return;
+    }
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        alert("कृपया सही 10 अंकों का मोबाइल नंबर लिखें।");
+        document.getElementById("checkoutCustomerMobile").focus();
+        return;
+    }
+    if (deliveryType === "delivery" && !address) {
+        alert("घर पर डिलीवरी के लिए पूरा पता लिखना जरूरी है।");
+        document.getElementById("checkoutCustomerAddress").focus();
+        return;
+    }
 
-    // UPI intent opens an installed UPI app. It does not verify or mark payment as paid.
-    window.location.href = upiLink;
+    const subtotal = cartItems.reduce((sum, item) =>
+        sum + (Number(item.price) || 0) * (Number(item.qty) || 0), 0);
+    const deliveryCharge = deliveryType === "delivery" ? 10 : 0;
+    const finalTotal = subtotal + deliveryCharge;
+    const orderItems = cartItems.map(item => ({
+        name: item.name, price: Number(item.price), qty: Number(item.qty)
+    }));
+
+    const orderData = {
+        branch: selectedBranch,
+        deliveryType,
+        paymentStatus: "pending",
+        paymentMethod: "not_selected",
+        customerName,
+        customerUid: auth.currentUser ? auth.currentUser.uid : "guest",
+        mobile,
+        address,
+        locationShared: false,
+        locationLatitude: null,
+        locationLongitude: null,
+        locationAccuracy: null,
+        locationUrl: "",
+        items: orderItems,
+        subtotal,
+        deliveryCharge,
+        total: finalTotal,
+        status: "new",
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+
+    const submitButton = document.querySelector("#customerCheckoutForm .checkout-submit-btn");
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "ऑर्डर सेव हो रहा है...";
+    }
+
+    try {
+        const orderRef = await db.collection("orders").add(orderData);
+        localStorage.setItem("lastOrderId", orderRef.id);
+        await db.collection("orderTracking").doc(orderRef.id).set({ status: "new" });
+        document.getElementById("payAmount").value = finalTotal;
+
+        const message =
+            "Agrawal Nikhil Shop Order\n" +
+            "Name: " + customerName + "\n" +
+            "Mobile: " + mobile + "\n" +
+            "Address: " + (address || "Store Pickup") + "\n" +
+            "Total: ₹" + finalTotal;
+        localStorage.setItem("lastOrder", message);
+
+        closeCart();
+        document.getElementById("trackOrderId").value = orderRef.id;
+        alert("आपका ऑर्डर सेव हो गया!\nOrder ID: " + orderRef.id +
+            "\nकुल रकम: ₹" + finalTotal + "\nअब नीचे भुगतान का तरीका चुनें।");
+        document.getElementById("payment").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (error) {
+        console.error("Order Error:", error);
+        alert("ऑर्डर सेव नहीं हुआ: " + error.message);
+    } finally {
+        if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = "ऑर्डर आगे बढ़ाएँ";
+        }
+    }
 }
 
+/* UPI PAYMENT */ 
+ 
+async function payUPI() { 
+    const amount = Number( 
+        document.getElementById("payAmount").value 
+    ); 
+ 
+    const result = document.getElementById("paymentResult"); 
+ 
+    if (!amount || amount <= 0) { 
+        alert("कृपया सही भुगतान राशि भरें।"); 
+        return; 
+    } 
+ 
+    result.textContent = "भुगतान की तैयारी हो रही है..."; 
+ 
+    try { 
+        // Razorpay Checkout script load 
+        if (!window.Razorpay) { 
+            await new Promise((resolve, reject) => { 
+                const script = document.createElement("script"); 
+                script.src = "https://checkout.razorpay.com/v1/checkout.js"; 
+                script.onload = resolve; 
+                script.onerror = () => reject( 
+                    new Error("Razorpay Checkout लोड नहीं हुआ।") 
+                ); 
+                document.body.appendChild(script); 
+            }); 
+        } 
+ 
+        // Backend से नया order बनाना 
+        const orderResponse = await fetch( 
+            "https://agrawal-nikhil-shop-2.onrender.com/create-order", 
+            { 
+                method: "POST", 
+                headers: { 
+                    "Content-Type": "application/json" 
+                }, 
+             body: JSON.stringify({
+    shop_order_id: localStorage.getItem("lastOrderId")
+}) 
+            } 
+        ); 
+ 
+        const orderData = await orderResponse.json(); 
+ 
+        if (!orderResponse.ok) { 
+            throw new Error(orderData.error || "Order नहीं बना।"); 
+        } 
+ 
+        // Razorpay payment window 
+        const options = { 
+            key: orderData.key_id, 
+            amount: orderData.amount, 
+            currency: orderData.currency, 
+            name: "Agrawal Nikhil Shop", 
+            description: "Shopping Payment", 
+            order_id: orderData.id, 
+ 
+            handler: async function (response) { 
+                result.textContent = "भुगतान सत्यापित हो रहा है..."; 
+ 
+                try { 
+                    const verifyResponse = await fetch( 
+                        "https://agrawal-nikhil-shop-2.onrender.com/verify-payment", 
+                        { 
+                            method: "POST", 
+                            headers: { 
+                                "Content-Type": "application/json" 
+                            }, 
+                          body: JSON.stringify({
+    razorpay_order_id: response.razorpay_order_id,
+    razorpay_payment_id: response.razorpay_payment_id,
+    razorpay_signature: response.razorpay_signature,
+    shop_order_id: localStorage.getItem("lastOrderId")
+})
+                        } 
+                    ); 
+ 
+                    const verifyData = await verifyResponse.json(); 
+ 
+                    if (!verifyResponse.ok || !verifyData.verified) { 
+                        throw new Error( 
+                            verifyData.error || "भुगतान सत्यापित नहीं हुआ।" 
+                        ); 
+                    }                 
+// Backend Razorpay signature + captured payment + Firestore order amount verify karke paid status update karta hai.
+                    result.textContent = 
+                        "भुगतान सफल और सत्यापित हो गया है।"; 
+ 
+                    alert("भुगतान सफल हो गया!"); 
+ 
+                } catch (error) { 
+                    result.textContent = 
+                        "भुगतान का सत्यापन नहीं हो सका: " + error.message; 
+                } 
+            }, 
+ 
+            modal: { 
+                ondismiss: function () { 
+                    result.textContent = "भुगतान विंडो बंद कर दी गई।"; 
+                } 
+            }, 
+ 
+            theme: { 
+                color: "#003366" 
+            } 
+        }; 
+ 
+        const razorpay = new Razorpay(options); 
+ 
+        razorpay.on("payment.failed", function (response) { 
+            result.textContent = 
+                "भुगतान असफल: " + 
+                response.error.description; 
+        }); 
+ 
+        razorpay.open(); 
+ 
+    } catch (error) { 
+        result.textContent = "त्रुटि: " + error.message; 
+    } 
+} 
+ 
 /* QR CODE DEMO */ 
  
 function showPaymentQR() { 
